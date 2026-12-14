@@ -1374,6 +1374,9 @@ app.delete('/api/admin/videos/:id', requireAdminAuth, (req: Request, res: Respon
 
 mountCyberAlertsRoutes(app, DATA_DIR, requireAdminAuth, createRateLimiter);
 
+// Export the Express app for Vercel's serverless function entry point.
+export default app;
+
 async function startServer() {
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
@@ -1400,7 +1403,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
   console.error('Failed to start FinSuraksha server:', err);
-  process.exit(1);
-});
+    process.exit(1);
+  });
+}
