@@ -47,7 +47,7 @@ const lesson = (
     sourceName: 'FinSuraksha learning module',
     sourceUrl: 'https://fin-suraksha.vercel.app/',
     originalLanguage: 'en',
-    supportedExplanationLanguages: ['en', 'hi', 'kn', 'te', 'ta', 'ml'],
+    supportedExplanationLanguages: ['en'],
     officialSubtitlesLanguages: [],
     status: 'published',
     relatedPage,
