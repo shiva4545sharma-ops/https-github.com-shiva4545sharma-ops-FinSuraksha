@@ -12,10 +12,20 @@ import {
   ShieldCheck,
   UserPlus
 } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
 import { useProgress } from '../context/ProgressContext';
+import { useAudioPlayer } from '../hooks/useAudioPlayer';
+import { audioPlayerService } from '../services/audioPlayerService';
+import {
+  pauseSpeaking,
+  resumeSpeaking,
+  speakText
+} from '../services/textToSpeechService';
 import type { LessonItem, PageId } from '../types/navigation';
+import { LessonAudioControls } from '../components/LessonAudioControls';
 import { LessonModal } from '../components/LessonModal';
 import { SafeImage } from '../components/SafeImage';
+import { SpeakerButton } from '../components/SpeakerButton';
 
 interface BankingPageProps {
   onNavigate: (page: PageId) => void;
@@ -47,8 +57,12 @@ const BANKING_IMAGE = '/src/assets/images/banking_basics_guide_1797217835493.jpg
 
 export function BankingPage({ onNavigate }: BankingPageProps) {
   const { t } = useTranslation();
+  const { currentLanguage } = usePreferences();
   const { isCompleted, kycCheckedDocs, toggleKycDoc } = useProgress();
+  const audioState = useAudioPlayer();
   const [selectedLesson, setSelectedLesson] = useState<LessonItem | null>(null);
+  const [activeChecklistIdx, setActiveChecklistIdx] = useState<number | null>(null);
+  const [activeAccountStepIdx, setActiveAccountStepIdx] = useState<number | null>(null);
 
   const checklistItems = t('banking.checklistItems', {
     returnObjects: true
@@ -74,12 +88,32 @@ export function BankingPage({ onNavigate }: BankingPageProps) {
     returnObjects: true
   }) as KycComparison[];
 
+  const safeChecklist = Array.isArray(checklistItems) ? checklistItems : [];
+  const safeAccountSteps = Array.isArray(accountSteps) ? accountSteps : [];
   const safeKycDocs = Array.isArray(kycDocs) ? kycDocs : [];
   const checkedDocCount = safeKycDocs.filter((doc) =>
     kycCheckedDocs.includes(doc.id)
   ).length;
 
   const lessonIcons = [Landmark, UserPlus, ShieldCheck, CreditCard];
+
+  const handleSpeakDoc = (doc: KycDoc) => {
+    const clipId = `kyc-doc-${doc.id}`;
+    if (audioState.activeId === clipId && audioState.status === 'playing') {
+      pauseSpeaking();
+      return;
+    }
+    if (audioState.activeId === clipId && audioState.status === 'paused') {
+      resumeSpeaking();
+      return;
+    }
+    void speakText({
+      text: `${doc.name}. ${doc.purpose}`,
+      languageCode: currentLanguage.code,
+      speed: audioPlayerService.getSnapshot().speed,
+      activeId: clipId
+    });
+  };
 
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
@@ -105,20 +139,33 @@ export function BankingPage({ onNavigate }: BankingPageProps) {
           <h2 className="mt-7 text-lg font-bold text-slate-900">
             {t('banking.checklistTitle')}
           </h2>
-          <ul className="mt-3 space-y-3">
-            {Array.isArray(checklistItems) &&
-              checklistItems.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
+          <div className="mt-3">
+            <LessonAudioControls
+              lessonId="banking-checklist"
+              title={t('banking.checklistTitle')}
+              summary={t('banking.subtitle')}
+              steps={safeChecklist}
+              compact
+              onActiveStepChange={setActiveChecklistIdx}
+            />
+          </div>
+          <ul className="mt-3 space-y-2.5">
+            {safeChecklist.map((item, idx) => (
+              <li
+                key={item}
+                className={`flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 text-sm leading-relaxed transition-colors ${
+                  activeChecklistIdx === idx
+                    ? 'bg-sky-50 font-semibold text-slate-900'
+                    : 'text-slate-700'
+                }`}
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -213,24 +260,37 @@ export function BankingPage({ onNavigate }: BankingPageProps) {
           </p>
         </div>
 
+        <div className="mt-5">
+          <LessonAudioControls
+            lessonId="banking-account-opening"
+            title={t('banking.accountOpening.title')}
+            summary={t('banking.accountOpening.subtitle')}
+            steps={safeAccountSteps.map((s) => `${s.title}. ${s.desc}`)}
+            onActiveStepChange={setActiveAccountStepIdx}
+          />
+        </div>
+
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.isArray(accountSteps) &&
-            accountSteps.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-5"
-              >
-                <span className="tabular-nums text-sm font-extrabold text-[#164b78]">
-                  {item.step}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
+          {safeAccountSteps.map((item, idx) => (
+            <div
+              key={item.step}
+              className={`rounded-xl border p-5 transition-colors ${
+                activeAccountStepIdx === idx
+                  ? 'border-[#164b78] bg-sky-50'
+                  : 'border-slate-200 bg-slate-50'
+              }`}
+            >
+              <span className="tabular-nums text-sm font-extrabold text-[#164b78]">
+                {item.step}
+              </span>
+              <h3 className="mt-2 text-base font-bold text-slate-900">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {item.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-6">
@@ -288,38 +348,53 @@ export function BankingPage({ onNavigate }: BankingPageProps) {
           <div className="mt-5 space-y-2.5">
             {safeKycDocs.map((doc) => {
               const checked = kycCheckedDocs.includes(doc.id);
+              const clipId = `kyc-doc-${doc.id}`;
               return (
-                <button
+                <div
                   key={doc.id}
-                  type="button"
-                  onClick={() => toggleKycDoc(doc.id)}
-                  aria-pressed={checked}
-                  className={`flex min-h-[56px] w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${
+                  className={`flex min-h-[56px] w-full items-center justify-between gap-2 rounded-xl border p-2.5 transition-colors ${
                     checked
                       ? 'border-emerald-300 bg-emerald-50/70'
                       : 'border-slate-200 bg-slate-50 hover:border-[#164b78]'
                   }`}
                 >
-                  {checked ? (
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Circle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div>
-                    <span className="block text-sm font-bold text-slate-900">
-                      {doc.name}
-                    </span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
-                      {doc.purpose}
-                    </span>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleKycDoc(doc.id)}
+                    aria-pressed={checked}
+                    className="flex flex-1 items-start gap-3 p-1 text-left"
+                  >
+                    {checked ? (
+                      <CheckCircle2
+                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Circle
+                        className="mt-0.5 h-5 w-5 shrink-0 text-slate-400"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div>
+                      <span className="block text-sm font-bold text-slate-900">
+                        {doc.name}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+                        {doc.purpose}
+                      </span>
+                    </div>
+                  </button>
+
+                  <SpeakerButton
+                    iconOnly
+                    status={audioState.status}
+                    isActive={audioState.activeId === clipId}
+                    idleLabel={t('audioControls.listenStep')}
+                    playingLabel={t('audioControls.pause')}
+                    pausedLabel={t('audioControls.resume')}
+                    onClick={() => handleSpeakDoc(doc)}
+                  />
+                </div>
               );
             })}
           </div>

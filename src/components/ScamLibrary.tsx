@@ -7,6 +7,8 @@ import {
   ShieldCheck,
   X
 } from 'lucide-react';
+import { stopSpeaking } from '../services/textToSpeechService';
+import { LessonAudioControls } from './LessonAudioControls';
 
 export interface ScamCase {
   title: string;
@@ -34,7 +36,10 @@ export function ScamLibrary() {
   useEffect(() => {
     if (!selectedCase) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedCase(null);
+      if (e.key === 'Escape') {
+        stopSpeaking();
+        setSelectedCase(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -157,6 +162,19 @@ export function ScamLibrary() {
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               {selectedCase.body}
             </p>
+
+            <div className="mt-4">
+              <LessonAudioControls
+                lessonId={`scam-${selectedCase.title.slice(0, 24)}`}
+                title={selectedCase.title}
+                summary={selectedCase.body}
+                steps={[
+                  ...selectedCase.signs,
+                  `${t('cyberSafety.whatToDo')}: ${selectedCase.action}`
+                ]}
+                compact
+              />
+            </div>
 
             <h4 className="mt-5 text-base font-bold text-slate-900">
               {t('cyberSafety.warningSigns')}

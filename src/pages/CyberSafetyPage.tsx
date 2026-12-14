@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { PageId } from '../types/navigation';
 import { EmergencyBanner } from '../components/EmergencyBanner';
+import { LessonAudioControls } from '../components/LessonAudioControls';
 import { SafeImage } from '../components/SafeImage';
 import { SafetyQuiz } from '../components/SafetyQuiz';
 import { ScamLibrary } from '../components/ScamLibrary';
@@ -26,6 +27,7 @@ const CYBER_IMAGE = '/src/assets/images/cyber_safety_shield_1797217855224.jpg';
 export function CyberSafetyPage({ onNavigate }: CyberSafetyPageProps) {
   const { t } = useTranslation();
   const [alertOpen, setAlertOpen] = useState(false);
+  const [activeTipIdx, setActiveTipIdx] = useState<number | null>(null);
 
   const safetyTips = t('dashboard.safetyTips', {
     returnObjects: true
@@ -69,12 +71,31 @@ export function CyberSafetyPage({ onNavigate }: CyberSafetyPageProps) {
             <h2 className="mt-7 text-lg font-bold text-slate-900">
               {t('cyberSafety.rulesTitle')}
             </h2>
-            <ul className="mt-3 space-y-3">
+            <div className="mt-3">
+              <LessonAudioControls
+                lessonId="cyber-safety-rules"
+                title={t('cyberSafety.rulesTitle')}
+                summary={t('cyberSafety.subtitle')}
+                steps={
+                  Array.isArray(safetyTips)
+                    ? safetyTips.map((tip) => `${tip.title}. ${tip.desc}`)
+                    : []
+                }
+                compact
+                onActiveStepChange={setActiveTipIdx}
+              />
+            </div>
+            <ul className="mt-3 space-y-2.5">
               {Array.isArray(safetyTips) &&
                 safetyTips.map((tip, idx) => {
                   const Icon = tipIcons[idx % tipIcons.length];
                   return (
-                    <li key={tip.title} className="flex items-start gap-3">
+                    <li
+                      key={tip.title}
+                      className={`flex items-start gap-3 rounded-lg px-2.5 py-2 transition-colors ${
+                        activeTipIdx === idx ? 'bg-sky-50' : ''
+                      }`}
+                    >
                       <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#164b78]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>

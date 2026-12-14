@@ -10,6 +10,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
+import { VoiceQuizControls } from './VoiceQuizControls';
 
 interface QuizQuestion {
   q: string;
@@ -206,6 +207,16 @@ export function SafetyQuiz() {
       </div>
 
       <div className="lg:col-span-7">
+        <VoiceQuizControls
+          track={track}
+          questionIndex={safeIndex}
+          questionText={current.q}
+          options={current.options}
+          explanationText={checked ? (isCorrect ? current.good : current.bad) : undefined}
+          checked={checked}
+          onSelectOptionByVoice={handleChooseOption}
+        />
+
         <fieldset>
           <legend className="text-lg font-bold leading-snug text-slate-900">
             {current.q}
@@ -217,7 +228,7 @@ export function SafetyQuiz() {
               return (
                 <label
                   key={option}
-                  className={`flex min-h-[52px] cursor-pointer items-start gap-3 rounded-xl border p-4 text-base transition-colors ${
+                  className={`flex min-h-[56px] cursor-pointer items-start gap-3 rounded-xl border p-4 text-base transition-colors ${
                     chosen
                       ? 'border-[#164b78] bg-slate-50 font-medium text-slate-900'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
@@ -230,7 +241,12 @@ export function SafetyQuiz() {
                     onChange={() => handleChooseOption(optIdx)}
                     className="mt-1 h-4 w-4 accent-[#164b78]"
                   />
-                  <span>{option}</span>
+                  <span>
+                    <strong className="tabular-nums mr-1.5 text-[#164b78]">
+                      {optIdx + 1}.
+                    </strong>
+                    {option}
+                  </span>
                 </label>
               );
             })}

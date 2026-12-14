@@ -13,6 +13,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   const quickLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: t('nav.home') },
+    { id: 'voice-assistant', label: t('nav.saathi') },
     { id: 'cyber-safety', label: t('nav.cyberSafety') },
     { id: 'about', label: t('nav.aboutUs') }
   ];

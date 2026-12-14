@@ -1,8 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Circle, X } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
 import { useProgress } from '../context/ProgressContext';
+import { useAudioPlayer } from '../hooks/useAudioPlayer';
+import { audioPlayerService } from '../services/audioPlayerService';
+import {
+  pauseSpeaking,
+  resumeSpeaking,
+  speakText,
+  stopSpeaking
+} from '../services/textToSpeechService';
 import type { LessonItem } from '../types/navigation';
+import { LessonAudioControls } from './LessonAudioControls';
+import { SpeakerButton } from './SpeakerButton';
 
 interface LessonModalProps {
   lesson: LessonItem | null;
@@ -11,26 +22,60 @@ interface LessonModalProps {
 
 export function LessonModal({ lesson, onClose }: LessonModalProps) {
   const { t } = useTranslation();
+  const { currentLanguage } = usePreferences();
   const { isCompleted, toggleLessonComplete } = useProgress();
+  const audioState = useAudioPlayer();
+  const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!lesson) return;
+    if (!lesson) {
+      setActiveStepIndex(null);
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        stopSpeaking();
+        onClose();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lesson, onClose]);
 
   if (!lesson) return null;
 
   const completed = isCompleted(lesson.id);
 
+  const handleCloseModal = () => {
+    stopSpeaking();
+    onClose();
+  };
+
+  const handleSpeakPoint = (idx: number, pointText: string) => {
+    const clipId = `lesson-modal-point-${lesson.id}-${idx}`;
+    if (audioState.activeId === clipId && audioState.status === 'playing') {
+      pauseSpeaking();
+      return;
+    }
+    if (audioState.activeId === clipId && audioState.status === 'paused') {
+      resumeSpeaking();
+      return;
+    }
+    void speakText({
+      text: pointText,
+      languageCode: currentLanguage.code,
+      speed: audioPlayerService.getSnapshot().speed,
+      activeId: clipId
+    });
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
       role="presentation"
-      onClick={onClose}
+      onClick={handleCloseModal}
     >
       <div
         role="dialog"
@@ -41,7 +86,7 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleCloseModal}
           aria-label={t('common.close')}
           className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200"
         >
@@ -74,23 +119,53 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
           {lesson.desc}
         </p>
 
+        <div className="mt-5">
+          <LessonAudioControls
+            lessonId={`modal-${lesson.id}`}
+            title={lesson.title}
+            summary={lesson.desc}
+            steps={lesson.points}
+            compact
+            onActiveStepChange={setActiveStepIndex}
+          />
+        </div>
+
         <h3 className="mt-6 text-base font-bold text-slate-900">
           {t('banking.modalRemember')}
         </h3>
 
         <ul className="mt-3 space-y-3">
-          {lesson.points.map((point) => (
-            <li
-              key={point}
-              className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-800"
-            >
-              <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                aria-hidden="true"
-              />
-              <span>{point}</span>
-            </li>
-          ))}
+          {lesson.points.map((point, idx) => {
+            const pointClipId = `lesson-modal-point-${lesson.id}-${idx}`;
+            const isHighlighted = activeStepIndex === idx;
+            return (
+              <li
+                key={point}
+                className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-sm leading-relaxed transition-colors ${
+                  isHighlighted
+                    ? 'border-[#164b78] bg-sky-50 text-slate-900'
+                    : 'border-slate-200 bg-slate-50 text-slate-800'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </div>
+                <SpeakerButton
+                  iconOnly
+                  status={audioState.status}
+                  isActive={audioState.activeId === pointClipId}
+                  idleLabel={t('audioControls.listenStep')}
+                  playingLabel={t('audioControls.pause')}
+                  pausedLabel={t('audioControls.resume')}
+                  onClick={() => handleSpeakPoint(idx, point)}
+                />
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -116,7 +191,7 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleCloseModal}
             className="min-h-[44px] rounded-lg bg-[#164b78] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e]"
           >
             {t('common.gotIt')}

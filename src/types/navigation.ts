@@ -6,6 +6,7 @@ export type PageId =
   | 'cyber-safety'
   | 'learn-to-earn'
   | 'watch-and-learn'
+  | 'voice-assistant'
   | 'about';
 
 export const PAGE_PATHS: Record<PageId, string> = {
@@ -16,6 +17,7 @@ export const PAGE_PATHS: Record<PageId, string> = {
   'cyber-safety': '/cyber-safety',
   'learn-to-earn': '/learn-to-earn',
   'watch-and-learn': '/watch-and-learn',
+  'voice-assistant': '/saathi',
   about: '/about'
 };
 

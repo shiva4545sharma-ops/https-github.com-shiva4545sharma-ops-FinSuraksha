@@ -1,6 +1,6 @@
 {
   "name": "FinSuraksha",
   "description": "FinSuraksha makes financial literacy, banking basics, digital payments, and cyber safety simple, accessible, and multilingual across India.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

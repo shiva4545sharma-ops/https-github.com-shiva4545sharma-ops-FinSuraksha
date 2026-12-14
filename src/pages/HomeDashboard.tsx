@@ -8,9 +8,11 @@ import {
   ChevronRight,
   Circle,
   Globe2,
+  Headphones,
   Landmark,
   Link2Off,
   Lock,
+  Mic,
   MonitorOff,
   PhoneCall,
   PlayCircle,
@@ -29,11 +31,15 @@ import { TopicCard } from '../components/TopicCard';
 
 interface HomeDashboardProps {
   onNavigate: (page: PageId) => void;
+  onOpenListenMode: () => void;
 }
 
 const HERO_IMAGE = '/src/assets/images/hero_financial_safety_1797217838104.jpg';
 
-export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
+export function HomeDashboard({
+  onNavigate,
+  onOpenListenMode
+}: HomeDashboardProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
   const {
@@ -205,24 +211,33 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => scrollToSection('learning-modules')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#164b78] px-6 py-3 text-base font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#113a5e]"
+                onClick={onOpenListenMode}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-[#164b78] px-6 py-3.5 text-base font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#113a5e]"
               >
-                <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>{t('welcome.startLearning')}</span>
+                <Headphones className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{t('listenMode.launchBtn')}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
-                onClick={() => onNavigate('cyber-safety')}
+                onClick={() => onNavigate('voice-assistant')}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-emerald-700 bg-emerald-50 px-5 py-3 text-base font-bold text-emerald-900 transition-colors duration-150 hover:bg-emerald-100"
+              >
+                <Mic className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span>{t('nav.saathi')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('learning-modules')}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors duration-150 hover:border-[#164b78] hover:bg-slate-50"
               >
-                <ShieldCheck
-                  className="h-5 w-5 shrink-0 text-emerald-700"
+                <BookOpen
+                  className="h-5 w-5 shrink-0 text-[#164b78]"
                   aria-hidden="true"
                 />
-                <span>{t('welcome.safetyGuideBtn')}</span>
+                <span>{t('welcome.startLearning')}</span>
               </button>
             </div>
 

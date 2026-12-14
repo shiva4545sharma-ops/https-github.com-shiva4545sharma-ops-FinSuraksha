@@ -16,7 +16,7 @@ import type { PageId } from '../types/navigation';
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
-  onOpenVoiceModal: () => void;
+  onOpenSaathi: () => void;
 }
 
 const TOPIC_PAGES: PageId[] = [
@@ -27,7 +27,7 @@ const TOPIC_PAGES: PageId[] = [
   'watch-and-learn'
 ];
 
-export function Navbar({ currentPage, onNavigate, onOpenVoiceModal }: NavbarProps) {
+export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage, textScale, setTextScale } =
     usePreferences();
@@ -73,6 +73,7 @@ export function Navbar({ currentPage, onNavigate, onOpenVoiceModal }: NavbarProp
 
   const allMobilePages: { id: PageId; label: string }[] = [
     { id: 'home', label: t('nav.home') },
+    { id: 'voice-assistant', label: t('nav.saathi') },
     { id: 'banking', label: t('nav.banking') },
     { id: 'digital-payments', label: t('nav.digitalPayments') },
     { id: 'financial-literacy', label: t('nav.financialLiteracy') },
@@ -277,15 +278,21 @@ export function Navbar({ currentPage, onNavigate, onOpenVoiceModal }: NavbarProp
 
             <button
               type="button"
-              onClick={onOpenVoiceModal}
-              aria-label={`${t('nav.voiceHelp')} (${t('nav.voiceBadge')})`}
-              className="hidden min-h-[42px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-[#164b78] hover:bg-slate-100 sm:inline-flex"
+              onClick={onOpenSaathi}
+              aria-current={currentPage === 'voice-assistant' ? 'page' : undefined}
+              className={`hidden min-h-[42px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors sm:inline-flex ${
+                currentPage === 'voice-assistant'
+                  ? 'border-[#164b78] bg-[#164b78] text-white'
+                  : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-[#164b78] hover:bg-slate-100'
+              }`}
             >
-              <Mic className="h-4 w-4 text-[#164b78]" aria-hidden="true" />
-              <span>{t('nav.voiceHelp')}</span>
-              <span className="text-xs font-medium text-slate-500">
-                · {t('nav.voiceBadge')}
-              </span>
+              <Mic
+                className={`h-4 w-4 ${
+                  currentPage === 'voice-assistant' ? 'text-white' : 'text-[#164b78]'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{t('nav.saathi')}</span>
             </button>
 
             <button
@@ -342,17 +349,12 @@ export function Navbar({ currentPage, onNavigate, onOpenVoiceModal }: NavbarProp
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  onOpenVoiceModal();
+                  onOpenSaathi();
                 }}
-                className="flex min-h-[44px] w-full items-center justify-between rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#164b78] px-4 py-2.5 text-sm font-semibold text-white"
               >
-                <span className="flex items-center gap-2">
-                  <Mic className="h-4 w-4 text-[#164b78]" aria-hidden="true" />
-                  {t('nav.voiceHelp')}
-                </span>
-                <span className="text-xs font-medium text-slate-500">
-                  {t('nav.voiceBadge')}
-                </span>
+                <Mic className="h-4 w-4" aria-hidden="true" />
+                <span>{t('nav.saathi')}</span>
               </button>
 
               <div className="flex items-center justify-between gap-3">

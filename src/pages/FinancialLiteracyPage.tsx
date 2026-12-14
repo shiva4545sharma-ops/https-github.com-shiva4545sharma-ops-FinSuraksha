@@ -15,6 +15,7 @@ import { useProgress } from '../context/ProgressContext';
 import type { LessonItem, PageId } from '../types/navigation';
 import { BudgetCalculator } from '../components/BudgetCalculator';
 import { EmiCalculator } from '../components/EmiCalculator';
+import { LessonAudioControls } from '../components/LessonAudioControls';
 import { LessonModal } from '../components/LessonModal';
 import { SavingsCalculator } from '../components/SavingsCalculator';
 
@@ -29,6 +30,7 @@ export function FinancialLiteracyPage({ onNavigate }: FinancialLiteracyPageProps
   const { isCompleted } = useProgress();
   const [selectedLesson, setSelectedLesson] = useState<LessonItem | null>(null);
   const [activeCalculator, setActiveCalculator] = useState<CalculatorTab>('budget');
+  const [activePillarIdx, setActivePillarIdx] = useState<number | null>(null);
 
   const pillars = t('financialLiteracy.pillars', {
     returnObjects: true
@@ -83,6 +85,19 @@ export function FinancialLiteracyPage({ onNavigate }: FinancialLiteracyPageProps
         <h2 className="mt-8 text-xl font-bold text-slate-900">
           {t('financialLiteracy.pillarsTitle')}
         </h2>
+        <div className="mt-4">
+          <LessonAudioControls
+            lessonId="financial-literacy-pillars"
+            title={t('financialLiteracy.pillarsTitle')}
+            summary={t('financialLiteracy.subtitle')}
+            steps={
+              Array.isArray(pillars)
+                ? pillars.map((p) => `${p.title}. ${p.desc}`)
+                : []
+            }
+            onActiveStepChange={setActivePillarIdx}
+          />
+        </div>
         <div className="mt-4 grid gap-5 md:grid-cols-3">
           {Array.isArray(pillars) &&
             pillars.map((pillar, idx) => {
@@ -90,7 +105,11 @@ export function FinancialLiteracyPage({ onNavigate }: FinancialLiteracyPageProps
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+                  className={`rounded-xl border p-5 transition-colors ${
+                    activePillarIdx === idx
+                      ? 'border-[#164b78] bg-sky-50'
+                      : 'border-slate-200 bg-slate-50'
+                  }`}
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-[#164b78] shadow-xs">
                     <Icon className="h-5 w-5" aria-hidden="true" />

@@ -30,6 +30,7 @@
     "learnToEarn": "Learn to Earn",
     "watchAndLearn": "Watch and Learn",
     "aboutUs": "About Us",
+    "saathi": "Talk to FinSuraksha Saathi",
     "voiceHelp": "Voice Help",
     "voiceBadge": "Phase 3",
     "openMenu": "Open navigation menu",
@@ -820,5 +821,144 @@
     "topicsLabel": "Learning Modules",
     "disclaimer": "Educational platform — not a bank, lender, regulator, or government service.",
     "copyright": "FinSuraksha"
+  },
+  "audioControls": {
+    "listenLesson": "Listen to this lesson",
+    "listenStep": "Listen to this step",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop audio",
+    "speedLabel": "Voice speed",
+    "speedNormal": "Normal",
+    "speedSlow": "Slower",
+    "stepOf": "Step {{current}} of {{total}}",
+    "prevStep": "Previous step",
+    "repeatStep": "Repeat",
+    "nextStep": "Next step",
+    "loadingAudio": "Preparing voice..."
+  },
+  "saathi": {
+    "kicker": "Voice-First Companion",
+    "title": "Talk to FinSuraksha Saathi",
+    "subtitle": "FinSuraksha Saathi – Your Personal Financial Learning Companion.",
+    "friendlyHint": "Ask anything about banking, digital payments, money or cyber safety.",
+    "privacyNote": "Privacy reminder: Never speak or type your bank account number, UPI PIN, ATM PIN, OTP, Aadhaar, or card details.",
+    "micIdle": "Press & Speak Question",
+    "micListening": "Listening... Tap to Stop",
+    "micRequesting": "Allow Microphone...",
+    "micTranscribing": "Understanding your voice...",
+    "speakerPlay": "Listen to Answer",
+    "speakerReading": "Pause Voice",
+    "repeatBtn": "Repeat Explanation",
+    "clearBtn": "Clear Conversation",
+    "voiceModeBrowser": "Quick Browser Voice",
+    "voiceModeCloud": "High-Accuracy Cloud Voice",
+    "statusReady": "Ready in your selected language. Tap the microphone or type below.",
+    "statusRequestingMic": "Waiting for microphone permission...",
+    "statusListening": "Listening clearly... Please speak your question.",
+    "statusTranscribing": "Converting your speech into text...",
+    "statusThinking": "FinSuraksha Saathi is preparing a simple explanation...",
+    "statusSpeaking": "Speaking in your selected language...",
+    "statusPaused": "Audio paused. Tap Resume to continue listening.",
+    "statusUnavailable": "Voice input or playback had an issue. Check details below or type your question.",
+    "recognisedLabel": "I heard this question (you can edit it before sending):",
+    "sendRecognised": "Ask Saathi",
+    "tryAgainMic": "Speak Again",
+    "inputPlaceholder": "Or type your question here (e.g. How do I open a bank account?)...",
+    "sendBtn": "Ask Saathi",
+    "starterLabel": "Tap a common question to hear an instant answer:",
+    "starterQuestions": [
+      "How do I open a savings bank account?",
+      "What is UPI and how do I use it safely?",
+      "Someone asked for my OTP for a refund. Is it a scam?",
+      "How do I check if a bank KYC message is real or fake?",
+      "How can I start saving ₹500 every month?",
+      "What should I do first if money is stolen online?"
+    ],
+    "stepsTitle": "Simple Steps to Follow",
+    "followUpsTitle": "You can also ask",
+    "emptyTitle": "Welcome to FinSuraksha Saathi",
+    "emptyDesc": "Choose your preferred language above, press the large microphone button, or tap any question below. You will receive simple, calm spoken guidance.",
+    "greetingBanner": "Namaste! I am FinSuraksha Saathi, your personal financial learning companion. Ask me anything about banking, UPI payments, saving money, or staying safe from online scams."
+  },
+  "voiceQuiz": {
+    "readQuestionOptions": "Read Question & Options",
+    "readExplanation": "Read Explanation",
+    "answerByVoice": "Answer by Voice",
+    "listeningChoice": "Say option 1, 2, or 3...",
+    "voiceMatched": "Selected Option {{number}} by voice.",
+    "voiceUnmatched": "Could not match an option number. Please say 1, 2, or 3, or tap an option."
+  },
+  "listenMode": {
+    "launchBtn": "Listen and Learn Mode",
+    "title": "Listen and Learn Mode",
+    "subtitle": "Large buttons, zero reading required. Tap any topic to listen step by step.",
+    "exitBtn": "Exit Listen Mode",
+    "chooseTopic": "Choose a Topic to Listen",
+    "playTopic": "Listen Step by Step",
+    "askSaathiTopic": "Ask Saathi About This",
+    "helplineCall": "Call Cyber Helpline 1930",
+    "categories": [
+      {
+        "id": "banking",
+        "title": "Learn Banking",
+        "shortCaption": "Open accounts & stay safe at the bank",
+        "steps": [
+          "To open a basic savings account, visit a trusted bank branch with Aadhaar or Voter ID, address proof, and two photos.",
+          "Ask the bank staff for a passbook, nominate a trusted family member, and ask how to check your balance safely.",
+          "Keep your ATM card and PIN private. Bank staff will never ask you for your PIN or OTP."
+        ]
+      },
+      {
+        "id": "upi",
+        "title": "Learn UPI",
+        "shortCaption": "Pay shops safely using QR codes",
+        "steps": [
+          "UPI lets you pay shops or family directly from your bank account without carrying cash.",
+          "You only enter your secret UPI PIN when SENDING money. You NEVER enter a PIN to RECEIVE money.",
+          "Before entering your PIN, always verify the shopkeeper's name and exact amount on your screen."
+        ]
+      },
+      {
+        "id": "savings",
+        "title": "Save Money",
+        "shortCaption": "Build a steady family emergency fund",
+        "steps": [
+          "Follow a simple rule: put aside a small fixed saving as soon as you receive income, even 200 to 500 rupees.",
+          "Keep your savings inside a bank savings account or Recurring Deposit rather than unverified money schemes.",
+          "Build an emergency fund slowly so sudden medical or household needs do not force high-interest loans."
+        ]
+      },
+      {
+        "id": "earn",
+        "title": "Learn to Earn",
+        "shortCaption": "Grow income & spot fake job offers",
+        "steps": [
+          "Small shop owners can use a verified merchant QR standee and keep shop income separate from household cash.",
+          "Use free official portals like Skill India Digital to learn practical job skills.",
+          "Real jobs pay you for your work. Never pay a deposit or registration fee for work-from-home offers."
+        ]
+      },
+      {
+        "id": "safety",
+        "title": "Stay Safe Online",
+        "shortCaption": "Stop OTP, link, and video-call scams",
+        "steps": [
+          "Never share your OTP, UPI PIN, ATM PIN, or password with anyone—even callers claiming to be from your bank or police.",
+          "Do not click unknown SMS or WhatsApp links warning that your account or KYC will stop today.",
+          "Never install screen-sharing apps like AnyDesk or TeamViewer for strangers offering customer support."
+        ]
+      },
+      {
+        "id": "emergency",
+        "title": "Get Emergency Help",
+        "shortCaption": "Act fast if you lose money to fraud",
+        "steps": [
+          "If money is taken unfairly from your account, call 1930 immediately. Quick reporting helps freeze stolen funds.",
+          "Contact your bank's official helpline or branch at once to block your card, UPI, or net banking.",
+          "Submit a written complaint on the official portal cybercrime.gov.in with transaction details."
+        ]
+      }
+    ]
   }
 }

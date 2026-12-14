@@ -3,7 +3,7 @@ import { PreferencesProvider } from './context/PreferencesContext';
 import { ProgressProvider } from './context/ProgressContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { VoicePlaceholderModal } from './components/VoicePlaceholderModal';
+import { ListenAndLearnMode } from './components/ListenAndLearnMode';
 import { HomeDashboard } from './pages/HomeDashboard';
 import { BankingPage } from './pages/BankingPage';
 import { DigitalPaymentsPage } from './pages/DigitalPaymentsPage';
@@ -11,12 +11,14 @@ import { FinancialLiteracyPage } from './pages/FinancialLiteracyPage';
 import { CyberSafetyPage } from './pages/CyberSafetyPage';
 import { LearnToEarnPage } from './pages/LearnToEarnPage';
 import { WatchAndLearnPage } from './pages/WatchAndLearnPage';
+import { VoiceAssistantPage } from './pages/VoiceAssistantPage';
 import { AboutPage } from './pages/AboutPage';
 import {
   PAGE_PATHS,
   resolvePageFromPath,
   type PageId
 } from './types/navigation';
+import { stopSpeaking } from './services/textToSpeechService';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() =>
@@ -24,17 +26,23 @@ export default function App() {
       ? resolvePageFromPath(window.location.pathname)
       : 'home'
   );
-  const [voiceModalOpen, setVoiceModalOpen] = useState(false);
+  const [listenModeOpen, setListenModeOpen] = useState(false);
+  const [saathiInitialTopic, setSaathiInitialTopic] = useState<string | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     const handlePopState = () => {
+      stopSpeaking();
       setCurrentPage(resolvePageFromPath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = (page: PageId) => {
+  const navigate = (page: PageId, topic?: string) => {
+    stopSpeaking();
+    setSaathiInitialTopic(topic);
     setCurrentPage(page);
     const targetPath = PAGE_PATHS[page];
     if (window.location.pathname !== targetPath) {
@@ -57,11 +65,23 @@ export default function App() {
         return <LearnToEarnPage onNavigate={navigate} />;
       case 'watch-and-learn':
         return <WatchAndLearnPage onNavigate={navigate} />;
+      case 'voice-assistant':
+        return (
+          <VoiceAssistantPage
+            onNavigate={navigate}
+            initialTopic={saathiInitialTopic}
+          />
+        );
       case 'about':
         return <AboutPage onNavigate={navigate} />;
       case 'home':
       default:
-        return <HomeDashboard onNavigate={navigate} />;
+        return (
+          <HomeDashboard
+            onNavigate={navigate}
+            onOpenListenMode={() => setListenModeOpen(true)}
+          />
+        );
     }
   };
 
@@ -72,7 +92,7 @@ export default function App() {
           <Navbar
             currentPage={currentPage}
             onNavigate={navigate}
-            onOpenVoiceModal={() => setVoiceModalOpen(true)}
+            onOpenSaathi={() => navigate('voice-assistant')}
           />
 
           <main id="main-content" className="flex-1">
@@ -81,10 +101,18 @@ export default function App() {
 
           <Footer onNavigate={navigate} />
 
-          <VoicePlaceholderModal
-            open={voiceModalOpen}
-            onClose={() => setVoiceModalOpen(false)}
-          />
+          {listenModeOpen && (
+            <ListenAndLearnMode
+              onClose={() => {
+                stopSpeaking();
+                setListenModeOpen(false);
+              }}
+              onAskSaathi={(topic) => {
+                setListenModeOpen(false);
+                navigate('voice-assistant', topic);
+              }}
+            />
+          )}
         </div>
       </ProgressProvider>
     </PreferencesProvider>

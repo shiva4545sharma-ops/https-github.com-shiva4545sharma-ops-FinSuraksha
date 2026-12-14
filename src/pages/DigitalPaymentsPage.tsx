@@ -9,8 +9,18 @@ import {
   LockKeyhole,
   ShieldCheck
 } from 'lucide-react';
+import { usePreferences } from '../context/PreferencesContext';
+import { useAudioPlayer } from '../hooks/useAudioPlayer';
+import { audioPlayerService } from '../services/audioPlayerService';
+import {
+  pauseSpeaking,
+  resumeSpeaking,
+  speakText
+} from '../services/textToSpeechService';
 import type { PageId } from '../types/navigation';
+import { LessonAudioControls } from '../components/LessonAudioControls';
 import { SafeImage } from '../components/SafeImage';
+import { SpeakerButton } from '../components/SpeakerButton';
 import { UpiSimulator } from '../components/UpiSimulator';
 
 interface DigitalPaymentsPageProps {
@@ -21,7 +31,10 @@ const DIGITAL_IMAGE = '/src/assets/images/digital_payments_upi_1797217859890.jpg
 
 export function DigitalPaymentsPage({ onNavigate }: DigitalPaymentsPageProps) {
   const { t } = useTranslation();
+  const { currentLanguage } = usePreferences();
+  const audioState = useAudioPlayer();
   const [checkedSteps, setCheckedSteps] = useState<boolean[]>([false, false, false]);
+  const [activeRuleIdx, setActiveRuleIdx] = useState<number | null>(null);
 
   const rules = t('digitalPayments.rules', {
     returnObjects: true
@@ -63,24 +76,81 @@ export function DigitalPaymentsPage({ onNavigate }: DigitalPaymentsPageProps) {
           <h2 className="mt-7 text-lg font-bold text-slate-900">
             {t('digitalPayments.rulesTitle')}
           </h2>
-          <div className="mt-3 space-y-4">
+          <div className="mt-3">
+            <LessonAudioControls
+              lessonId="digital-payments-rules"
+              title={t('digitalPayments.rulesTitle')}
+              summary={t('digitalPayments.subtitle')}
+              steps={
+                Array.isArray(rules)
+                  ? rules.map((r) => `${r.title}. ${r.desc}`)
+                  : []
+              }
+              compact
+              onActiveStepChange={setActiveRuleIdx}
+            />
+          </div>
+          <div className="mt-3 space-y-3">
             {Array.isArray(rules) &&
-              rules.map((rule) => (
-                <div key={rule.title} className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      {rule.title}
-                    </h3>
-                    <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
-                      {rule.desc}
-                    </p>
+              rules.map((rule, idx) => {
+                const clipId = `upi-rule-${idx}`;
+                return (
+                  <div
+                    key={rule.title}
+                    className={`flex items-start justify-between gap-3 rounded-xl border p-3 transition-colors ${
+                      activeRuleIdx === idx
+                        ? 'border-[#164b78] bg-sky-50'
+                        : 'border-slate-200 bg-slate-50/70'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2
+                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900">
+                          {rule.title}
+                        </h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
+                          {rule.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    <SpeakerButton
+                      iconOnly
+                      status={audioState.status}
+                      isActive={audioState.activeId === clipId}
+                      idleLabel={t('audioControls.listenStep')}
+                      playingLabel={t('audioControls.pause')}
+                      pausedLabel={t('audioControls.resume')}
+                      onClick={() => {
+                        if (
+                          audioState.activeId === clipId &&
+                          audioState.status === 'playing'
+                        ) {
+                          pauseSpeaking();
+                          return;
+                        }
+                        if (
+                          audioState.activeId === clipId &&
+                          audioState.status === 'paused'
+                        ) {
+                          resumeSpeaking();
+                          return;
+                        }
+                        void speakText({
+                          text: `${rule.title}. ${rule.desc}`,
+                          languageCode: currentLanguage.code,
+                          speed: audioPlayerService.getSnapshot().speed,
+                          activeId: clipId
+                        });
+                      }}
+                    />
                   </div>
-                </div>
-              ))}
+                );
+              })}
           </div>
         </div>
 
