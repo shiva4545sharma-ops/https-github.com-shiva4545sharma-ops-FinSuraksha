@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Circle, X } from 'lucide-react';
+import { useProgress } from '../context/ProgressContext';
 import type { LessonItem } from '../types/navigation';
 
 interface LessonModalProps {
@@ -10,6 +11,7 @@ interface LessonModalProps {
 
 export function LessonModal({ lesson, onClose }: LessonModalProps) {
   const { t } = useTranslation();
+  const { isCompleted, toggleLessonComplete } = useProgress();
 
   useEffect(() => {
     if (!lesson) return;
@@ -21,6 +23,8 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
   }, [lesson, onClose]);
 
   if (!lesson) return null;
+
+  const completed = isCompleted(lesson.id);
 
   return (
     <div
@@ -44,10 +48,19 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className="flex items-center gap-2 text-sm font-medium text-emerald-700">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-emerald-700">
           <span>{lesson.category}</span>
           <span aria-hidden="true">·</span>
           <span>{lesson.time}</span>
+          {completed && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-emerald-800">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                <span>{t('progress.completedBadge')}</span>
+              </span>
+            </>
+          )}
         </div>
 
         <h2
@@ -80,13 +93,35 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
           ))}
         </ul>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-6 min-h-[44px] w-full rounded-lg bg-[#164b78] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e]"
-        >
-          {t('common.gotIt')}
-        </button>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => toggleLessonComplete(lesson.id)}
+            aria-pressed={completed}
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
+              completed
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                : 'border-slate-300 bg-white text-slate-800 hover:border-[#164b78] hover:bg-slate-50'
+            }`}
+          >
+            {completed ? (
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+            ) : (
+              <Circle className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            )}
+            <span>
+              {completed ? t('progress.markIncomplete') : t('progress.markComplete')}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[44px] rounded-lg bg-[#164b78] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e]"
+          >
+            {t('common.gotIt')}
+          </button>
+        </div>
       </div>
     </div>
   );

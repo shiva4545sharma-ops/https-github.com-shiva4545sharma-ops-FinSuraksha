@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, AlertCircle, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Landmark,
+  RotateCcw,
+  ShieldCheck
+} from 'lucide-react';
+import { useProgress } from '../context/ProgressContext';
 
 interface QuizQuestion {
   q: string;
@@ -10,26 +19,94 @@ interface QuizQuestion {
   bad: string;
 }
 
+type QuizTrack = 'cyber' | 'banking';
+
 export function SafetyQuiz() {
   const { t } = useTranslation();
-  const questions = t('cyberSafety.questions', {
+  const { isCompleted, markLessonComplete } = useProgress();
+
+  const cyberQuestions = t('cyberSafety.questions', {
+    returnObjects: true
+  }) as QuizQuestion[];
+  const bankingQuestions = t('cyberSafety.bankingQuestions', {
     returnObjects: true
   }) as QuizQuestion[];
 
-  const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
+  const [track, setTrack] = useState<QuizTrack>('cyber');
+  const [indexByTrack, setIndexByTrack] = useState<Record<QuizTrack, number>>({
+    cyber: 0,
+    banking: 0
+  });
+  const [answersByTrack, setAnswersByTrack] = useState<
+    Record<QuizTrack, Record<number, number>>
+  >({
+    cyber: {},
+    banking: {}
+  });
+  const [checkedByTrack, setCheckedByTrack] = useState<
+    Record<QuizTrack, Record<number, boolean>>
+  >({
+    cyber: {},
+    banking: {}
+  });
 
-  if (!Array.isArray(questions) || questions.length === 0) return null;
+  const questions =
+    track === 'cyber'
+      ? Array.isArray(cyberQuestions)
+        ? cyberQuestions
+        : []
+      : Array.isArray(bankingQuestions)
+        ? bankingQuestions
+        : [];
 
-  const safeIndex = Math.min(index, questions.length - 1);
+  if (questions.length === 0) return null;
+
+  const safeIndex = Math.min(indexByTrack[track], questions.length - 1);
   const current = questions[safeIndex];
+  const selected = answersByTrack[track][safeIndex] ?? null;
+  const checked = Boolean(checkedByTrack[track][safeIndex]);
   const isCorrect = selected === current.correct;
 
+  const checkedCount = questions.filter((_, idx) => checkedByTrack[track][idx]).length;
+  const correctCount = questions.filter(
+    (q, idx) => checkedByTrack[track][idx] && answersByTrack[track][idx] === q.correct
+  ).length;
+  const trackLessonId = track === 'cyber' ? 'cyber-quiz' : 'banking-quiz';
+  const trackCompleted = isCompleted(trackLessonId);
+
   const handleSelectQuestion = (nextIndex: number) => {
-    setIndex(nextIndex);
-    setSelected(null);
-    setChecked(false);
+    setIndexByTrack((prev) => ({ ...prev, [track]: nextIndex }));
+  };
+
+  const handleChooseOption = (optIdx: number) => {
+    setAnswersByTrack((prev) => ({
+      ...prev,
+      [track]: { ...prev[track], [safeIndex]: optIdx }
+    }));
+    setCheckedByTrack((prev) => ({
+      ...prev,
+      [track]: { ...prev[track], [safeIndex]: false }
+    }));
+  };
+
+  const handleCheckAnswer = () => {
+    if (selected === null) return;
+    const updatedChecked = { ...checkedByTrack[track], [safeIndex]: true };
+    setCheckedByTrack((prev) => ({
+      ...prev,
+      [track]: updatedChecked
+    }));
+
+    const allChecked = questions.every((_, idx) => Boolean(updatedChecked[idx]));
+    if (allChecked) {
+      markLessonComplete(trackLessonId);
+    }
+  };
+
+  const handleRetake = () => {
+    setIndexByTrack((prev) => ({ ...prev, [track]: 0 }));
+    setAnswersByTrack((prev) => ({ ...prev, [track]: {} }));
+    setCheckedByTrack((prev) => ({ ...prev, [track]: {} }));
   };
 
   return (
@@ -51,19 +128,80 @@ export function SafetyQuiz() {
           <p className="mt-3 text-base leading-relaxed text-slate-600">
             {t('cyberSafety.quizDesc')}
           </p>
+
+          {/* Quiz Track Switcher Tabs */}
+          <div
+            className="mt-5 inline-flex w-full flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
+            role="tablist"
+            aria-label={t('cyberSafety.quizTitle')}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={track === 'cyber'}
+              onClick={() => setTrack('cyber')}
+              className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                track === 'cyber'
+                  ? 'bg-white text-[#164b78] shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t('cyberSafety.quizTabs.cyber')}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={track === 'banking'}
+              onClick={() => setTrack('banking')}
+              className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                track === 'banking'
+                  ? 'bg-white text-[#164b78] shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Landmark className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t('cyberSafety.quizTabs.banking')}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-6 space-y-3">
           <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
             <div
               className="h-full rounded-full bg-emerald-600 transition-all duration-200"
               style={{ width: `${((safeIndex + 1) / questions.length) * 100}%` }}
             />
           </div>
-          <p className="tabular-nums mt-2 text-sm font-medium text-slate-700">
-            {t('cyberSafety.questionLabel')} {safeIndex + 1} {t('cyberSafety.of')}{' '}
-            {questions.length}
-          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium text-slate-700">
+            <span className="tabular-nums">
+              {t('cyberSafety.questionLabel')} {safeIndex + 1} {t('cyberSafety.of')}{' '}
+              {questions.length}
+            </span>
+            <span className="tabular-nums font-bold text-[#164b78]">
+              {t('cyberSafety.scoreSummary')}: {correctCount} / {questions.length}
+            </span>
+          </div>
+
+          {trackCompleted && (
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t('cyberSafety.passedMsg')}</span>
+            </p>
+          )}
+
+          {checkedCount > 0 && (
+            <button
+              type="button"
+              onClick={handleRetake}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#164b78] hover:bg-slate-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('cyberSafety.retakeQuiz')}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -87,12 +225,9 @@ export function SafetyQuiz() {
                 >
                   <input
                     type="radio"
-                    name={`safety-quiz-${safeIndex}`}
+                    name={`quiz-${track}-${safeIndex}`}
                     checked={chosen}
-                    onChange={() => {
-                      setSelected(optIdx);
-                      setChecked(false);
-                    }}
+                    onChange={() => handleChooseOption(optIdx)}
                     className="mt-1 h-4 w-4 accent-[#164b78]"
                   />
                   <span>{option}</span>
@@ -106,7 +241,7 @@ export function SafetyQuiz() {
           <button
             type="button"
             disabled={selected === null}
-            onClick={() => setChecked(true)}
+            onClick={handleCheckAnswer}
             className="min-h-[44px] rounded-lg bg-[#164b78] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t('cyberSafety.checkAnswer')}

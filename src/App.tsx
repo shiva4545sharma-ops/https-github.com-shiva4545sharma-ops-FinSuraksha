@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PreferencesProvider } from './context/PreferencesContext';
+import { ProgressProvider } from './context/ProgressContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { VoicePlaceholderModal } from './components/VoicePlaceholderModal';
@@ -66,24 +67,26 @@ export default function App() {
 
   return (
     <PreferencesProvider>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-        <Navbar
-          currentPage={currentPage}
-          onNavigate={navigate}
-          onOpenVoiceModal={() => setVoiceModalOpen(true)}
-        />
+      <ProgressProvider>
+        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+          <Navbar
+            currentPage={currentPage}
+            onNavigate={navigate}
+            onOpenVoiceModal={() => setVoiceModalOpen(true)}
+          />
 
-        <main id="main-content" className="flex-1">
-          {renderPage()}
-        </main>
+          <main id="main-content" className="flex-1">
+            {renderPage()}
+          </main>
 
-        <Footer onNavigate={navigate} />
+          <Footer onNavigate={navigate} />
 
-        <VoicePlaceholderModal
-          open={voiceModalOpen}
-          onClose={() => setVoiceModalOpen(false)}
-        />
-      </div>
+          <VoicePlaceholderModal
+            open={voiceModalOpen}
+            onClose={() => setVoiceModalOpen(false)}
+          />
+        </div>
+      </ProgressProvider>
     </PreferencesProvider>
   );
 }

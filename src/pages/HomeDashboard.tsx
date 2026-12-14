@@ -6,6 +6,7 @@ import {
   Briefcase,
   CheckCircle2,
   ChevronRight,
+  Circle,
   Globe2,
   Landmark,
   Link2Off,
@@ -13,13 +14,15 @@ import {
   MonitorOff,
   PhoneCall,
   PlayCircle,
+  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   Smartphone,
   Wallet
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
-import type { PageId } from '../types/navigation';
+import { useProgress } from '../context/ProgressContext';
+import type { LessonItem, PageId } from '../types/navigation';
 import { EmergencyBanner } from '../components/EmergencyBanner';
 import { SafeImage } from '../components/SafeImage';
 import { TopicCard } from '../components/TopicCard';
@@ -33,6 +36,14 @@ const HERO_IMAGE = '/src/assets/images/hero_financial_safety_1797217838104.jpg';
 export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
+  const {
+    totalTrackable,
+    completedCount,
+    progressPercent,
+    isCompleted,
+    toggleLessonComplete,
+    resetProgress
+  } = useProgress();
 
   const trustPoints = t('welcome.trustPoints', {
     returnObjects: true
@@ -41,6 +52,44 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
   const safetyTips = t('dashboard.safetyTips', {
     returnObjects: true
   }) as { title: string; desc: string }[];
+
+  const bankingLessons = t('banking.lessons', {
+    returnObjects: true
+  }) as LessonItem[];
+  const finLitLessons = t('financialLiteracy.lessons', {
+    returnObjects: true
+  }) as LessonItem[];
+
+  const safeBankingLessons = Array.isArray(bankingLessons) ? bankingLessons : [];
+  const safeFinLitLessons = Array.isArray(finLitLessons) ? finLitLessons : [];
+
+  const trackableModules: { id: string; label: string; page: PageId }[] = [
+    ...safeBankingLessons.map((lesson) => ({
+      id: lesson.id,
+      label: lesson.title,
+      page: 'banking' as PageId
+    })),
+    {
+      id: 'upi-simulator',
+      label: t('digitalPayments.simulator.title'),
+      page: 'digital-payments'
+    },
+    ...safeFinLitLessons.map((lesson) => ({
+      id: lesson.id,
+      label: lesson.title,
+      page: 'financial-literacy' as PageId
+    })),
+    {
+      id: 'banking-quiz',
+      label: t('cyberSafety.quizTabs.banking'),
+      page: 'cyber-safety'
+    },
+    {
+      id: 'cyber-quiz',
+      label: t('cyberSafety.quizTabs.cyber'),
+      page: 'cyber-safety'
+    }
+  ];
 
   const moduleCards: {
     id: PageId;
@@ -254,7 +303,122 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
         </div>
       </section>
 
-      {/* 3. Main Dashboard Cards (6 Core Modules) */}
+      {/* 3. Persistent Learning Progress Checklist */}
+      <section
+        id="learning-progress"
+        aria-labelledby="progress-heading"
+        className="mx-auto max-w-6xl px-4 sm:px-6"
+      >
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold text-emerald-700">
+                {t('progress.kicker')}
+              </p>
+              <h2
+                id="progress-heading"
+                className="headline-balance mt-1 text-2xl font-bold text-slate-900 sm:text-3xl"
+              >
+                {t('progress.title')}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {t('progress.subtitle')}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="text-right">
+                <p className="tabular-nums text-2xl font-extrabold text-[#164b78]">
+                  {completedCount} {t('progress.ofLabel')} {totalTrackable}
+                </p>
+                <p className="text-xs font-medium text-slate-600">
+                  {t('progress.lessonsLabel')} ({progressPercent}%)
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={resetProgress}
+                disabled={completedCount === 0}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#164b78] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>{t('progress.resetBtn')}</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            role="progressbar"
+            aria-valuenow={completedCount}
+            aria-valuemin={0}
+            aria-valuemax={totalTrackable}
+            aria-label={t('progress.kicker')}
+            className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
+          >
+            <div
+              className="h-full rounded-full bg-emerald-600 transition-all duration-200"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+
+          <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {trackableModules.map((mod) => {
+              const done = isCompleted(mod.id);
+              return (
+                <div
+                  key={mod.id}
+                  className={`flex min-h-[60px] items-center justify-between gap-2 rounded-xl border px-3 py-2.5 transition-colors ${
+                    done
+                      ? 'border-emerald-300 bg-emerald-50/70'
+                      : 'border-slate-200 bg-slate-50'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleLessonComplete(mod.id)}
+                    aria-pressed={done}
+                    aria-label={`${mod.label} — ${
+                      done ? t('progress.completedBadge') : t('progress.markComplete')
+                    }`}
+                    className="flex min-h-[40px] flex-1 items-center gap-2 text-left"
+                  >
+                    {done ? (
+                      <CheckCircle2
+                        className="h-5 w-5 shrink-0 text-emerald-700"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Circle
+                        className="h-5 w-5 shrink-0 text-slate-400"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`text-xs font-semibold leading-snug ${
+                        done ? 'text-emerald-950' : 'text-slate-800'
+                      }`}
+                    >
+                      {mod.label}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(mod.page)}
+                    aria-label={`${t('common.learnMore')}: ${mod.label}`}
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-white hover:text-[#164b78]"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Main Dashboard Cards (6 Core Modules) */}
       <section
         id="learning-modules"
         aria-labelledby="modules-heading"
@@ -380,7 +544,7 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
           </div>
 
           <div
-            className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+            className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
             role="group"
             aria-label={t('common.languageLabel')}
           >
@@ -392,7 +556,7 @@ export function HomeDashboard({ onNavigate }: HomeDashboardProps) {
                   type="button"
                   onClick={() => changeLanguage(lang.code)}
                   aria-pressed={isSelected}
-                  className={`flex min-h-[64px] flex-col items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-150 ${
+                  className={`flex min-h-[72px] flex-col items-start justify-between rounded-xl border p-3.5 text-left transition-all duration-150 ${
                     isSelected
                       ? 'border-[#164b78] bg-[#164b78] text-white shadow-sm'
                       : 'border-slate-200 bg-white text-slate-900 hover:border-[#164b78]'

@@ -35,16 +35,28 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
+  "progress": {
+    "kicker": "Learning Progress",
+    "title": "Your FinSuraksha learning checklist",
+    "subtitle": "Track the lessons, simulations, and quizzes you complete. Progress is saved automatically in this browser.",
+    "completedLabel": "Completed",
+    "ofLabel": "of",
+    "lessonsLabel": "modules completed",
+    "resetBtn": "Reset progress",
+    "markComplete": "Mark as completed",
+    "completedBadge": "Completed",
+    "markIncomplete": "Completed (click to undo)"
+  },
   "voiceModal": {
     "title": "Voice Assistant (Coming in Phase 3)",
     "desc": "Interactive voice guidance in regional Indian languages is planned for Phase 3 of FinSuraksha.",
     "plannedTitle": "What is planned for Phase 3",
     "plannedPoints": [
-      "Step-by-step spoken lessons in Hindi, Kannada, Telugu, Tamil, Malayalam, and English.",
+      "Step-by-step spoken lessons across supported Indian languages and English.",
       "Hands-free voice help for older adults and first-time smartphone users.",
       "Clear audio explanations of banking terms and cyber safety steps."
     ],
-    "note": "In Phase 1, all lessons, calculators, and safety guides are available in readable regional text with adjustable font sizes.",
+    "note": "In Phase 2, all lessons, calculators, the UPI practice simulator, and quizzes are available in 17 languages with adjustable font sizes.",
     "closeBtn": "Close notice"
   },
   "welcome": {
@@ -55,7 +67,7 @@
     "safetyGuideBtn": "Cyber Safety Guide",
     "trustPoints": [
       "Simple step-by-step lessons",
-      "6 regional languages",
+      "17 supported languages",
       "Verified official resources"
     ],
     "heroAlt": "Illustration of family members learning safe mobile banking and savings together"
@@ -67,23 +79,23 @@
     "cards": {
       "banking": {
         "title": "Banking Basics",
-        "desc": "Understand savings accounts, passbooks, ATM cards, KYC rules, and safe branch or app banking.",
+        "desc": "Understand savings accounts, account opening, KYC documents, passbooks, and safe branch or ATM banking.",
         "meta": "Accounts · KYC · Cards"
       },
       "digitalPayments": {
         "title": "Digital Payments",
-        "desc": "Learn how UPI, QR codes, and mobile transfers work safely without risking your money.",
-        "meta": "UPI · QR Codes · PIN Safety"
+        "desc": "Practice with our interactive UPI simulator, learn QR code rules, and protect your UPI PIN.",
+        "meta": "UPI Simulator · QR · PIN"
       },
       "financialLiteracy": {
         "title": "Financial Literacy",
-        "desc": "Plan a family budget, build emergency savings, and calculate loan EMIs before borrowing.",
-        "meta": "Savings · Budget · EMI Tool"
+        "desc": "Plan a monthly budget, use our Budget, Savings, and Loan EMI calculators, and build an emergency fund.",
+        "meta": "Budget · Savings · EMI Tools"
       },
       "cyberSafety": {
         "title": "Cyber Safety",
-        "desc": "Spot fake KYC links, digital arrest scams, payment screenshots, and report fraud on 1930.",
-        "meta": "Scam Signs · Quiz · 1930 Help"
+        "desc": "Spot fake KYC links, digital arrest scams, test yourself in Banking & Cyber quizzes, and report on 1930.",
+        "meta": "Scam Signs · Quizzes · 1930"
       },
       "learnToEarn": {
         "title": "Learn to Earn",
@@ -101,15 +113,15 @@
     "quickItems": {
       "learnBanking": {
         "title": "Learn Banking",
-        "desc": "Accounts, passbooks & KYC"
+        "desc": "Account opening & KYC"
       },
       "understandUpi": {
         "title": "Understand UPI",
-        "desc": "Safe QR & PIN rules"
+        "desc": "Interactive UPI simulator"
       },
       "identifyFraud": {
         "title": "Identify Cyber Fraud",
-        "desc": "Spot scam patterns early"
+        "desc": "Quizzes & scam cases"
       },
       "emergencyHelp": {
         "title": "Emergency Cyber Help",
@@ -117,7 +129,7 @@
       },
       "chooseLanguage": {
         "title": "Choose Your Language",
-        "desc": "Switch between 6 languages"
+        "desc": "17 languages available"
       }
     },
     "safetyKicker": "Cyber Safety Awareness",
@@ -145,16 +157,16 @@
         "desc": "Scammers ask victims to install screen-sharing apps to steal banking details and OTPs."
       }
     ],
-    "safetyAction": "Explore Cyber Safety & Scam Examples",
+    "safetyAction": "Explore Cyber Safety & Quizzes",
     "langStripKicker": "Multilingual Learning",
     "langStripTitle": "Read FinSuraksha in your preferred language",
-    "langStripDesc": "Select a language below. Your choice is saved automatically across page refreshes.",
+    "langStripDesc": "Choose from English and 16 Indian regional languages below. Your selection is saved automatically.",
     "activeIndicator": "Currently selected"
   },
   "banking": {
     "kicker": "Banking Basics",
-    "title": "Everyday banking made clear and safe",
-    "subtitle": "Learn how bank accounts work, how to keep your passbook and ATM card secure, and how official KYC works.",
+    "title": "Everyday banking, account opening, and KYC made clear",
+    "subtitle": "Learn how to open a bank account, prepare official KYC documents, and keep your passbook and ATM card safe.",
     "imgAlt": "Illustration of a bank building, savings passbook, ATM card, and rupee coins",
     "checklistTitle": "Safe Banking Habits Checklist",
     "checklistItems": [
@@ -163,7 +175,7 @@
       "Keep your ATM card PIN separate from your wallet and shield the keypad when entering it.",
       "Complete KYC only inside your bank branch or official verified mobile banking app."
     ],
-    "lessonsTitle": "Core Banking Lessons",
+    "lessonsTitle": "Core Banking & Account-Opening Lessons",
     "lessons": [
       {
         "id": "savings-account",
@@ -178,8 +190,20 @@
         ]
       },
       {
+        "id": "account-opening",
+        "category": "Account Opening",
+        "time": "6 min read",
+        "title": "How to open a bank account step by step",
+        "desc": "Compare account types and follow the safe steps to open an account at a branch or via Video KYC.",
+        "points": [
+          "Decide between a regular savings account or a zero-balance BSBDA/Jan Dhan account.",
+          "Carry original identity and address proof plus passport-size photographs to your chosen branch.",
+          "Add a trusted nominee during account opening so your family can access funds smoothly if needed."
+        ]
+      },
+      {
         "id": "kyc-basics",
-        "category": "Verification",
+        "category": "KYC & Verification",
         "time": "5 min read",
         "title": "How genuine KYC updates work",
         "desc": "Know Your Customer (KYC) keeps your account active, and scammers often pretend to be KYC agents.",
@@ -202,12 +226,48 @@
         ]
       }
     ],
+    "accountOpening": {
+      "title": "Step-by-Step Account Opening Guide",
+      "subtitle": "Follow these four steps when opening your first savings account safely.",
+      "steps": [
+        { "step": "01", "title": "Choose account type", "desc": "Pick a Regular Savings, Basic Zero-Balance (BSBDA), or Joint account." },
+        { "step": "02", "title": "Prepare KYC documents", "desc": "Keep Aadhaar, PAN or Form 60, and two passport photos ready." },
+        { "step": "03", "title": "Complete verification", "desc": "Verify biometrics at the branch or complete official Video KYC." },
+        { "step": "04", "title": "Activate alerts & nominee", "desc": "Link your mobile number for SMS alerts and register a nominee." }
+      ],
+      "accountTypesTitle": "Common Bank Account Types",
+      "accountTypes": [
+        { "title": "Basic Savings (BSBDA / Zero-Balance)", "desc": "No minimum balance penalty; includes passbook and basic RuPay ATM card." },
+        { "title": "Regular Savings Account", "desc": "Full mobile banking, cheque book, and higher daily transfer limits." },
+        { "title": "Fixed & Recurring Deposits", "desc": "Lock monthly or lump-sum savings for higher fixed interest over time." }
+      ]
+    },
+    "kycDocs": {
+      "title": "Banking Documents & KYC Readiness",
+      "subtitle": "Check off the Officially Valid Documents (OVDs) you have ready before visiting a bank.",
+      "readinessCount": "documents ready",
+      "docs": [
+        { "id": "aadhaar", "name": "Aadhaar Card", "purpose": "Widely used proof of identity and address for e-KYC." },
+        { "id": "pan", "name": "PAN Card (or Form 60)", "purpose": "Required for tax compliance, deposits, and full-limit accounts." },
+        { "id": "voter", "name": "Voter ID / Driving Licence / Passport", "purpose": "Alternative Officially Valid Documents accepted by RBI rules." },
+        { "id": "nrega", "name": "NREGA Job Card", "purpose": "Accepted for opening basic savings accounts in rural areas." },
+        { "id": "photo", "name": "Recent Passport Photographs", "purpose": "Needed for physical branch account-opening forms." }
+      ],
+      "realVsFakeTitle": "Real Bank KYC vs Fake KYC Scam",
+      "realLabel": "Genuine Bank Process",
+      "fakeLabel": "Scam Warning Sign",
+      "comparisons": [
+        { "real": "Done at your branch or inside the official verified bank app.", "fake": "Asks you to tap a shortened SMS or WhatsApp link urgently." },
+        { "real": "Never asks for your ATM PIN, UPI PIN, CVV, or banking OTP.", "fake": "Demands OTP or remote screen-sharing app to 'verify' your card." },
+        { "real": "Gives clear advance notice with official branch contact details.", "fake": "Threatens your account or SIM will be blocked within 2 hours." }
+      ]
+    },
     "modalRemember": "Key things to remember"
   },
   "digitalPayments": {
     "kicker": "Digital Payments",
-    "title": "Make every UPI and digital payment safely",
-    "subtitle": "Understand how UPI works, check recipient details before paying, and practice safe habits without risk.",
+    "title": "Practice UPI and digital payments safely",
+    "subtitle": "Understand how UPI works, practice approving or rejecting real-world payment scenarios, and protect your PIN.",
     "imgAlt": "Illustration of scanning a shop QR code with a verified payment shield",
     "rulesTitle": "Three Rules Before You Tap Pay",
     "rules": [
@@ -224,6 +284,63 @@
         "desc": "Decline unknown payment requests in your UPI app immediately instead of pressing approve."
       }
     ],
+    "simulator": {
+      "kicker": "Interactive Practice Sandbox",
+      "title": "UPI & Digital Banking Practice Simulator",
+      "subtitle": "Choose a scenario below, verify the details on screen, and test your decision using the practice keypad.",
+      "badge": "PRACTICE MODE · NO REAL MONEY",
+      "scenarioLabel": "Choose a practice scenario",
+      "scenarios": [
+        {
+          "id": "shop",
+          "label": "1. Pay Local Grocery Shop",
+          "recipient": "Lakshmi Kirana Store",
+          "upiId": "lakshmi.kirana@okbank",
+          "amount": "₹450",
+          "note": "Monthly rice & groceries",
+          "isScam": false,
+          "feedbackTitle": "Safe Payment Practised!",
+          "feedbackBody": "You checked the shopkeeper's verified name, confirmed ₹450, and entered your PIN only because YOU are sending money."
+        },
+        {
+          "id": "bill",
+          "label": "2. Pay Electricity Bill",
+          "recipient": "State Power Utility Board",
+          "upiId": "electricity.bill@bharatbill",
+          "amount": "₹1,280",
+          "note": "Consumer No. 409281",
+          "isScam": false,
+          "feedbackTitle": "Bill Payment Practised!",
+          "feedbackBody": "You verified the official biller name and exact bill amount before entering your PIN."
+        },
+        {
+          "id": "refund-trap",
+          "label": "3. Caller Says 'Enter PIN to Receive Refund'",
+          "recipient": "Unknown Caller — Refund Dept",
+          "upiId": "claim.prize88@randompay",
+          "amount": "₹2,000",
+          "note": "Cashback collect request",
+          "isScam": true,
+          "feedbackTitle": "Scam Trap Stopped!",
+          "feedbackBody": "Good catch or important lesson: Entering a UPI PIN ALWAYS sends money OUT of your account. Never enter your PIN or approve a collect request to receive money or refunds."
+        }
+      ],
+      "recipientLabel": "Recipient",
+      "upiIdLabel": "UPI ID",
+      "amountLabel": "Amount",
+      "purposeLabel": "Note",
+      "pinPrompt": "Enter 4-digit practice PIN (e.g. 1234) to approve, or Decline if unsafe",
+      "pinDigitsLabel": "Practice PIN digits entered",
+      "verifyPayBtn": "Approve & Enter Practice PIN",
+      "declineBtn": "Decline / Reject Request",
+      "resetBtn": "Try Another Scenario",
+      "clearPin": "Clear",
+      "backspace": "Delete",
+      "scamBlockedTitle": "Wait — Look Closely at This Request!",
+      "successTitle": "Practice Complete",
+      "markDoneBtn": "Save UPI Simulator as Completed",
+      "disclaimer": "Educational simulator only. No bank account is connected and no real money moves."
+    },
     "practiceTitle": "Interactive Safe Payment Checklist",
     "practiceSub": "Tap each step below to practice verifying a payment",
     "practiceAmount": "₹1,000",
@@ -240,7 +357,7 @@
   "financialLiteracy": {
     "kicker": "Financial Literacy",
     "title": "Plan your budget, savings, and loans wisely",
-    "subtitle": "Manage monthly income calmly, prepare an emergency buffer, and understand what a loan really costs before signing.",
+    "subtitle": "Use interactive Budget, Savings, and Loan EMI calculators to plan household money and borrow safely.",
     "pillarsTitle": "Three Simple Money Principles",
     "pillars": [
       {
@@ -256,7 +373,7 @@
         "desc": "Before taking any loan, compare the annual interest rate, processing fee, and monthly EMI against your steady income."
       }
     ],
-    "lessonsTitle": "Money Management Lessons",
+    "lessonsTitle": "Financial Literacy Lessons",
     "lessons": [
       {
         "id": "family-budget",
@@ -268,6 +385,18 @@
           "Write down all monthly household income sources first.",
           "Separate fixed essentials like rent, groceries, and electricity from occasional wants.",
           "Review your spending at the end of each month and adjust gently."
+        ]
+      },
+      {
+        "id": "emergency-fund",
+        "category": "Savings",
+        "time": "5 min read",
+        "title": "Build an emergency safety fund",
+        "desc": "Protect your family from sudden medical bills or job gaps without taking high-cost emergency loans.",
+        "points": [
+          "Start small—saving even ₹500 to ₹1,000 every month builds security over time.",
+          "Keep emergency savings in a separate, easy-to-withdraw bank savings account.",
+          "Refill your emergency fund first whenever you need to withdraw from it."
         ]
       },
       {
@@ -283,6 +412,37 @@
         ]
       }
     ],
+    "budgetCalc": {
+      "kicker": "Budget Calculator",
+      "title": "Monthly Family Budget Planner",
+      "intro": "Enter your monthly income, essential needs, discretionary wants, and planned savings to see if your budget balances.",
+      "incomeLabel": "Monthly household income (₹)",
+      "needsLabel": "Essential needs — rent, food, bills, health (₹)",
+      "wantsLabel": "Flexible wants — dining, travel, shopping (₹)",
+      "savingsLabel": "Monthly savings goal (₹)",
+      "totalExpensesLabel": "Total planned outflow",
+      "balanceLabel": "Remaining monthly balance",
+      "surplusStatus": "Balanced budget with surplus",
+      "deficitStatus": "Outflow exceeds monthly income",
+      "breakdownTitle": "Income allocation breakdown",
+      "needsShare": "Needs",
+      "wantsShare": "Wants",
+      "savingsShare": "Savings",
+      "tipHealthy": "Great habit: your planned outflow stays within your income and sets aside savings.",
+      "tipAdjust": "Tip: trim non-essential wants or adjust targets so your expenses and savings fit comfortably within income."
+    },
+    "savingsCalc": {
+      "kicker": "Savings Calculator",
+      "title": "Compound Savings & Goal Estimator",
+      "intro": "See how regular monthly savings in a Recurring Deposit or savings plan grow over time with compound interest.",
+      "monthlyLabel": "Monthly saving amount (₹)",
+      "rateLabel": "Expected annual interest rate (%)",
+      "yearsLabel": "Saving duration (years)",
+      "investedLabel": "Total amount you deposit",
+      "interestEarnedLabel": "Estimated interest earned",
+      "maturityLabel": "Estimated maturity total",
+      "disclaimer": "Illustrative monthly compounding estimate for educational planning. Actual bank RD/FD rates and taxes may vary."
+    },
     "calcKicker": "Loan EMI Calculator",
     "calcTitle": "Understand what a loan may really cost",
     "calcIntro": "Adjust the loan amount, annual interest rate, and months below to estimate your monthly payment and total interest.",
@@ -298,7 +458,7 @@
   "cyberSafety": {
     "kicker": "Cyber Safety",
     "title": "Recognise cyber scams and act fast",
-    "subtitle": "Learn the warning signs of common financial frauds in India, test your instincts, and know where to report immediately.",
+    "subtitle": "Learn the warning signs of common financial frauds in India, test your instincts in Banking & Cyber Safety quizzes, and know where to report immediately.",
     "imgAlt": "Illustration of a protective shield blocking suspicious scam messages away from a phone",
     "rulesTitle": "Essential Cyber Safety Rules",
     "scamTitle": "Common Scam Case Studies",
@@ -361,9 +521,16 @@
         "action": "Check the lender on RBI's official website before installing any loan app or sharing personal documents."
       }
     ],
-    "quizKicker": "Quick Safety Check",
-    "quizTitle": "Test your scam awareness",
-    "quizDesc": "Practice spotting traps safely with short everyday scenarios.",
+    "quizKicker": "Knowledge Check Quizzes",
+    "quizTitle": "Banking & Cyber Safety Quizzes",
+    "quizDesc": "Switch between Cyber Safety and Banking Basics quizzes to test your everyday financial decision-making.",
+    "quizTabs": {
+      "cyber": "Cyber Safety Quiz",
+      "banking": "Banking Basics Quiz"
+    },
+    "scoreSummary": "Your score",
+    "retakeQuiz": "Restart quiz",
+    "passedMsg": "Quiz recorded in your learning progress!",
     "questionLabel": "Question",
     "of": "of",
     "checkAnswer": "Check answer",
@@ -402,6 +569,41 @@
         "correct": 0,
         "good": "Correct! Never install screen-sharing or remote-access apps for anyone claiming to be customer support.",
         "bad": "Unsafe! Remote-access apps give strangers control over your phone and banking messages."
+      }
+    ],
+    "bankingQuestions": [
+      {
+        "q": "Which document is commonly accepted along with identity proof to open a Basic Savings (BSBDA) bank account?",
+        "options": [
+          "An Officially Valid Document such as Aadhaar, Voter ID, Passport, or NREGA Job Card",
+          "Only a social media profile screenshot",
+          "A handwritten letter from a neighbour without ID"
+        ],
+        "correct": 0,
+        "good": "Correct! RBI recognises Officially Valid Documents like Aadhaar, Voter ID, Passport, Driving Licence, and NREGA Job Card.",
+        "bad": "Not quite. Banks require an Officially Valid Document (OVD) such as Aadhaar, Voter ID, Passport, or NREGA Job Card."
+      },
+      {
+        "q": "Why should you register a nominee when opening a bank savings account?",
+        "options": [
+          "It lets a friend spend your money daily",
+          "It helps your chosen family member claim account funds smoothly in an emergency",
+          "It removes the need for a PIN"
+        ],
+        "correct": 1,
+        "good": "Correct! Adding a nominee protects your family by simplifying fund claims if anything happens to you.",
+        "bad": "Actually, a nominee only receives funds after the account holder passes away—it helps your family avoid legal delays."
+      },
+      {
+        "q": "Where should you complete a genuine bank KYC update?",
+        "options": [
+          "Only inside your bank branch or official verified bank app",
+          "Through an unknown shortened link sent on WhatsApp",
+          "By telling your ATM PIN to a caller"
+        ],
+        "correct": 0,
+        "good": "Correct! Genuine KYC updates are always done through official branches or verified bank apps.",
+        "bad": "Be careful! Never use random WhatsApp links or share PINs/OTPs for KYC."
       }
     ],
     "demoNoticeTitle": "How verified safety advisories work",
@@ -556,8 +758,8 @@
         "desc": "We link directly to RBI, SEBI, NPCI, CERT-In, Sanchar Saathi, and the National Cyber Crime Portal."
       }
     ],
-    "languagesTitle": "Regional Language Access",
-    "languagesDesc": "Phase 1 supports full interface and lesson translations across English, Hindi, Kannada, Telugu, Tamil, and Malayalam, with your selected language saved automatically.",
+    "languagesTitle": "Regional Language Access (17 Languages)",
+    "languagesDesc": "Phase 2 provides full translations across English and 16 Indian regional languages with automatic saving across page refreshes.",
     "resourcesTitle": "Trusted Official Resources",
     "resourcesDesc": "Always verify banking, investment, and cybercrime guidance on these official Indian portals.",
     "resources": [

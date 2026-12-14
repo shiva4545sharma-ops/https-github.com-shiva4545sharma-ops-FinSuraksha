@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   Globe2,
   Menu,
@@ -215,9 +216,10 @@ export function Navbar({ currentPage, onNavigate, onOpenVoiceModal }: NavbarProp
                       >
                         <span>{item.label}</span>
                         {active && (
-                          <span className="text-xs font-semibold text-emerald-700">
-                            ●
-                          </span>
+                          <CheckCircle2
+                            className="h-4 w-4 shrink-0 text-emerald-700"
+                            aria-hidden="true"
+                          />
                         )}
                       </button>
                     );

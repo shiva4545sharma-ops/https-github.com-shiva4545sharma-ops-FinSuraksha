@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { PageId } from '../types/navigation';
 import { SafeImage } from '../components/SafeImage';
+import { UpiSimulator } from '../components/UpiSimulator';
 
 interface DigitalPaymentsPageProps {
   onNavigate: (page: PageId) => void;
@@ -94,6 +95,9 @@ export function DigitalPaymentsPage({ onNavigate }: DigitalPaymentsPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Interactive UPI & Digital Banking Practice Simulator */}
+      <UpiSimulator />
 
       {/* Interactive Safe Payment Practice Card */}
       <section
