@@ -65,6 +65,8 @@ export function VideoLessonViewer({
 
   const videoLangCode = resolveVideoLanguageCode(currentLanguage.code);
   const localized = getLocalizedLessonContent(lesson, videoLangCode);
+  const hasLocalizedContent = Boolean(lesson.localized[videoLangCode]);
+  const contentLanguageCode = hasLocalizedContent ? currentLanguage.code : lesson.originalLanguage;
   const completed = isVideoCompleted(lesson.id);
 
   const languageNames = Object.fromEntries(
@@ -106,7 +108,7 @@ export function VideoLessonViewer({
     }
     const res = await speakText({
       text: `${localized.title}. ${localized.narrationScript}`,
-      languageCode: currentLanguage.code,
+      languageCode: contentLanguageCode,
       speed: audioPlayerService.getSnapshot().speed,
       activeId: clipId
     });
@@ -120,7 +122,7 @@ export function VideoLessonViewer({
     stopSpeaking();
     const res = await speakText({
       text: `${localized.title}. ${localized.narrationScript}`,
-      languageCode: currentLanguage.code,
+      languageCode: contentLanguageCode,
       speed: audioPlayerService.getSnapshot().speed,
       activeId: clipId
     });
@@ -325,6 +327,12 @@ export function VideoLessonViewer({
               </button>
             </div>
           </div>
+
+          {!hasLocalizedContent && (
+            <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+              This lesson is currently available in {lesson.originalLanguage.toUpperCase()}. The app interface can still use your selected language.
+            </p>
+          )}
 
           {voiceError && (
             <p
