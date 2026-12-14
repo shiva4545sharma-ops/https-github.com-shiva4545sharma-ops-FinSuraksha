@@ -89,7 +89,7 @@ export function VideoListenMode({
   if (!activeLesson) return null;
 
   const localized = getLocalizedLessonContent(activeLesson, videoLangCode);
-  const hasLocalizedContent = Boolean(activeLesson.localized[videoLangCode]);
+  const hasLocalizedContent = currentLanguage.code === videoLangCode && Boolean(activeLesson.localized[videoLangCode]);
   const contentLanguageCode = hasLocalizedContent ? currentLanguage.code : activeLesson.originalLanguage;
   const clipId = `video-listen-${activeLesson.id}-${videoLangCode}`;
   const isThisAudio = audioState.activeId === clipId;
