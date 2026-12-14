@@ -26,19 +26,22 @@ import { usePreferences } from '../context/PreferencesContext';
 import { useProgress } from '../context/ProgressContext';
 import type { LessonItem, PageId } from '../types/navigation';
 import { EmergencyBanner } from '../components/EmergencyBanner';
+import { HomeAlertNotificationBanner } from '../components/HomeAlertNotificationBanner';
 import { SafeImage } from '../components/SafeImage';
 import { TopicCard } from '../components/TopicCard';
 
 interface HomeDashboardProps {
   onNavigate: (page: PageId) => void;
   onOpenListenMode: () => void;
+  onOpenAlert: (alertId: string) => void;
 }
 
 const HERO_IMAGE = '/src/assets/images/hero_financial_safety_1797217838104.jpg';
 
 export function HomeDashboard({
   onNavigate,
-  onOpenListenMode
+  onOpenListenMode,
+  onOpenAlert
 }: HomeDashboardProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
@@ -271,6 +274,12 @@ export function HomeDashboard({
         </div>
       </section>
 
+      {/* Verified Cyber Safety Alert Notification Banner */}
+      <HomeAlertNotificationBanner
+        onOpenAlert={onOpenAlert}
+        onViewAllAlerts={() => onNavigate('cyber-alerts')}
+      />
+
       {/* 2. Quick Access Section */}
       <section aria-labelledby="quick-access-heading" className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-6">
@@ -492,14 +501,25 @@ export function HomeDashboard({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('cyber-safety')}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#164b78] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e]"
-            >
-              <span>{t('dashboard.safetyAction')}</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNavigate('cyber-alerts')}
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-5 py-2.5 text-sm font-bold text-rose-900 transition-colors hover:bg-rose-100"
+              >
+                <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t('cyberAlerts.viewVerifiedAlertsCta')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('cyber-safety')}
+                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#164b78] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#113a5e]"
+              >
+                <span>{t('dashboard.safetyAction')}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

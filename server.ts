@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { mountCyberAlertsRoutes } from './server/cyberAlertsBackend.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1370,6 +1371,8 @@ app.delete('/api/admin/videos/:id', requireAdminAuth, (req: Request, res: Respon
 
   res.status(404).json({ error: 'Custom video entry not found. Use Unpublish to hide built-in lessons.' });
 });
+
+mountCyberAlertsRoutes(app, DATA_DIR, requireAdminAuth, createRateLimiter);
 
 async function startServer() {
   if (!IS_PROD) {

@@ -123,6 +123,32 @@ export function CyberSafetyPage({ onNavigate }: CyberSafetyPageProps) {
           </div>
         </section>
 
+        {/* Cross-link to Phase 5 Verified Cyber Safety Alerts Dashboard */}
+        <section className="flex flex-col gap-4 rounded-2xl border border-rose-200 bg-rose-50/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-start gap-3.5">
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-800">
+              <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
+                {t('cyberAlerts.title')}
+              </h2>
+              <p className="mt-1 text-sm text-slate-700">
+                {t('cyberAlerts.crossLinkDesc')}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('cyber-alerts')}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#164b78] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#113a5e]"
+          >
+            <span>{t('cyberAlerts.viewVerifiedAlertsCta')}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </section>
+
         {/* Searchable Scam Library */}
         <ScamLibrary />
 

@@ -78,6 +78,7 @@ export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
     { id: 'digital-payments', label: t('nav.digitalPayments') },
     { id: 'financial-literacy', label: t('nav.financialLiteracy') },
     { id: 'cyber-safety', label: t('nav.cyberSafety') },
+    { id: 'cyber-alerts', label: t('nav.cyberAlerts') },
     { id: 'learn-to-earn', label: t('nav.learnToEarn') },
     { id: 'watch-and-learn', label: t('nav.watchAndLearn') },
     { id: 'about', label: t('nav.aboutUs') }
@@ -158,7 +159,7 @@ export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
           {/* Zone 2: Clean Desktop Navigation Links + Dropdown */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-5 lg:flex"
           >
             <button
               type="button"
@@ -228,6 +229,19 @@ export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
                 </div>
               )}
             </div>
+
+            <button
+              type="button"
+              onClick={() => handleSelectPage('cyber-alerts')}
+              aria-current={currentPage === 'cyber-alerts' ? 'page' : undefined}
+              className={`whitespace-nowrap shrink-0 border-b-2 py-2 text-sm font-semibold transition-colors ${
+                currentPage === 'cyber-alerts'
+                  ? 'border-[#164b78] text-[#164b78]'
+                  : 'border-transparent text-slate-700 hover:border-slate-300 hover:text-[#164b78]'
+              }`}
+            >
+              {t('nav.cyberAlerts')}
+            </button>
 
             <button
               type="button"

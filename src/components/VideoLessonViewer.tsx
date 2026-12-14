@@ -141,6 +141,7 @@ export function VideoLessonViewer({
     'cyber-safety': t('nav.cyberSafety'),
     'learn-to-earn': t('nav.learnToEarn'),
     'watch-and-learn': t('nav.watchAndLearn'),
+    'cyber-alerts': t('nav.cyberAlerts'),
     about: t('nav.aboutUs'),
     'voice-assistant': t('nav.saathi')
   };

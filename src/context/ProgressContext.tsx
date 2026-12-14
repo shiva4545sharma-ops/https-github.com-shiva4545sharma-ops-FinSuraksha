@@ -21,22 +21,31 @@ interface ProgressState {
   completedLessons: string[];
   kycCheckedDocs: string[];
   completedVideoLessons: string[];
+  completedAlertQuizzes: string[];
+  dismissedAlertIds: string[];
 }
 
 interface ProgressContextValue {
   completedLessons: string[];
   kycCheckedDocs: string[];
   completedVideoLessons: string[];
+  completedAlertQuizzes: string[];
+  dismissedAlertIds: string[];
   totalTrackable: number;
   completedCount: number;
   videoCompletedCount: number;
+  alertQuizCompletedCount: number;
   progressPercent: number;
   isCompleted: (id: string) => boolean;
   isVideoCompleted: (id: string) => boolean;
+  isAlertQuizCompleted: (id: string) => boolean;
+  isAlertDismissed: (id: string) => boolean;
   toggleLessonComplete: (id: string) => void;
   markLessonComplete: (id: string) => void;
   toggleVideoComplete: (id: string) => void;
   markVideoComplete: (id: string) => void;
+  markAlertQuizComplete: (id: string) => void;
+  dismissAlertBanner: (id: string) => void;
   toggleKycDoc: (docId: string) => void;
   resetProgress: () => void;
 }
@@ -57,20 +66,38 @@ function loadStoredProgress(): ProgressState {
           : [],
         completedVideoLessons: Array.isArray(parsed.completedVideoLessons)
           ? parsed.completedVideoLessons.filter((x): x is string => typeof x === 'string')
+          : [],
+        completedAlertQuizzes: Array.isArray(parsed.completedAlertQuizzes)
+          ? parsed.completedAlertQuizzes.filter((x): x is string => typeof x === 'string')
+          : [],
+        dismissedAlertIds: Array.isArray(parsed.dismissedAlertIds)
+          ? parsed.dismissedAlertIds.filter((x): x is string => typeof x === 'string')
           : []
       };
     }
   } catch {
     // Ignore storage errors
   }
-  return { completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] };
+  return {
+    completedLessons: [],
+    kycCheckedDocs: [],
+    completedVideoLessons: [],
+    completedAlertQuizzes: [],
+    dismissedAlertIds: []
+  };
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<ProgressState>(() =>
     typeof window !== 'undefined'
       ? loadStoredProgress()
-      : { completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] }
+      : {
+          completedLessons: [],
+          kycCheckedDocs: [],
+          completedVideoLessons: [],
+          completedAlertQuizzes: [],
+          dismissedAlertIds: []
+        }
   );
 
   useEffect(() => {
@@ -83,6 +110,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const isCompleted = (id: string) => state.completedLessons.includes(id);
   const isVideoCompleted = (id: string) => state.completedVideoLessons.includes(id);
+  const isAlertQuizCompleted = (id: string) => state.completedAlertQuizzes.includes(id);
+  const isAlertDismissed = (id: string) => state.dismissedAlertIds.includes(id);
 
   const markLessonComplete = (id: string) => {
     setState((prev) =>
@@ -118,6 +147,22 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  const markAlertQuizComplete = (id: string) => {
+    setState((prev) =>
+      prev.completedAlertQuizzes.includes(id)
+        ? prev
+        : { ...prev, completedAlertQuizzes: [...prev.completedAlertQuizzes, id] }
+    );
+  };
+
+  const dismissAlertBanner = (id: string) => {
+    setState((prev) =>
+      prev.dismissedAlertIds.includes(id)
+        ? prev
+        : { ...prev, dismissedAlertIds: [...prev.dismissedAlertIds, id] }
+    );
+  };
+
   const toggleKycDoc = (docId: string) => {
     setState((prev) => ({
       ...prev,
@@ -128,7 +173,13 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetProgress = () => {
-    setState({ completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] });
+    setState({
+      completedLessons: [],
+      kycCheckedDocs: [],
+      completedVideoLessons: [],
+      completedAlertQuizzes: [],
+      dismissedAlertIds: []
+    });
   };
 
   const totalTrackable = TRACKABLE_LESSONS.length;
@@ -136,6 +187,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     (TRACKABLE_LESSONS as readonly string[]).includes(id)
   ).length;
   const videoCompletedCount = state.completedVideoLessons.length;
+  const alertQuizCompletedCount = state.completedAlertQuizzes.length;
   const progressPercent = Math.round((completedCount / totalTrackable) * 100);
 
   const value = useMemo<ProgressContextValue>(
@@ -143,16 +195,23 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       completedLessons: state.completedLessons,
       kycCheckedDocs: state.kycCheckedDocs,
       completedVideoLessons: state.completedVideoLessons,
+      completedAlertQuizzes: state.completedAlertQuizzes,
+      dismissedAlertIds: state.dismissedAlertIds,
       totalTrackable,
       completedCount,
       videoCompletedCount,
+      alertQuizCompletedCount,
       progressPercent,
       isCompleted,
       isVideoCompleted,
+      isAlertQuizCompleted,
+      isAlertDismissed,
       toggleLessonComplete,
       markLessonComplete,
       toggleVideoComplete,
       markVideoComplete,
+      markAlertQuizComplete,
+      dismissAlertBanner,
       toggleKycDoc,
       resetProgress
     }),
