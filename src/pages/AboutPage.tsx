@@ -168,6 +168,66 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
         </section>
 
+
+        {/* Project links */}
+        <section aria-labelledby="project-links-heading">
+          <h2
+            id="project-links-heading"
+            className="text-2xl font-bold text-slate-900 sm:text-3xl"
+          >
+            Project links
+          </h2>
+          <p className="mt-2 max-w-3xl text-base text-slate-600">
+            Explore the live FinSuraksha website, its source repositories, and the Google AI Studio project.
+          </p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                name: 'Live website',
+                desc: 'Open the published FinSuraksha website.',
+                url: 'https://fin-suraksha.vercel.app/',
+                tag: 'LIVE WEBSITE'
+              },
+              {
+                name: 'Google AI Studio',
+                desc: 'Open the AI Studio project for the latest version.',
+                url: 'https://ai.studio/apps/730e35b1-dfc3-49ca-9258-d070f0a7bb4d',
+                tag: 'AI STUDIO'
+              },
+              {
+                name: 'Original GitHub repository',
+                desc: 'Browse the original FinSuraksha source code.',
+                url: 'https://github.com/shiva4545sharma-ops/FinSuraksha',
+                tag: 'GITHUB'
+              },
+              {
+                name: 'Latest GitHub repository',
+                desc: 'Browse the latest AI Studio-generated source code.',
+                url: 'https://github.com/shiva4545sharma-ops/https-github.com-shiva4545sharma-ops-FinSuraksha',
+                tag: 'LATEST SOURCE'
+              }
+            ].map((project) => (
+              <a
+                key={project.name}
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-[#164b78]/40 hover:shadow-md"
+              >
+                <div>
+                  <p className="text-xs font-bold text-emerald-700">{project.tag}</p>
+                  <h3 className="mt-2 text-lg font-bold text-slate-900">{project.name}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{project.desc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#164b78]">
+                  <span>Open link</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
           {t('common.educationalDisclaimer')}
         </p>
