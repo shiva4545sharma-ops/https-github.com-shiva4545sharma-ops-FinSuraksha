@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -486,6 +487,889 @@ app.post(
     }
   }
 );
+
+// ---------------------------------------------------------------------------
+// Phase 4: Video Learning Centre CMS & Authenticated Admin Management
+// ---------------------------------------------------------------------------
+
+const DATA_DIR = path.resolve(__dirname, 'data');
+const CMS_VIDEOS_FILE = path.join(DATA_DIR, 'cms-videos.json');
+const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
+
+const VALID_CMS_CATEGORIES = new Set([
+  'banking-basics',
+  'open-bank-account',
+  'atm-card-safety',
+  'upi-digital-payments',
+  'online-banking-safety',
+  'cyber-fraud-awareness',
+  'financial-literacy',
+  'saving-budgeting',
+  'digital-skills-career',
+  'government-awareness'
+]);
+
+const VALID_CMS_LANGUAGES = new Set(['en', 'hi', 'kn', 'te', 'ta', 'ml']);
+const VALID_YOUTUBE_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
+const ALLOWED_YOUTUBE_HOSTS_SERVER = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+  'www.youtu.be',
+  'youtube-nocookie.com',
+  'www.youtube-nocookie.com'
+]);
+
+function extractYouTubeIdServer(input: string): string | null {
+  const trimmed = input.trim();
+  if (!trimmed || trimmed.length > 300) return null;
+  if (/[<>"'`\s]/.test(trimmed) && !trimmed.startsWith('http')) {
+    return null;
+  }
+  if (VALID_YOUTUBE_ID_REGEX.test(trimmed)) {
+    return trimmed;
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!ALLOWED_YOUTUBE_HOSTS_SERVER.has(host)) {
+    return null;
+  }
+  let candidate: string | null = null;
+  if (host === 'youtu.be' || host === 'www.youtu.be') {
+    candidate = parsed.pathname.replace(/^\/+/, '').split('/')[0] ?? null;
+  } else if (parsed.pathname === '/watch') {
+    candidate = parsed.searchParams.get('v');
+  } else if (parsed.pathname.startsWith('/embed/')) {
+    candidate = parsed.pathname.slice('/embed/'.length).split('/')[0] ?? null;
+  } else if (parsed.pathname.startsWith('/shorts/')) {
+    candidate = parsed.pathname.slice('/shorts/'.length).split('/')[0] ?? null;
+  }
+  return candidate && VALID_YOUTUBE_ID_REGEX.test(candidate) ? candidate : null;
+}
+
+function isSafeHttpUrlServer(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 500) return false;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeCmsText(input: unknown, maxLen = 4000): string {
+  if (typeof input !== 'string') return '';
+  return input
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/[<>]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function normalizeLanguageArray(input: unknown, fallback: string[]): string[] {
+  if (!Array.isArray(input)) return fallback;
+  const filtered = Array.from(
+    new Set(
+      input
+        .filter((x): x is string => typeof x === 'string' && VALID_CMS_LANGUAGES.has(x))
+    )
+  );
+  return filtered.length > 0 ? filtered : fallback;
+}
+
+interface CmsLocalizedPayload {
+  title: string;
+  shortDesc: string;
+  narrationScript: string;
+  captions: string[];
+  transcript: string;
+  quiz: { q: string; options: string[]; correct: number; explanation: string }[];
+}
+
+interface CmsVideoRecord {
+  id: string;
+  category: string;
+  format: 'video' | 'animation';
+  provider: 'youtube' | 'animation';
+  youtubeVideoId?: string;
+  duration: string;
+  difficulty: 'beginner' | 'intermediate';
+  isBeginnerRecommended: boolean;
+  sourceName: string;
+  sourceUrl: string;
+  originalLanguage: string;
+  supportedExplanationLanguages: string[];
+  officialSubtitlesLanguages: string[];
+  status: 'published' | 'draft';
+  relatedPage: string;
+  isCustomCms: true;
+  updatedAt: string;
+  localized: Record<string, CmsLocalizedPayload>;
+}
+
+interface CmsBuiltInOverride {
+  status?: 'published' | 'draft';
+  category?: string;
+  difficulty?: 'beginner' | 'intermediate';
+  isBeginnerRecommended?: boolean;
+  duration?: string;
+  originalLanguage?: string;
+  supportedExplanationLanguages?: string[];
+  officialSubtitlesLanguages?: string[];
+  localized?: Record<string, Partial<CmsLocalizedPayload>>;
+  updatedAt: string;
+}
+
+interface CmsStoreState {
+  customEntries: CmsVideoRecord[];
+  builtInOverrides: Record<string, CmsBuiltInOverride>;
+}
+
+interface AdminAuthStored {
+  salt: string;
+  hash: string;
+  createdAt: string;
+}
+
+let memoryCmsStore: CmsStoreState = { customEntries: [], builtInOverrides: {} };
+let memoryAdminAuth: AdminAuthStored | null = null;
+
+function ensureSafeDataFile(filePath: string) {
+  const resolved = path.resolve(filePath);
+  if (!resolved.startsWith(`${DATA_DIR}${path.sep}`)) {
+    throw new Error('Invalid storage path outside data directory.');
+  }
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+}
+
+function readCmsStore(): CmsStoreState {
+  try {
+    ensureSafeDataFile(CMS_VIDEOS_FILE);
+    if (fs.existsSync(CMS_VIDEOS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(CMS_VIDEOS_FILE, 'utf8')) as Partial<CmsStoreState>;
+      memoryCmsStore = {
+        customEntries: Array.isArray(parsed.customEntries) ? parsed.customEntries : [],
+        builtInOverrides:
+          parsed.builtInOverrides && typeof parsed.builtInOverrides === 'object'
+            ? parsed.builtInOverrides
+            : {}
+      };
+    }
+  } catch {
+    // Fallback to in-memory store
+  }
+  return memoryCmsStore;
+}
+
+function writeCmsStore(nextState: CmsStoreState) {
+  memoryCmsStore = nextState;
+  try {
+    ensureSafeDataFile(CMS_VIDEOS_FILE);
+    fs.writeFileSync(CMS_VIDEOS_FILE, JSON.stringify(nextState, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('[FinSuraksha CMS] Could not persist to disk, holding in memory:', err);
+  }
+}
+
+function readAdminAuth(): AdminAuthStored | null {
+  if (memoryAdminAuth) return memoryAdminAuth;
+  try {
+    ensureSafeDataFile(ADMIN_AUTH_FILE);
+    if (fs.existsSync(ADMIN_AUTH_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(ADMIN_AUTH_FILE, 'utf8')) as Partial<AdminAuthStored>;
+      if (typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
+        memoryAdminAuth = {
+          salt: parsed.salt,
+          hash: parsed.hash,
+          createdAt: typeof parsed.createdAt === 'string' ? parsed.createdAt : new Date().toISOString()
+        };
+      }
+    }
+  } catch {
+    // Ignore disk read failure
+  }
+  return memoryAdminAuth;
+}
+
+function writeAdminAuth(authRecord: AdminAuthStored) {
+  memoryAdminAuth = authRecord;
+  try {
+    ensureSafeDataFile(ADMIN_AUTH_FILE);
+    fs.writeFileSync(ADMIN_AUTH_FILE, JSON.stringify(authRecord, null, 2), 'utf8');
+  } catch (err) {
+    console.warn('[FinSuraksha Admin] Could not persist auth file, holding in memory:', err);
+  }
+}
+
+function hashPasscodeScrypt(passcode: string, saltHex: string): string {
+  return crypto.scryptSync(passcode, saltHex, 64).toString('hex');
+}
+
+function timingSafeEqualsHex(hexA: string, hexB: string): boolean {
+  const bufA = Buffer.from(hexA, 'hex');
+  const bufB = Buffer.from(hexB, 'hex');
+  if (bufA.length !== bufB.length || bufA.length === 0) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+const ADMIN_SESSION_TTL_MS = 4 * 60 * 60 * 1000;
+const adminSessions = new Map<string, { expiresAt: number }>();
+
+function createAdminSession(): { token: string; expiresAt: number } {
+  const now = Date.now();
+  for (const [k, v] of adminSessions.entries()) {
+    if (v.expiresAt <= now) adminSessions.delete(k);
+  }
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = now + ADMIN_SESSION_TTL_MS;
+  adminSessions.set(token, { expiresAt });
+  return { token, expiresAt };
+}
+
+function extractBearerToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+  const token = authHeader.slice('Bearer '.length).trim();
+  return token || null;
+}
+
+function isTokenValid(token: string | null): boolean {
+  if (!token) return false;
+  const session = adminSessions.get(token);
+  if (!session) return false;
+  if (session.expiresAt <= Date.now()) {
+    adminSessions.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
+  const token = extractBearerToken(req);
+  if (!isTokenValid(token)) {
+    res.status(401).json({ error: 'Admin sign-in is required for this action.' });
+    return;
+  }
+  next();
+}
+
+function getRelatedPageForCategory(category: string): string {
+  switch (category) {
+    case 'banking-basics':
+    case 'open-bank-account':
+    case 'atm-card-safety':
+      return 'banking';
+    case 'upi-digital-payments':
+      return 'digital-payments';
+    case 'online-banking-safety':
+    case 'cyber-fraud-awareness':
+      return 'cyber-safety';
+    case 'financial-literacy':
+    case 'saving-budgeting':
+      return 'financial-literacy';
+    case 'digital-skills-career':
+      return 'learn-to-earn';
+    case 'government-awareness':
+      return 'about';
+    default:
+      return 'banking';
+  }
+}
+
+function sanitizeLocalizedMapInput(raw: unknown): Record<string, Partial<CmsLocalizedPayload>> {
+  const out: Record<string, Partial<CmsLocalizedPayload>> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  const record = raw as Record<string, unknown>;
+  for (const [lang, val] of Object.entries(record)) {
+    if (!VALID_CMS_LANGUAGES.has(lang) || !val || typeof val !== 'object') continue;
+    const v = val as Record<string, unknown>;
+    const captions = Array.isArray(v.captions)
+      ? v.captions
+          .map((c) => sanitizeCmsText(c, 300))
+          .filter(Boolean)
+          .slice(0, 12)
+      : undefined;
+    const quiz = Array.isArray(v.quiz)
+      ? v.quiz
+          .filter(
+            (q): q is { q: unknown; options: unknown; correct: unknown; explanation: unknown } =>
+              typeof q === 'object' && q !== null
+          )
+          .map((q) => {
+            const opts = Array.isArray(q.options)
+              ? q.options.map((o) => sanitizeCmsText(o, 220)).filter(Boolean).slice(0, 4)
+              : [];
+            const correctIdx =
+              typeof q.correct === 'number' &&
+              Number.isInteger(q.correct) &&
+              q.correct >= 0 &&
+              q.correct < opts.length
+                ? q.correct
+                : 0;
+            return {
+              q: sanitizeCmsText(q.q, 300),
+              options: opts,
+              correct: correctIdx,
+              explanation: sanitizeCmsText(q.explanation, 500)
+            };
+          })
+          .filter((item) => item.q && item.options.length >= 2)
+          .slice(0, 5)
+      : undefined;
+
+    out[lang] = {
+      ...(typeof v.title === 'string' && sanitizeCmsText(v.title, 180)
+        ? { title: sanitizeCmsText(v.title, 180) }
+        : {}),
+      ...(typeof v.shortDesc === 'string' && sanitizeCmsText(v.shortDesc, 500)
+        ? { shortDesc: sanitizeCmsText(v.shortDesc, 500) }
+        : {}),
+      ...(typeof v.narrationScript === 'string' && sanitizeCmsText(v.narrationScript, 2000)
+        ? { narrationScript: sanitizeCmsText(v.narrationScript, 2000) }
+        : {}),
+      ...(captions ? { captions } : {}),
+      ...(typeof v.transcript === 'string' && sanitizeCmsText(v.transcript, 3000)
+        ? { transcript: sanitizeCmsText(v.transcript, 3000) }
+        : {}),
+      ...(quiz && quiz.length > 0 ? { quiz } : {})
+    };
+  }
+  return out;
+}
+
+// Public Admin Status
+app.get('/api/admin/status', (_req: Request, res: Response) => {
+  const envPasscode = process.env.ADMIN_PASSCODE?.trim() || '';
+  if (envPasscode) {
+    res.json({ isConfigured: true, canClaimFirstRun: false, mode: 'env' });
+    return;
+  }
+  const stored = readAdminAuth();
+  if (stored) {
+    res.json({ isConfigured: true, canClaimFirstRun: false, mode: 'local-setup' });
+    return;
+  }
+  res.json({ isConfigured: false, canClaimFirstRun: true, mode: 'unclaimed' });
+});
+
+// One-Time First-Run Admin Setup (only when ADMIN_PASSCODE env is unset and no local hash exists)
+app.post(
+  '/api/admin/setup',
+  createRateLimiter(10, 15 * 60_000),
+  (req: Request, res: Response) => {
+    const envPasscode = process.env.ADMIN_PASSCODE?.trim() || '';
+    if (envPasscode || readAdminAuth()) {
+      res.status(409).json({
+        error: 'Admin passcode is already configured. Please sign in.'
+      });
+      return;
+    }
+
+    const body = req.body as { passcode?: unknown };
+    const passcode = typeof body.passcode === 'string' ? body.passcode.trim() : '';
+    if (passcode.length < 8 || passcode.length > 128) {
+      res.status(400).json({
+        error: 'Passcode must be between 8 and 128 characters.'
+      });
+      return;
+    }
+
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = hashPasscodeScrypt(passcode, salt);
+    writeAdminAuth({ salt, hash, createdAt: new Date().toISOString() });
+
+    const session = createAdminSession();
+    res.status(201).json({
+      token: session.token,
+      expiresAt: session.expiresAt,
+      mode: 'local-setup'
+    });
+  }
+);
+
+// Admin Sign In
+app.post(
+  '/api/admin/login',
+  createRateLimiter(10, 15 * 60_000),
+  (req: Request, res: Response) => {
+    const body = req.body as { passcode?: unknown };
+    const passcode = typeof body.passcode === 'string' ? body.passcode.trim() : '';
+    if (!passcode) {
+      res.status(400).json({ error: 'Please enter the admin passcode.' });
+      return;
+    }
+
+    const envPasscode = process.env.ADMIN_PASSCODE?.trim() || '';
+    let valid = false;
+
+    if (envPasscode) {
+      const digestInput = crypto.createHash('sha256').update(passcode).digest('hex');
+      const digestEnv = crypto.createHash('sha256').update(envPasscode).digest('hex');
+      valid = timingSafeEqualsHex(digestInput, digestEnv);
+    } else {
+      const stored = readAdminAuth();
+      if (!stored) {
+        res.status(409).json({
+          error: 'No admin passcode configured yet. Complete first-run setup first.'
+        });
+        return;
+      }
+      const computed = hashPasscodeScrypt(passcode, stored.salt);
+      valid = timingSafeEqualsHex(computed, stored.hash);
+    }
+
+    if (!valid) {
+      res.status(401).json({ error: 'Incorrect admin passcode.' });
+      return;
+    }
+
+    const session = createAdminSession();
+    res.json({
+      token: session.token,
+      expiresAt: session.expiresAt
+    });
+  }
+);
+
+// Admin Sign Out
+app.post('/api/admin/logout', (req: Request, res: Response) => {
+  const token = extractBearerToken(req);
+  if (token) adminSessions.delete(token);
+  res.json({ ok: true });
+});
+
+// Public Published Video Feed (CMS custom entries + built-in overrides)
+app.get('/api/videos', (_req: Request, res: Response) => {
+  const store = readCmsStore();
+  const publishedCustom = store.customEntries.filter((entry) => entry.status === 'published');
+  res.json({
+    customEntries: publishedCustom,
+    builtInOverrides: store.builtInOverrides
+  });
+});
+
+// Admin Full Video Feed (includes drafts)
+app.get('/api/admin/videos', requireAdminAuth, (_req: Request, res: Response) => {
+  const store = readCmsStore();
+  res.json({
+    customEntries: store.customEntries,
+    builtInOverrides: store.builtInOverrides
+  });
+});
+
+// Admin Create Video Entry
+app.post('/api/admin/videos', requireAdminAuth, (req: Request, res: Response) => {
+  const body = req.body as Record<string, unknown>;
+  const category = typeof body.category === 'string' ? body.category.trim() : '';
+  if (!VALID_CMS_CATEGORIES.has(category)) {
+    res.status(400).json({ error: 'Please select a valid learning category.' });
+    return;
+  }
+
+  const youtubeInput = typeof body.youtubeInput === 'string' ? body.youtubeInput.trim() : '';
+  const youtubeId = extractYouTubeIdServer(youtubeInput);
+  if (!youtubeId) {
+    res.status(400).json({
+      error:
+        'Please provide a valid YouTube video URL (youtube.com/watch?v=... or youtu.be/...) or 11-character video ID. Untrusted links or scripts are blocked.'
+    });
+    return;
+  }
+
+  const sourceName = sanitizeCmsText(body.sourceName, 120) || 'Verified Educational Channel';
+  const rawSourceUrl = typeof body.sourceUrl === 'string' ? body.sourceUrl.trim() : '';
+  const sourceUrl = rawSourceUrl || `https://www.youtube.com/watch?v=${youtubeId}`;
+  if (!isSafeHttpUrlServer(sourceUrl)) {
+    res.status(400).json({ error: 'Source URL must start with https:// or http://.' });
+    return;
+  }
+
+  const titleEn = sanitizeCmsText(body.title, 180);
+  const shortDescEn = sanitizeCmsText(body.shortDesc, 500);
+  if (!titleEn || !shortDescEn) {
+    res.status(400).json({ error: 'Video title and short description are required.' });
+    return;
+  }
+
+  const narrationEn =
+    sanitizeCmsText(body.narrationScript, 2000) ||
+    `${titleEn}. ${shortDescEn}`;
+  const captionsEn = Array.isArray(body.captions)
+    ? body.captions.map((c) => sanitizeCmsText(c, 300)).filter(Boolean).slice(0, 12)
+    : sanitizeCmsText(body.captionsText, 2000)
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 12);
+  const transcriptEn = sanitizeCmsText(body.transcript, 3000) || narrationEn;
+
+  const originalLanguage =
+    typeof body.originalLanguage === 'string' && VALID_CMS_LANGUAGES.has(body.originalLanguage)
+      ? body.originalLanguage
+      : 'en';
+  const supportedExplanationLanguages = normalizeLanguageArray(
+    body.supportedExplanationLanguages,
+    ['en', 'hi', 'kn', 'te', 'ta', 'ml']
+  );
+  const officialSubtitlesLanguages = normalizeLanguageArray(
+    body.officialSubtitlesLanguages,
+    [originalLanguage]
+  );
+
+  const difficulty = body.difficulty === 'intermediate' ? 'intermediate' : 'beginner';
+  const isBeginnerRecommended = Boolean(body.isBeginnerRecommended ?? difficulty === 'beginner');
+  const status = body.status === 'draft' ? 'draft' : 'published';
+  const duration = sanitizeCmsText(body.duration, 40) || '3 min';
+  const relatedPage =
+    typeof body.relatedPage === 'string' &&
+    ['banking', 'digital-payments', 'financial-literacy', 'cyber-safety', 'learn-to-earn', 'about'].includes(
+      body.relatedPage
+    )
+      ? body.relatedPage
+      : getRelatedPageForCategory(category);
+
+  const regionalOverrides = sanitizeLocalizedMapInput(body.localized);
+  const defaultQuiz = [
+    {
+      q: `What is the main learning point of "${titleEn}"?`,
+      options: [
+        shortDescEn,
+        'Sharing secret PINs or OTPs with unknown callers',
+        'Ignoring safety instructions on unknown links'
+      ],
+      correct: 0,
+      explanation: `${shortDescEn} Always verify financial guidance through trusted banking and official channels.`
+    },
+    {
+      q: 'If you receive an urgent call demanding your OTP or UPI PIN after watching a video, what should you do?',
+      options: [
+        'Share the digits quickly',
+        'Refuse immediately and verify only through your official bank app or branch',
+        'Install a screen-sharing app'
+      ],
+      correct: 1,
+      explanation: 'Banks and RBI never ask for your PIN, OTP, or password. Disconnect and report scams on 1930.'
+    },
+    {
+      q: 'What should you do if an online video promises guaranteed high returns or free prize transfers?',
+      options: [
+        'Transfer a small verification fee first',
+        'Treat it as suspicious and check SEBI or official bank channels',
+        'Forward your Aadhaar photo on chat'
+      ],
+      correct: 1,
+      explanation: 'Never pay upfront fees or share identity documents with unverified online offers.'
+    }
+  ];
+
+  const enPayload: CmsLocalizedPayload = {
+    title: titleEn,
+    shortDesc: shortDescEn,
+    narrationScript: narrationEn,
+    captions: captionsEn.length > 0 ? captionsEn : [shortDescEn],
+    transcript: transcriptEn,
+    quiz:
+      regionalOverrides.en?.quiz && regionalOverrides.en.quiz.length > 0
+        ? regionalOverrides.en.quiz
+        : defaultQuiz
+  };
+
+  const localized: Record<string, CmsLocalizedPayload> = { en: enPayload };
+  for (const lang of ['hi', 'kn', 'te', 'ta', 'ml']) {
+    const ov = regionalOverrides[lang];
+    if (ov && (ov.title || ov.shortDesc || ov.narrationScript || ov.captions || ov.transcript)) {
+      localized[lang] = {
+        title: ov.title || enPayload.title,
+        shortDesc: ov.shortDesc || enPayload.shortDesc,
+        narrationScript: ov.narrationScript || ov.shortDesc || enPayload.narrationScript,
+        captions: ov.captions && ov.captions.length > 0 ? ov.captions : enPayload.captions,
+        transcript: ov.transcript || ov.narrationScript || enPayload.transcript,
+        quiz: ov.quiz && ov.quiz.length > 0 ? ov.quiz : enPayload.quiz
+      };
+    }
+  }
+
+  const newRecord: CmsVideoRecord = {
+    id: `cms-${crypto.randomUUID().slice(0, 8)}`,
+    category,
+    format: 'video',
+    provider: 'youtube',
+    youtubeVideoId: youtubeId,
+    duration,
+    difficulty,
+    isBeginnerRecommended,
+    sourceName,
+    sourceUrl,
+    originalLanguage,
+    supportedExplanationLanguages,
+    officialSubtitlesLanguages,
+    status,
+    relatedPage,
+    isCustomCms: true,
+    updatedAt: new Date().toISOString(),
+    localized
+  };
+
+  const store = readCmsStore();
+  store.customEntries.unshift(newRecord);
+  writeCmsStore(store);
+
+  res.status(201).json({ entry: newRecord });
+});
+
+// Admin Update Custom Video OR Built-In Video Override
+app.put('/api/admin/videos/:id', requireAdminAuth, (req: Request, res: Response) => {
+  const id = sanitizeCmsText(req.params.id, 80);
+  if (!id) {
+    res.status(400).json({ error: 'Invalid video ID.' });
+    return;
+  }
+
+  const body = req.body as Record<string, unknown>;
+  const store = readCmsStore();
+  const customIdx = store.customEntries.findIndex((item) => item.id === id);
+
+  if (customIdx >= 0) {
+    const existing = store.customEntries[customIdx];
+    let youtubeId = existing.youtubeVideoId;
+    if (typeof body.youtubeInput === 'string' && body.youtubeInput.trim()) {
+      const parsedId = extractYouTubeIdServer(body.youtubeInput);
+      if (!parsedId) {
+        res.status(400).json({ error: 'Invalid YouTube URL or 11-character video ID.' });
+        return;
+      }
+      youtubeId = parsedId;
+    }
+
+    const rawSourceUrl = typeof body.sourceUrl === 'string' ? body.sourceUrl.trim() : '';
+    if (rawSourceUrl && !isSafeHttpUrlServer(rawSourceUrl)) {
+      res.status(400).json({ error: 'Source URL must use https:// or http://.' });
+      return;
+    }
+
+    const category =
+      typeof body.category === 'string' && VALID_CMS_CATEGORIES.has(body.category)
+        ? body.category
+        : existing.category;
+    const originalLanguage =
+      typeof body.originalLanguage === 'string' && VALID_CMS_LANGUAGES.has(body.originalLanguage)
+        ? body.originalLanguage
+        : existing.originalLanguage;
+
+    const regionalOverrides = sanitizeLocalizedMapInput(body.localized);
+    const titleEn = sanitizeCmsText(body.title, 180) || existing.localized.en.title;
+    const shortDescEn = sanitizeCmsText(body.shortDesc, 500) || existing.localized.en.shortDesc;
+    const narrationEn =
+      sanitizeCmsText(body.narrationScript, 2000) || existing.localized.en.narrationScript;
+    const captionsEn = Array.isArray(body.captions)
+      ? body.captions.map((c) => sanitizeCmsText(c, 300)).filter(Boolean).slice(0, 12)
+      : typeof body.captionsText === 'string'
+        ? sanitizeCmsText(body.captionsText, 2000)
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .slice(0, 12)
+        : existing.localized.en.captions;
+    const transcriptEn =
+      sanitizeCmsText(body.transcript, 3000) || existing.localized.en.transcript;
+
+    const nextLocalized: Record<string, CmsLocalizedPayload> = {
+      ...existing.localized,
+      en: {
+        title: titleEn,
+        shortDesc: shortDescEn,
+        narrationScript: narrationEn,
+        captions: captionsEn.length > 0 ? captionsEn : existing.localized.en.captions,
+        transcript: transcriptEn,
+        quiz: existing.localized.en.quiz
+      }
+    };
+
+    for (const [lang, ov] of Object.entries(regionalOverrides)) {
+      const prevLang = existing.localized[lang] ?? nextLocalized.en;
+      nextLocalized[lang] = {
+        title: ov.title || prevLang.title,
+        shortDesc: ov.shortDesc || prevLang.shortDesc,
+        narrationScript: ov.narrationScript || prevLang.narrationScript,
+        captions: ov.captions && ov.captions.length > 0 ? ov.captions : prevLang.captions,
+        transcript: ov.transcript || prevLang.transcript,
+        quiz: ov.quiz && ov.quiz.length > 0 ? ov.quiz : prevLang.quiz
+      };
+    }
+
+    const updated: CmsVideoRecord = {
+      ...existing,
+      category,
+      youtubeVideoId: youtubeId,
+      duration: sanitizeCmsText(body.duration, 40) || existing.duration,
+      difficulty: body.difficulty === 'intermediate' ? 'intermediate' : body.difficulty === 'beginner' ? 'beginner' : existing.difficulty,
+      isBeginnerRecommended:
+        typeof body.isBeginnerRecommended === 'boolean'
+          ? body.isBeginnerRecommended
+          : existing.isBeginnerRecommended,
+      sourceName: sanitizeCmsText(body.sourceName, 120) || existing.sourceName,
+      sourceUrl: rawSourceUrl || existing.sourceUrl,
+      originalLanguage,
+      supportedExplanationLanguages: normalizeLanguageArray(
+        body.supportedExplanationLanguages,
+        existing.supportedExplanationLanguages
+      ),
+      officialSubtitlesLanguages: normalizeLanguageArray(
+        body.officialSubtitlesLanguages,
+        existing.officialSubtitlesLanguages
+      ),
+      status: body.status === 'draft' ? 'draft' : body.status === 'published' ? 'published' : existing.status,
+      updatedAt: new Date().toISOString(),
+      localized: nextLocalized
+    };
+
+    store.customEntries[customIdx] = updated;
+    writeCmsStore(store);
+    res.json({ entry: updated });
+    return;
+  }
+
+  // Built-in catalog override
+  const prevOverride = store.builtInOverrides[id] ?? { updatedAt: new Date().toISOString() };
+  const regionalOverrides = sanitizeLocalizedMapInput(body.localized);
+  const enDirect: Partial<CmsLocalizedPayload> = {};
+  if (typeof body.title === 'string' && sanitizeCmsText(body.title, 180)) {
+    enDirect.title = sanitizeCmsText(body.title, 180);
+  }
+  if (typeof body.shortDesc === 'string' && sanitizeCmsText(body.shortDesc, 500)) {
+    enDirect.shortDesc = sanitizeCmsText(body.shortDesc, 500);
+  }
+  if (typeof body.narrationScript === 'string' && sanitizeCmsText(body.narrationScript, 2000)) {
+    enDirect.narrationScript = sanitizeCmsText(body.narrationScript, 2000);
+  }
+  if (typeof body.captionsText === 'string') {
+    const caps = sanitizeCmsText(body.captionsText, 2000)
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 12);
+    if (caps.length > 0) enDirect.captions = caps;
+  } else if (Array.isArray(body.captions)) {
+    const caps = body.captions.map((c) => sanitizeCmsText(c, 300)).filter(Boolean).slice(0, 12);
+    if (caps.length > 0) enDirect.captions = caps;
+  }
+  if (typeof body.transcript === 'string' && sanitizeCmsText(body.transcript, 3000)) {
+    enDirect.transcript = sanitizeCmsText(body.transcript, 3000);
+  }
+
+  const mergedLocalized: Record<string, Partial<CmsLocalizedPayload>> = {
+    ...(prevOverride.localized ?? {}),
+    ...regionalOverrides
+  };
+  if (Object.keys(enDirect).length > 0) {
+    mergedLocalized.en = { ...(mergedLocalized.en ?? {}), ...enDirect };
+  }
+
+  const nextOverride: CmsBuiltInOverride = {
+    ...prevOverride,
+    ...(typeof body.category === 'string' && VALID_CMS_CATEGORIES.has(body.category)
+      ? { category: body.category }
+      : {}),
+    ...(body.difficulty === 'beginner' || body.difficulty === 'intermediate'
+      ? { difficulty: body.difficulty }
+      : {}),
+    ...(typeof body.isBeginnerRecommended === 'boolean'
+      ? { isBeginnerRecommended: body.isBeginnerRecommended }
+      : {}),
+    ...(typeof body.duration === 'string' && sanitizeCmsText(body.duration, 40)
+      ? { duration: sanitizeCmsText(body.duration, 40) }
+      : {}),
+    ...(typeof body.originalLanguage === 'string' && VALID_CMS_LANGUAGES.has(body.originalLanguage)
+      ? { originalLanguage: body.originalLanguage }
+      : {}),
+    ...(Array.isArray(body.supportedExplanationLanguages)
+      ? {
+          supportedExplanationLanguages: normalizeLanguageArray(
+            body.supportedExplanationLanguages,
+            ['en']
+          )
+        }
+      : {}),
+    ...(Array.isArray(body.officialSubtitlesLanguages)
+      ? {
+          officialSubtitlesLanguages: normalizeLanguageArray(
+            body.officialSubtitlesLanguages,
+            ['en']
+          )
+        }
+      : {}),
+    ...(body.status === 'published' || body.status === 'draft' ? { status: body.status } : {}),
+    localized: mergedLocalized,
+    updatedAt: new Date().toISOString()
+  };
+
+  store.builtInOverrides[id] = nextOverride;
+  writeCmsStore(store);
+  res.json({ overrideId: id, override: nextOverride });
+});
+
+// Admin Publish / Unpublish Toggle
+app.patch('/api/admin/videos/:id/publish', requireAdminAuth, (req: Request, res: Response) => {
+  const id = sanitizeCmsText(req.params.id, 80);
+  const body = req.body as { status?: unknown };
+  const nextStatus = body.status === 'draft' ? 'draft' : 'published';
+
+  const store = readCmsStore();
+  const customIdx = store.customEntries.findIndex((item) => item.id === id);
+  if (customIdx >= 0) {
+    store.customEntries[customIdx] = {
+      ...store.customEntries[customIdx],
+      status: nextStatus,
+      updatedAt: new Date().toISOString()
+    };
+    writeCmsStore(store);
+    res.json({ id, status: nextStatus });
+    return;
+  }
+
+  const prev = store.builtInOverrides[id] ?? { updatedAt: new Date().toISOString() };
+  store.builtInOverrides[id] = {
+    ...prev,
+    status: nextStatus,
+    updatedAt: new Date().toISOString()
+  };
+  writeCmsStore(store);
+  res.json({ id, status: nextStatus });
+});
+
+// Admin Delete Custom Video (or Clear Override on Built-in Video)
+app.delete('/api/admin/videos/:id', requireAdminAuth, (req: Request, res: Response) => {
+  const id = sanitizeCmsText(req.params.id, 80);
+  const store = readCmsStore();
+  const customIdx = store.customEntries.findIndex((item) => item.id === id);
+  if (customIdx >= 0) {
+    store.customEntries.splice(customIdx, 1);
+    writeCmsStore(store);
+    res.json({ ok: true, deletedId: id });
+    return;
+  }
+
+  if (store.builtInOverrides[id]) {
+    delete store.builtInOverrides[id];
+    writeCmsStore(store);
+    res.json({ ok: true, clearedOverrideId: id });
+    return;
+  }
+
+  res.status(404).json({ error: 'Custom video entry not found. Use Unpublish to hide built-in lessons.' });
+});
 
 async function startServer() {
   if (!IS_PROD) {

@@ -104,9 +104,9 @@
         "meta": "Skills · Business · Job Safety"
       },
       "watchAndLearn": {
-        "title": "Watch and Learn",
-        "desc": "Discover trusted video guides from RBI, SEBI, NPCI, and official awareness portals.",
-        "meta": "Official Video Guides"
+        "title": "Video Learning Centre",
+        "desc": "Watch trusted official videos, interactive animated lessons, regional voice explanations, and quick quizzes.",
+        "meta": "Videos · Animations · Quizzes"
       }
     },
     "quickKicker": "Quick Access",
@@ -231,16 +231,41 @@
       "title": "Step-by-Step Account Opening Guide",
       "subtitle": "Follow these four steps when opening your first savings account safely.",
       "steps": [
-        { "step": "01", "title": "Choose account type", "desc": "Pick a Regular Savings, Basic Zero-Balance (BSBDA), or Joint account." },
-        { "step": "02", "title": "Prepare KYC documents", "desc": "Keep Aadhaar, PAN or Form 60, and two passport photos ready." },
-        { "step": "03", "title": "Complete verification", "desc": "Verify biometrics at the branch or complete official Video KYC." },
-        { "step": "04", "title": "Activate alerts & nominee", "desc": "Link your mobile number for SMS alerts and register a nominee." }
+        {
+          "step": "01",
+          "title": "Choose account type",
+          "desc": "Pick a Regular Savings, Basic Zero-Balance (BSBDA), or Joint account."
+        },
+        {
+          "step": "02",
+          "title": "Prepare KYC documents",
+          "desc": "Keep Aadhaar, PAN or Form 60, and two passport photos ready."
+        },
+        {
+          "step": "03",
+          "title": "Complete verification",
+          "desc": "Verify biometrics at the branch or complete official Video KYC."
+        },
+        {
+          "step": "04",
+          "title": "Activate alerts & nominee",
+          "desc": "Link your mobile number for SMS alerts and register a nominee."
+        }
       ],
       "accountTypesTitle": "Common Bank Account Types",
       "accountTypes": [
-        { "title": "Basic Savings (BSBDA / Zero-Balance)", "desc": "No minimum balance penalty; includes passbook and basic RuPay ATM card." },
-        { "title": "Regular Savings Account", "desc": "Full mobile banking, cheque book, and higher daily transfer limits." },
-        { "title": "Fixed & Recurring Deposits", "desc": "Lock monthly or lump-sum savings for higher fixed interest over time." }
+        {
+          "title": "Basic Savings (BSBDA / Zero-Balance)",
+          "desc": "No minimum balance penalty; includes passbook and basic RuPay ATM card."
+        },
+        {
+          "title": "Regular Savings Account",
+          "desc": "Full mobile banking, cheque book, and higher daily transfer limits."
+        },
+        {
+          "title": "Fixed & Recurring Deposits",
+          "desc": "Lock monthly or lump-sum savings for higher fixed interest over time."
+        }
       ]
     },
     "kycDocs": {
@@ -248,19 +273,48 @@
       "subtitle": "Check off the Officially Valid Documents (OVDs) you have ready before visiting a bank.",
       "readinessCount": "documents ready",
       "docs": [
-        { "id": "aadhaar", "name": "Aadhaar Card", "purpose": "Widely used proof of identity and address for e-KYC." },
-        { "id": "pan", "name": "PAN Card (or Form 60)", "purpose": "Required for tax compliance, deposits, and full-limit accounts." },
-        { "id": "voter", "name": "Voter ID / Driving Licence / Passport", "purpose": "Alternative Officially Valid Documents accepted by RBI rules." },
-        { "id": "nrega", "name": "NREGA Job Card", "purpose": "Accepted for opening basic savings accounts in rural areas." },
-        { "id": "photo", "name": "Recent Passport Photographs", "purpose": "Needed for physical branch account-opening forms." }
+        {
+          "id": "aadhaar",
+          "name": "Aadhaar Card",
+          "purpose": "Widely used proof of identity and address for e-KYC."
+        },
+        {
+          "id": "pan",
+          "name": "PAN Card (or Form 60)",
+          "purpose": "Required for tax compliance, deposits, and full-limit accounts."
+        },
+        {
+          "id": "voter",
+          "name": "Voter ID / Driving Licence / Passport",
+          "purpose": "Alternative Officially Valid Documents accepted by RBI rules."
+        },
+        {
+          "id": "nrega",
+          "name": "NREGA Job Card",
+          "purpose": "Accepted for opening basic savings accounts in rural areas."
+        },
+        {
+          "id": "photo",
+          "name": "Recent Passport Photographs",
+          "purpose": "Needed for physical branch account-opening forms."
+        }
       ],
       "realVsFakeTitle": "Real Bank KYC vs Fake KYC Scam",
       "realLabel": "Genuine Bank Process",
       "fakeLabel": "Scam Warning Sign",
       "comparisons": [
-        { "real": "Done at your branch or inside the official verified bank app.", "fake": "Asks you to tap a shortened SMS or WhatsApp link urgently." },
-        { "real": "Never asks for your ATM PIN, UPI PIN, CVV, or banking OTP.", "fake": "Demands OTP or remote screen-sharing app to 'verify' your card." },
-        { "real": "Gives clear advance notice with official branch contact details.", "fake": "Threatens your account or SIM will be blocked within 2 hours." }
+        {
+          "real": "Done at your branch or inside the official verified bank app.",
+          "fake": "Asks you to tap a shortened SMS or WhatsApp link urgently."
+        },
+        {
+          "real": "Never asks for your ATM PIN, UPI PIN, CVV, or banking OTP.",
+          "fake": "Demands OTP or remote screen-sharing app to 'verify' your card."
+        },
+        {
+          "real": "Gives clear advance notice with official branch contact details.",
+          "fake": "Threatens your account or SIM will be blocked within 2 hours."
+        }
       ]
     },
     "modalRemember": "Key things to remember"
@@ -624,10 +678,26 @@
     "demoFootLeft": "Educational demonstration — not a live alert",
     "demoFootRight": "Official source verification required",
     "processSteps": [
-      { "num": "01", "title": "Collect", "desc": "Official advisories & public notices" },
-      { "num": "02", "title": "Verify", "desc": "Human check against source" },
-      { "num": "03", "title": "Translate", "desc": "Regional clarity review" },
-      { "num": "04", "title": "Publish", "desc": "Clear guidance for learners" }
+      {
+        "num": "01",
+        "title": "Collect",
+        "desc": "Official advisories & public notices"
+      },
+      {
+        "num": "02",
+        "title": "Verify",
+        "desc": "Human check against source"
+      },
+      {
+        "num": "03",
+        "title": "Translate",
+        "desc": "Regional clarity review"
+      },
+      {
+        "num": "04",
+        "title": "Publish",
+        "desc": "Clear guidance for learners"
+      }
     ]
   },
   "learnToEarn": {
@@ -960,5 +1030,146 @@
         ]
       }
     ]
+  },
+  "videoCenter": {
+    "kicker": "Video & Animated Learning",
+    "title": "Video Learning Centre",
+    "subtitle": "Learn banking, UPI, cyber safety, and saving through verified official videos, step-by-step animations, regional voice explanations, and quick quizzes.",
+    "listenModeBtn": "Video Listen & Learn Mode",
+    "manageVideosBtn": "Manage Videos",
+    "progressTitle": "Your Video Learning Progress",
+    "lessonsCompletedLabel": "video lessons completed",
+    "filterSectionLabel": "Search and filter lessons",
+    "searchLabel": "Search lessons",
+    "searchPlaceholder": "Search banking, UPI, ATM, scam, savings...",
+    "formatFilterLabel": "Lesson Format",
+    "formatAll": "All Formats",
+    "formatVideo": "Official Video",
+    "formatAnimation": "Animated Lesson",
+    "languageFilterLabel": "Original Audio / Language",
+    "allLanguagesOpt": "All Languages",
+    "difficultyFilterLabel": "Difficulty Level",
+    "difficultyAll": "All Levels",
+    "beginnerOnlyBtn": "Beginner Only",
+    "resetFiltersBtn": "Reset Filters",
+    "resultsCountLabel": "lessons found",
+    "noMatchesTitle": "No matching video lessons",
+    "noMatchesDesc": "Try clearing one of your search terms or switching filters to view all trusted videos and animations.",
+    "watchLessonBtn": "Watch & Listen",
+    "openAnimationBtn": "Start Animated Lesson",
+    "audioInLabel": "Original audio: {{language}}",
+    "relatedLessonLabel": "Related Module",
+    "honestLanguageDisclaimer": "Transparency note: Original video audio plays in the publisher’s original language (clearly shown on each card). When a video is in another language, FinSuraksha provides verified regional captions, transcript summaries, and spoken regional narration alongside it—never altering or misrepresenting the original audio track.",
+    "listenModeKicker": "Audio-First Video Learning",
+    "listenModeTitle": "Video Listen & Learn Mode",
+    "listenModeSubtitle": "Large controls designed for comfortable listening without heavy reading. Choose a lesson, listen in your language, or open its full animation and quiz.",
+    "playExplanationBtn": "Play Voice Explanation",
+    "prevLessonBtn": "Previous Lesson",
+    "nextLessonBtn": "Next Lesson",
+    "openFullLessonQuiz": "Open Video & Quiz",
+    "replayBtn": "Replay Audio",
+    "captionsToggle": "Captions",
+    "captionsHeading": "Step-by-Step Captions",
+    "transcriptToggle": "Full Transcript",
+    "transcriptHeading": "Spoken Explanation Transcript",
+    "animatedBadge": "Interactive Animation",
+    "playAnimation": "Play Animation",
+    "pauseAnimation": "Pause Animation",
+    "narrateFullBtn": "Listen to Full Lesson",
+    "originalAudioNotice": "Original video audio is in {{original}}. Listen below in {{selected}} or read captions.",
+    "matchingAudioNotice": "Original video audio matches your language ({{language}}).",
+    "subtitlesAvailable": "Official {{language}} subtitles are also noted for this video.",
+    "captionsAndVoiceNote": "Read key points below or tap Listen for a spoken {{language}} explanation.",
+    "listenRegionalBtn": "Listen in {{language}}",
+    "loadVideoPlayer": "Load Official Video Player",
+    "privacyEmbedHint": "Uses privacy-enhanced YouTube embed (no autoplay).",
+    "embedBlockedFallback": "If video playback is restricted on your network, open it safely in a new tab:",
+    "watchOnYouTube": "Watch Official Video on YouTube",
+    "sourceLabel": "Official Source",
+    "quizHeading": "Quick Check Quiz",
+    "quizRecordedNote": "Great job! This video lesson has been marked completed in your progress tracker.",
+    "replayLessonBtn": "Replay Lesson",
+    "quizCorrect": "Correct! Well done.",
+    "quizIncorrect": "Not quite. Read the explanation below and keep learning.",
+    "finishQuizBtn": "Complete Lesson & Save Progress",
+    "categories": {
+      "banking-basics": "Banking Basics",
+      "open-bank-account": "How to Open a Bank Account",
+      "atm-card-safety": "ATM & Debit Card Safety",
+      "upi-digital-payments": "UPI & Digital Payments",
+      "online-banking-safety": "Online Banking Safety",
+      "cyber-fraud-awareness": "Cyber Fraud Awareness",
+      "financial-literacy": "Financial Literacy & Money Management",
+      "saving-budgeting": "Saving & Budgeting",
+      "digital-skills-career": "Digital Skills & Career Awareness",
+      "government-awareness": "Government Financial Awareness"
+    },
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate"
+    }
+  },
+  "videoAdmin": {
+    "kicker": "Curated Education CMS",
+    "title": "Manage Video Learning Content",
+    "signOutBtn": "Sign Out",
+    "statusLoadError": "Could not reach the Video Management server.",
+    "firstRunTitle": "First-Time Admin Passcode Setup",
+    "firstRunDesc": "Set a strong admin passcode (minimum 8 characters) to manage videos, regional translations, and publish state. No default passcode exists.",
+    "signInTitle": "Admin Sign In",
+    "signInDesc": "Enter your FinSuraksha admin passcode to add, edit, or publish video lessons.",
+    "passcodeLabel": "Admin Passcode",
+    "passcodePlaceholder": "Enter at least 8 characters...",
+    "confirmPasscodeLabel": "Confirm Admin Passcode",
+    "confirmPasscodePlaceholder": "Re-enter passcode...",
+    "createAdminBtn": "Set Passcode & Open Manager",
+    "signInBtn": "Sign In to Manager",
+    "passcodeLengthError": "Passcode must be at least 8 characters long.",
+    "passcodeMismatchError": "Passcodes do not match.",
+    "authFailed": "Invalid passcode or session rejected.",
+    "addVideoHeading": "Add New Official Video",
+    "editVideoHeading": "Edit Video Lesson",
+    "cancelEditBtn": "Cancel Edit",
+    "titleFieldLabel": "English Title *",
+    "descFieldLabel": "English Description *",
+    "categoryFieldLabel": "Category",
+    "durationFieldLabel": "Duration (e.g. 4:30)",
+    "youtubeFieldLabel": "YouTube URL or Video ID *",
+    "sourceNameLabel": "Official Source Name",
+    "sourceUrlLabel": "Official Source Website URL",
+    "originalLangLabel": "Original Video Audio Language",
+    "difficultyLabel": "Difficulty",
+    "statusLabel": "Visibility Status",
+    "statusPublished": "Published",
+    "statusDraft": "Draft (Hidden)",
+    "beginnerToggleLabel": "Recommended for first-time beginners",
+    "supportedLangsLabel": "Supported Explanation Languages",
+    "subtitleLangsLabel": "Official Subtitle Languages Noted",
+    "captionsFieldLabel": "English Step Captions (one per line)",
+    "captionsPlaceholder": "Step 1 caption\nStep 2 caption",
+    "narrationFieldLabel": "English Spoken Narration Script",
+    "transcriptFieldLabel": "English Full Transcript",
+    "regionalOverrideLabel": "Optional Regional Override (Leave blank to fallback safely)",
+    "regionalTitlePlaceholder": "Localized title (optional)",
+    "regionalDescPlaceholder": "Localized short description (optional)",
+    "regionalNarrationPlaceholder": "Localized spoken narration (optional)",
+    "invalidYouTubeError": "Enter a valid 11-character YouTube ID or youtube.com / youtu.be link.",
+    "invalidUrlError": "Source URL must start with http:// or https://.",
+    "updatedSuccess": "Video entry saved successfully.",
+    "createdSuccess": "New video added to the Video Learning Centre.",
+    "saveFailed": "Could not save video entry.",
+    "publishedNotice": "Video published and visible to learners.",
+    "unpublishedNotice": "Video moved to Draft (hidden from public list).",
+    "deletedSuccess": "Entry removed / reset to built-in defaults.",
+    "savingBtn": "Saving...",
+    "saveUpdateBtn": "Save Changes",
+    "addVideoBtn": "Add Video Lesson",
+    "catalogListHeading": "All Video & Animated Lessons",
+    "customBadge": "Custom CMS",
+    "editBtn": "Edit",
+    "publishBtn": "Publish",
+    "unpublishBtn": "Unpublish",
+    "deleteBtn": "Delete",
+    "resetOverrideBtn": "Reset Override"
   }
 }

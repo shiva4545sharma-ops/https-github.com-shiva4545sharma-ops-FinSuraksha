@@ -20,17 +20,23 @@ export type TrackableLessonId = (typeof TRACKABLE_LESSONS)[number];
 interface ProgressState {
   completedLessons: string[];
   kycCheckedDocs: string[];
+  completedVideoLessons: string[];
 }
 
 interface ProgressContextValue {
   completedLessons: string[];
   kycCheckedDocs: string[];
+  completedVideoLessons: string[];
   totalTrackable: number;
   completedCount: number;
+  videoCompletedCount: number;
   progressPercent: number;
   isCompleted: (id: string) => boolean;
+  isVideoCompleted: (id: string) => boolean;
   toggleLessonComplete: (id: string) => void;
   markLessonComplete: (id: string) => void;
+  toggleVideoComplete: (id: string) => void;
+  markVideoComplete: (id: string) => void;
   toggleKycDoc: (docId: string) => void;
   resetProgress: () => void;
 }
@@ -48,20 +54,23 @@ function loadStoredProgress(): ProgressState {
           : [],
         kycCheckedDocs: Array.isArray(parsed.kycCheckedDocs)
           ? parsed.kycCheckedDocs.filter((x): x is string => typeof x === 'string')
+          : [],
+        completedVideoLessons: Array.isArray(parsed.completedVideoLessons)
+          ? parsed.completedVideoLessons.filter((x): x is string => typeof x === 'string')
           : []
       };
     }
   } catch {
     // Ignore storage errors
   }
-  return { completedLessons: [], kycCheckedDocs: [] };
+  return { completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] };
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<ProgressState>(() =>
     typeof window !== 'undefined'
       ? loadStoredProgress()
-      : { completedLessons: [], kycCheckedDocs: [] }
+      : { completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] }
   );
 
   useEffect(() => {
@@ -73,6 +82,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   }, [state]);
 
   const isCompleted = (id: string) => state.completedLessons.includes(id);
+  const isVideoCompleted = (id: string) => state.completedVideoLessons.includes(id);
 
   const markLessonComplete = (id: string) => {
     setState((prev) =>
@@ -91,6 +101,23 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  const markVideoComplete = (id: string) => {
+    setState((prev) =>
+      prev.completedVideoLessons.includes(id)
+        ? prev
+        : { ...prev, completedVideoLessons: [...prev.completedVideoLessons, id] }
+    );
+  };
+
+  const toggleVideoComplete = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      completedVideoLessons: prev.completedVideoLessons.includes(id)
+        ? prev.completedVideoLessons.filter((item) => item !== id)
+        : [...prev.completedVideoLessons, id]
+    }));
+  };
+
   const toggleKycDoc = (docId: string) => {
     setState((prev) => ({
       ...prev,
@@ -101,25 +128,31 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetProgress = () => {
-    setState({ completedLessons: [], kycCheckedDocs: [] });
+    setState({ completedLessons: [], kycCheckedDocs: [], completedVideoLessons: [] });
   };
 
   const totalTrackable = TRACKABLE_LESSONS.length;
   const completedCount = state.completedLessons.filter((id) =>
     (TRACKABLE_LESSONS as readonly string[]).includes(id)
   ).length;
+  const videoCompletedCount = state.completedVideoLessons.length;
   const progressPercent = Math.round((completedCount / totalTrackable) * 100);
 
   const value = useMemo<ProgressContextValue>(
     () => ({
       completedLessons: state.completedLessons,
       kycCheckedDocs: state.kycCheckedDocs,
+      completedVideoLessons: state.completedVideoLessons,
       totalTrackable,
       completedCount,
+      videoCompletedCount,
       progressPercent,
       isCompleted,
+      isVideoCompleted,
       toggleLessonComplete,
       markLessonComplete,
+      toggleVideoComplete,
+      markVideoComplete,
       toggleKycDoc,
       resetProgress
     }),
