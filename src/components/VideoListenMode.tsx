@@ -89,6 +89,8 @@ export function VideoListenMode({
   if (!activeLesson) return null;
 
   const localized = getLocalizedLessonContent(activeLesson, videoLangCode);
+  const hasLocalizedContent = Boolean(activeLesson.localized[videoLangCode]);
+  const contentLanguageCode = hasLocalizedContent ? currentLanguage.code : activeLesson.originalLanguage;
   const clipId = `video-listen-${activeLesson.id}-${videoLangCode}`;
   const isThisAudio = audioState.activeId === clipId;
   const isPlaying = isThisAudio && audioState.status === 'playing';
@@ -107,7 +109,7 @@ export function VideoListenMode({
     }
     const res = await speakText({
       text: `${localized.title}. ${localized.narrationScript}`,
-      languageCode: currentLanguage.code,
+      languageCode: contentLanguageCode,
       speed: audioPlayerService.getSnapshot().speed,
       activeId: clipId
     });
@@ -121,7 +123,7 @@ export function VideoListenMode({
     stopSpeaking();
     const res = await speakText({
       text: `${localized.title}. ${localized.narrationScript}`,
-      languageCode: currentLanguage.code,
+      languageCode: contentLanguageCode,
       speed: audioPlayerService.getSnapshot().speed,
       activeId: clipId
     });
