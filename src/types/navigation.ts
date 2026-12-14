@@ -1,0 +1,37 @@
+export type PageId =
+  | 'home'
+  | 'banking'
+  | 'digital-payments'
+  | 'financial-literacy'
+  | 'cyber-safety'
+  | 'learn-to-earn'
+  | 'watch-and-learn'
+  | 'about';
+
+export const PAGE_PATHS: Record<PageId, string> = {
+  home: '/',
+  banking: '/banking',
+  'digital-payments': '/digital-payments',
+  'financial-literacy': '/financial-literacy',
+  'cyber-safety': '/cyber-safety',
+  'learn-to-earn': '/learn-to-earn',
+  'watch-and-learn': '/watch-and-learn',
+  about: '/about'
+};
+
+export function resolvePageFromPath(pathname: string): PageId {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const match = (Object.entries(PAGE_PATHS) as [PageId, string][]).find(
+    ([, path]) => path === clean
+  );
+  return match ? match[0] : 'home';
+}
+
+export interface LessonItem {
+  id: string;
+  category: string;
+  time: string;
+  title: string;
+  desc: string;
+  points: string[];
+}

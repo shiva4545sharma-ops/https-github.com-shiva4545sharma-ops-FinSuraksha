@@ -1,0 +1,622 @@
+{
+  "common": {
+    "brandName": "FinSuraksha",
+    "tagline": "Learn Money. Stay Safe.",
+    "skipToContent": "Skip to main content",
+    "selectedLanguage": "Selected language",
+    "languageLabel": "Language",
+    "textSize": "Text size",
+    "textNormal": "Normal",
+    "textLarge": "Large",
+    "textXLarge": "Extra large",
+    "learnMore": "Learn More",
+    "exploreLesson": "Explore lesson",
+    "backToHome": "Back to Home",
+    "close": "Close",
+    "gotIt": "Got it",
+    "visitOfficial": "Visit official website",
+    "educationalDisclaimer": "FinSuraksha is an educational learning platform. It is not a bank, lender, regulator, or government portal.",
+    "searchPlaceholder": "Search scam types, e.g. KYC, UPI, loan...",
+    "noResults": "No matching scam examples found. Try another keyword.",
+    "demoLabel": "DEMO"
+  },
+  "nav": {
+    "home": "Home",
+    "topics": "Learning Topics",
+    "banking": "Banking",
+    "digitalPayments": "Digital Payments",
+    "financialLiteracy": "Financial Literacy",
+    "cyberSafety": "Cyber Safety",
+    "learnToEarn": "Learn to Earn",
+    "watchAndLearn": "Watch and Learn",
+    "aboutUs": "About Us",
+    "voiceHelp": "Voice Help",
+    "voiceBadge": "Phase 3",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "voiceModal": {
+    "title": "Voice Assistant (Coming in Phase 3)",
+    "desc": "Interactive voice guidance in regional Indian languages is planned for Phase 3 of FinSuraksha.",
+    "plannedTitle": "What is planned for Phase 3",
+    "plannedPoints": [
+      "Step-by-step spoken lessons in Hindi, Kannada, Telugu, Tamil, Malayalam, and English.",
+      "Hands-free voice help for older adults and first-time smartphone users.",
+      "Clear audio explanations of banking terms and cyber safety steps."
+    ],
+    "note": "In Phase 1, all lessons, calculators, and safety guides are available in readable regional text with adjustable font sizes.",
+    "closeBtn": "Close notice"
+  },
+  "welcome": {
+    "kicker": "Financial Education & Cyber Safety",
+    "title": "Welcome to FinSuraksha",
+    "subtitle": "Learn banking, manage your money and stay safe from cyber fraud.",
+    "startLearning": "Start Learning",
+    "safetyGuideBtn": "Cyber Safety Guide",
+    "trustPoints": [
+      "Simple step-by-step lessons",
+      "6 regional languages",
+      "Verified official resources"
+    ],
+    "heroAlt": "Illustration of family members learning safe mobile banking and savings together"
+  },
+  "dashboard": {
+    "modulesKicker": "Core Learning Modules",
+    "modulesTitle": "Build practical financial confidence",
+    "modulesDesc": "Choose any topic below to read simple, practical guides designed for everyday life across rural and urban India.",
+    "cards": {
+      "banking": {
+        "title": "Banking Basics",
+        "desc": "Understand savings accounts, passbooks, ATM cards, KYC rules, and safe branch or app banking.",
+        "meta": "Accounts · KYC · Cards"
+      },
+      "digitalPayments": {
+        "title": "Digital Payments",
+        "desc": "Learn how UPI, QR codes, and mobile transfers work safely without risking your money.",
+        "meta": "UPI · QR Codes · PIN Safety"
+      },
+      "financialLiteracy": {
+        "title": "Financial Literacy",
+        "desc": "Plan a family budget, build emergency savings, and calculate loan EMIs before borrowing.",
+        "meta": "Savings · Budget · EMI Tool"
+      },
+      "cyberSafety": {
+        "title": "Cyber Safety",
+        "desc": "Spot fake KYC links, digital arrest scams, payment screenshots, and report fraud on 1930.",
+        "meta": "Scam Signs · Quiz · 1930 Help"
+      },
+      "learnToEarn": {
+        "title": "Learn to Earn",
+        "desc": "Explore practical digital skills, small business payment safety, and how to avoid fake job offers.",
+        "meta": "Skills · Business · Job Safety"
+      },
+      "watchAndLearn": {
+        "title": "Watch and Learn",
+        "desc": "Discover trusted video guides from RBI, SEBI, NPCI, and official awareness portals.",
+        "meta": "Official Video Guides"
+      }
+    },
+    "quickKicker": "Quick Access",
+    "quickTitle": "Jump directly to what you need",
+    "quickItems": {
+      "learnBanking": {
+        "title": "Learn Banking",
+        "desc": "Accounts, passbooks & KYC"
+      },
+      "understandUpi": {
+        "title": "Understand UPI",
+        "desc": "Safe QR & PIN rules"
+      },
+      "identifyFraud": {
+        "title": "Identify Cyber Fraud",
+        "desc": "Spot scam patterns early"
+      },
+      "emergencyHelp": {
+        "title": "Emergency Cyber Help",
+        "desc": "Call 1930 or report online"
+      },
+      "chooseLanguage": {
+        "title": "Choose Your Language",
+        "desc": "Switch between 6 languages"
+      }
+    },
+    "safetyKicker": "Cyber Safety Awareness",
+    "safetyTitle": "Five golden rules to protect your money",
+    "safetyDesc": "Most financial scams rely on urgency or confusion. Follow these five habits every day.",
+    "safetyTips": [
+      {
+        "title": "Never share your OTP",
+        "desc": "A One-Time Password is strictly for your own login or transaction approval. No bank staff ever needs it."
+      },
+      {
+        "title": "Never share your UPI PIN",
+        "desc": "You only enter your UPI PIN to send money. You never need to enter a PIN to receive money."
+      },
+      {
+        "title": "Avoid suspicious links",
+        "desc": "Do not tap unknown links in SMS, WhatsApp, or emails claiming your account or KYC will be blocked."
+      },
+      {
+        "title": "Verify bank customer-care numbers",
+        "desc": "Only use phone numbers printed on the back of your bank card, passbook, or official bank website."
+      },
+      {
+        "title": "Never install unknown remote-access applications",
+        "desc": "Scammers ask victims to install screen-sharing apps to steal banking details and OTPs."
+      }
+    ],
+    "safetyAction": "Explore Cyber Safety & Scam Examples",
+    "langStripKicker": "Multilingual Learning",
+    "langStripTitle": "Read FinSuraksha in your preferred language",
+    "langStripDesc": "Select a language below. Your choice is saved automatically across page refreshes.",
+    "activeIndicator": "Currently selected"
+  },
+  "banking": {
+    "kicker": "Banking Basics",
+    "title": "Everyday banking made clear and safe",
+    "subtitle": "Learn how bank accounts work, how to keep your passbook and ATM card secure, and how official KYC works.",
+    "imgAlt": "Illustration of a bank building, savings passbook, ATM card, and rupee coins",
+    "checklistTitle": "Safe Banking Habits Checklist",
+    "checklistItems": [
+      "Visit only official bank branches, apps, or verified websites ending in official bank domains.",
+      "Update your passbook or check SMS alerts regularly to spot unfamiliar transactions early.",
+      "Keep your ATM card PIN separate from your wallet and shield the keypad when entering it.",
+      "Complete KYC only inside your bank branch or official verified mobile banking app."
+    ],
+    "lessonsTitle": "Core Banking Lessons",
+    "lessons": [
+      {
+        "id": "savings-account",
+        "category": "Banking",
+        "time": "5 min read",
+        "title": "Understanding your savings account",
+        "desc": "Know how deposits, interest, minimum balance rules, and passbook entries work.",
+        "points": [
+          "A savings account keeps your money safer than cash at home and earns modest interest.",
+          "Ask your bank about zero-balance or basic savings (BSBDA) accounts if you do not want minimum balance penalties.",
+          "Always keep your mobile number linked to your account to receive instant transaction SMS alerts."
+        ]
+      },
+      {
+        "id": "kyc-basics",
+        "category": "Verification",
+        "time": "5 min read",
+        "title": "How genuine KYC updates work",
+        "desc": "Know Your Customer (KYC) keeps your account active, and scammers often pretend to be KYC agents.",
+        "points": [
+          "Banks never ask you to update KYC by clicking a random SMS link or sharing an OTP.",
+          "Check your KYC status directly at your home branch or inside the official bank app.",
+          "Keep copies of your Aadhaar and PAN secure and never send them to unverified callers."
+        ]
+      },
+      {
+        "id": "atm-debit",
+        "category": "Card Safety",
+        "time": "6 min read",
+        "title": "Using ATM and debit cards safely",
+        "desc": "Simple steps to withdraw cash safely and lock your card immediately if lost.",
+        "points": [
+          "Cover the ATM keypad with your hand when typing your 4-digit PIN.",
+          "Never accept help from strangers standing near an ATM machine.",
+          "Save your bank's official card-blocking helpline number in your phone before an emergency."
+        ]
+      }
+    ],
+    "modalRemember": "Key things to remember"
+  },
+  "digitalPayments": {
+    "kicker": "Digital Payments",
+    "title": "Make every UPI and digital payment safely",
+    "subtitle": "Understand how UPI works, check recipient details before paying, and practice safe habits without risk.",
+    "imgAlt": "Illustration of scanning a shop QR code with a verified payment shield",
+    "rulesTitle": "Three Rules Before You Tap Pay",
+    "rules": [
+      {
+        "title": "Check the recipient name and amount",
+        "desc": "Always verify the full name displayed on your payment screen matches the shopkeeper or person you intend to pay."
+      },
+      {
+        "title": "PIN is only for sending money",
+        "desc": "If someone tells you to enter your UPI PIN or scan a QR code to receive a refund or prize, it is a scam."
+      },
+      {
+        "title": "Verify unexpected collect requests",
+        "desc": "Decline unknown payment requests in your UPI app immediately instead of pressing approve."
+      }
+    ],
+    "practiceTitle": "Interactive Safe Payment Checklist",
+    "practiceSub": "Tap each step below to practice verifying a payment",
+    "practiceAmount": "₹1,000",
+    "practiceCaption": "Illustrative practice transaction (no real money)",
+    "practiceChecks": [
+      "I checked the exact recipient name on screen",
+      "I verified the ₹1,000 amount carefully",
+      "I confirmed I am sending money, not receiving it"
+    ],
+    "practiceDoneMsg": "All safety checks verified! You are ready to approve safely.",
+    "practiceWarning": "Practice exercise only — no real payment is processed here.",
+    "exploreScams": "See Digital Payment Scam Examples"
+  },
+  "financialLiteracy": {
+    "kicker": "Financial Literacy",
+    "title": "Plan your budget, savings, and loans wisely",
+    "subtitle": "Manage monthly income calmly, prepare an emergency buffer, and understand what a loan really costs before signing.",
+    "pillarsTitle": "Three Simple Money Principles",
+    "pillars": [
+      {
+        "title": "Needs, Savings, and Wants",
+        "desc": "Prioritise essential family needs (food, housing, school, health) and set aside savings before non-essential spending."
+      },
+      {
+        "title": "Emergency Fund First",
+        "desc": "Aim to save 3 to 6 months of basic household expenses in an accessible savings account for unexpected medical or work needs."
+      },
+      {
+        "title": "Borrow Only What Fits Your Budget",
+        "desc": "Before taking any loan, compare the annual interest rate, processing fee, and monthly EMI against your steady income."
+      }
+    ],
+    "lessonsTitle": "Money Management Lessons",
+    "lessons": [
+      {
+        "id": "family-budget",
+        "category": "Budgeting",
+        "time": "6 min read",
+        "title": "Plan a simple family budget",
+        "desc": "Track every rupee coming in and going out using a notebook or simple weekly check.",
+        "points": [
+          "Write down all monthly household income sources first.",
+          "Separate fixed essentials like rent, groceries, and electricity from occasional wants.",
+          "Review your spending at the end of each month and adjust gently."
+        ]
+      },
+      {
+        "id": "loan-terms",
+        "category": "Borrowing",
+        "time": "7 min read",
+        "title": "Compare loans and hidden charges",
+        "desc": "Look beyond the monthly instalment to see total interest, penalties, and lender registration.",
+        "points": [
+          "Borrow only from RBI-regulated banks or registered NBFCs.",
+          "Ask for the Key Fact Statement showing exact annual interest rate and fees.",
+          "Avoid instant loan apps asking for access to your phone contacts or photos."
+        ]
+      }
+    ],
+    "calcKicker": "Loan EMI Calculator",
+    "calcTitle": "Understand what a loan may really cost",
+    "calcIntro": "Adjust the loan amount, annual interest rate, and months below to estimate your monthly payment and total interest.",
+    "calcNote": "Always compare the annual interest rate, processing fees, and total repayment before accepting a loan.",
+    "loanAmount": "Loan amount (₹)",
+    "interestRate": "Annual interest rate (%)",
+    "tenureMonths": "Repayment period (months)",
+    "monthlyEmi": "Estimated monthly EMI",
+    "totalRepayment": "Total repayment",
+    "totalInterest": "Total interest",
+    "calcDisclaimer": "Reducing-balance estimate for learning. Excludes processing fees, taxes, and insurance. Actual lender terms may differ."
+  },
+  "cyberSafety": {
+    "kicker": "Cyber Safety",
+    "title": "Recognise cyber scams and act fast",
+    "subtitle": "Learn the warning signs of common financial frauds in India, test your instincts, and know where to report immediately.",
+    "imgAlt": "Illustration of a protective shield blocking suspicious scam messages away from a phone",
+    "rulesTitle": "Essential Cyber Safety Rules",
+    "scamTitle": "Common Scam Case Studies",
+    "scamDesc": "Illustrative educational examples based on widely reported fraud patterns. Click any card to inspect warning signs.",
+    "searchLabel": "Search scam examples",
+    "examplesCount": "learning examples",
+    "riskHigh": "High awareness",
+    "riskMedium": "Medium awareness",
+    "seeSigns": "See warning signs",
+    "warningSigns": "Warning signs",
+    "whatToDo": "What to do",
+    "closeCase": "Close case study",
+    "cases": [
+      {
+        "title": "Fake KYC update message",
+        "type": "Phishing / impersonation",
+        "risk": "High",
+        "body": "A message claims your bank account or SIM card will be blocked today unless you update KYC through a link.",
+        "signs": [
+          "Urgent threat of immediate account or SIM suspension",
+          "Shortened or unfamiliar website link",
+          "Request for OTP, PIN, or screen-sharing app"
+        ],
+        "action": "Do not tap the link. Contact your bank directly via its official app, branch, or printed helpline."
+      },
+      {
+        "title": "Digital arrest impersonation",
+        "type": "Fake authority / intimidation",
+        "risk": "High",
+        "body": "A caller pretends to be police or customs officials on video call and demands money to clear a fake case.",
+        "signs": [
+          "Threats of immediate arrest over phone or video call",
+          "Demand to transfer money for verification or bail",
+          "Instructions not to tell family members"
+        ],
+        "action": "Indian police and courts never conduct digital arrests or demand money over calls. Disconnect immediately and report on 1930."
+      },
+      {
+        "title": "Fake payment screenshot",
+        "type": "UPI / payment deception",
+        "risk": "Medium",
+        "body": "A buyer shows an edited payment screenshot or fake SMS and rushes you to hand over goods before checking your balance.",
+        "signs": [
+          "Only a screenshot or forwarded SMS is shown as proof",
+          "No credit appears inside your own bank or UPI app",
+          "Pressure to hand over items or refund extra cash quickly"
+        ],
+        "action": "Always open your own banking or UPI app to confirm the money has actually arrived in your account."
+      },
+      {
+        "title": "Fraudulent instant loan app",
+        "type": "Loan / data misuse",
+        "risk": "High",
+        "body": "An unverified app promises fast cash without paperwork, then demands high upfront fees or misuses contact lists.",
+        "signs": [
+          "App is not listed by an RBI-regulated bank or NBFC",
+          "Asks for full access to contacts, gallery, and files",
+          "Unclear interest rates or demands for advance fees"
+        ],
+        "action": "Check the lender on RBI's official website before installing any loan app or sharing personal documents."
+      }
+    ],
+    "quizKicker": "Quick Safety Check",
+    "quizTitle": "Test your scam awareness",
+    "quizDesc": "Practice spotting traps safely with short everyday scenarios.",
+    "questionLabel": "Question",
+    "of": "of",
+    "checkAnswer": "Check answer",
+    "prevQuestion": "Previous",
+    "nextQuestion": "Next question",
+    "questions": [
+      {
+        "q": "Someone calls and asks you to enter your UPI PIN to receive a ₹2,000 refund. What should you do?",
+        "options": [
+          "Enter the PIN quickly if they know your name",
+          "Refuse and disconnect; a UPI PIN is only for sending money",
+          "Share the PIN by SMS instead"
+        ],
+        "correct": 1,
+        "good": "Correct! You never enter a UPI PIN to receive money. Only use your PIN when paying.",
+        "bad": "Not quite. Entering your UPI PIN authorises money going OUT of your account, never coming in."
+      },
+      {
+        "q": "You receive an SMS saying your bank account will close in 2 hours unless you click a link. What is the safest step?",
+        "options": [
+          "Click the link and type your debit card details",
+          "Ignore the link and check directly inside your official bank app or branch",
+          "Call the unknown mobile number inside the SMS"
+        ],
+        "correct": 1,
+        "good": "Correct! Always ignore urgent SMS links and verify directly through official bank channels.",
+        "bad": "Be careful! Scammers send fake urgent links to steal card details and OTPs."
+      },
+      {
+        "q": "A helpline agent found on a search result asks you to install AnyDesk or TeamViewer to fix a payment issue. What should you do?",
+        "options": [
+          "Do not install it; remote-access apps let scammers see your screen and OTPs",
+          "Install it only for five minutes",
+          "Give them your bank password so they can log in faster"
+        ],
+        "correct": 0,
+        "good": "Correct! Never install screen-sharing or remote-access apps for anyone claiming to be customer support.",
+        "bad": "Unsafe! Remote-access apps give strangers control over your phone and banking messages."
+      }
+    ],
+    "demoNoticeTitle": "How verified safety advisories work",
+    "demoNoticeDesc": "This sample notice shows how official cyber advisories are verified and translated before publishing. It is an educational demonstration, not a live feed.",
+    "demoToggleShow": "View verification steps",
+    "demoToggleHide": "Hide verification steps",
+    "demoHead": "Public Safety Notice Sample",
+    "demoCategory": "Phishing Awareness",
+    "demoTitle": "Be cautious of unexpected KYC update links",
+    "demoBody": "Never enter banking credentials or OTPs on links received in unexpected messages. Contact your bank using its official app or branch.",
+    "demoChecklistTitle": "Verification standards before any live advisory:",
+    "demoChecklist": [
+      "Verify the original government or RBI/CERT-In advisory source.",
+      "Record official source URL, date, and human review status.",
+      "Translate and review plain-language safety steps for accuracy."
+    ],
+    "demoFootLeft": "Educational demonstration — not a live alert",
+    "demoFootRight": "Official source verification required",
+    "processSteps": [
+      { "num": "01", "title": "Collect", "desc": "Official advisories & public notices" },
+      { "num": "02", "title": "Verify", "desc": "Human check against source" },
+      { "num": "03", "title": "Translate", "desc": "Regional clarity review" },
+      { "num": "04", "title": "Publish", "desc": "Clear guidance for learners" }
+    ]
+  },
+  "learnToEarn": {
+    "kicker": "Learn to Earn",
+    "title": "Build skills and protect your hard-earned income",
+    "subtitle": "Practical guidance for small business owners, artisans, students, and job seekers to earn safely in the digital economy.",
+    "cards": [
+      {
+        "title": "Digital Payments for Small Shops",
+        "desc": "Use a verified merchant QR standee, link SMS/soundbox alerts, and verify incoming payments in your app before handing over goods.",
+        "actionTip": "Keep personal and shop accounts separate to track daily profit clearly."
+      },
+      {
+        "title": "Practical Skill & Livelihood Portals",
+        "desc": "Explore free government-backed vocational courses, digital literacy programmes, and entrepreneurship training before paying private agents.",
+        "actionTip": "Always check official .gov.in or .org.in domains for skill registration."
+      },
+      {
+        "title": "Freelance & Local Service Pricing",
+        "desc": "Calculate your material costs, time, and transport expenses before quoting a price, and save a portion from every payment received.",
+        "actionTip": "Keep simple weekly records of income and expenses."
+      },
+      {
+        "title": "Recognising Fake Work-From-Home Tasks",
+        "desc": "Scammers offer easy money for liking videos or rating products, then demand security deposits or task fees to unlock payouts.",
+        "actionTip": "Genuine jobs pay you for work—they never ask you to deposit money first."
+      }
+    ],
+    "scamAlertTitle": "Job & Income Scam Warning Signs",
+    "scamAlertPoints": [
+      "Any job asking for an upfront registration, uniform, or refundable deposit fee.",
+      "Telegram or WhatsApp messages promising huge daily income for simple clicks.",
+      "Requests for your bank account to receive and forward someone else's money (money mule trap)."
+    ],
+    "portalsTitle": "Official Skill & Entrepreneurship Resources",
+    "portals": [
+      {
+        "name": "Skill India Digital Hub",
+        "desc": "Government platform for free skill courses, apprenticeships, and career guidance.",
+        "url": "https://www.skillindiadigital.gov.in/"
+      },
+      {
+        "name": "Udyam Registration (MSME)",
+        "desc": "Official free registration portal for small and micro businesses in India.",
+        "url": "https://udyamregistration.gov.in/"
+      },
+      {
+        "name": "National Career Service",
+        "desc": "Ministry of Labour portal for verified job listings and career counselling.",
+        "url": "https://www.ncs.gov.in/"
+      }
+    ]
+  },
+  "watchAndLearn": {
+    "kicker": "Watch and Learn",
+    "title": "Trusted educational video guides",
+    "subtitle": "Curated official video channels and awareness playlists from India's banking, securities, and cyber safety institutions.",
+    "filterAll": "All Topics",
+    "watchBtn": "Open official channel",
+    "attributionNote": "Links open official institution channels directly so you always view authorised, up-to-date content.",
+    "items": [
+      {
+        "title": "RBI Kehta Hai — Safe Banking & UPI Awareness",
+        "topic": "Banking",
+        "duration": "Short 2–4 min clips",
+        "source": "Reserve Bank of India",
+        "desc": "Official awareness videos explaining OTP safety, KYC rules, and safe digital banking in simple language.",
+        "url": "https://www.youtube.com/@RBI"
+      },
+      {
+        "title": "UPI Chalega — Step-by-Step Digital Payments",
+        "topic": "Digital Payments",
+        "duration": "2–5 min guides",
+        "source": "NPCI",
+        "desc": "Learn how to set a UPI PIN, scan QR codes safely, and verify merchant payments.",
+        "url": "https://www.npci.org.in/"
+      },
+      {
+        "title": "CyberDost — Recognising Online Frauds",
+        "topic": "Cyber Safety",
+        "duration": "Short safety alerts",
+        "source": "I4C / Ministry of Home Affairs",
+        "desc": "Official cyber hygiene tips covering phishing links, fake customer care numbers, and reporting on 1930.",
+        "url": "https://cybercrime.gov.in/"
+      },
+      {
+        "title": "SEBI Investor Awareness Videos",
+        "topic": "Financial Literacy",
+        "duration": "5–10 min modules",
+        "source": "SEBI",
+        "desc": "Learn the basics of saving, mutual funds, and avoiding unregulated high-return schemes.",
+        "url": "https://investor.sebi.gov.in/"
+      },
+      {
+        "title": "Sanchar Saathi — Protecting Your Mobile Number",
+        "topic": "Cyber Safety",
+        "duration": "Portal walkthroughs",
+        "source": "Dept. of Telecommunications",
+        "desc": "Learn how to check SIM connections in your name, block lost phones, and report suspected fraud calls.",
+        "url": "https://sancharsaathi.gov.in/"
+      },
+      {
+        "title": "Skill India Video Learning Modules",
+        "topic": "Learn to Earn",
+        "duration": "Self-paced lessons",
+        "source": "Skill India Digital",
+        "desc": "Explore practical entrepreneurship, financial bookkeeping, and digital workplace skills.",
+        "url": "https://www.skillindiadigital.gov.in/"
+      }
+    ]
+  },
+  "about": {
+    "kicker": "About FinSuraksha",
+    "title": "Financial clarity and digital safety for everyone",
+    "subtitle": "FinSuraksha is designed to make everyday money skills and cyber fraud protection approachable for rural and urban citizens, seniors, and first-time smartphone users.",
+    "missionTitle": "Why we built FinSuraksha",
+    "missionDesc": "As digital payments and mobile banking reach every corner of India, clear plain-language education is essential so every citizen can benefit safely without falling prey to scams.",
+    "pillars": [
+      {
+        "title": "Plain, Respectful Language",
+        "desc": "No complicated financial jargon. Every concept is explained in clear everyday steps."
+      },
+      {
+        "title": "Designed for Accessibility",
+        "desc": "Readable typography, adjustable text sizes, high contrast, and keyboard-friendly controls."
+      },
+      {
+        "title": "Verified Official Links",
+        "desc": "We link directly to RBI, SEBI, NPCI, CERT-In, Sanchar Saathi, and the National Cyber Crime Portal."
+      }
+    ],
+    "languagesTitle": "Regional Language Access",
+    "languagesDesc": "Phase 1 supports full interface and lesson translations across English, Hindi, Kannada, Telugu, Tamil, and Malayalam, with your selected language saved automatically.",
+    "resourcesTitle": "Trusted Official Resources",
+    "resourcesDesc": "Always verify banking, investment, and cybercrime guidance on these official Indian portals.",
+    "resources": [
+      {
+        "name": "Reserve Bank of India",
+        "desc": "Financial education, banking awareness, and safe digital payments.",
+        "url": "https://www.rbi.org.in/FinancialEducation/",
+        "tag": "Banking & Finance"
+      },
+      {
+        "name": "SEBI Investor Education",
+        "desc": "Learn about investing safely and recognising investment fraud.",
+        "url": "https://investor.sebi.gov.in/",
+        "tag": "Investor Safety"
+      },
+      {
+        "name": "National Cyber Crime Portal",
+        "desc": "Official portal to report cybercrime and financial cyber fraud.",
+        "url": "https://cybercrime.gov.in/",
+        "tag": "Report Cybercrime"
+      },
+      {
+        "name": "Sanchar Saathi – Chakshu",
+        "desc": "Report suspected fraudulent calls, SMS, and WhatsApp messages.",
+        "url": "https://sancharsaathi.gov.in/",
+        "tag": "Suspicious Calls & SMS"
+      },
+      {
+        "name": "NPCI",
+        "desc": "Official information about UPI and digital payment safety.",
+        "url": "https://www.npci.org.in/",
+        "tag": "UPI Safety"
+      },
+      {
+        "name": "CERT-In",
+        "desc": "Cybersecurity advisories and security awareness resources.",
+        "url": "https://www.cert-in.org.in/",
+        "tag": "Cybersecurity"
+      },
+      {
+        "name": "MyGov India",
+        "desc": "Government awareness campaigns, quizzes, and public education.",
+        "url": "https://www.mygov.in/",
+        "tag": "Public Awareness"
+      }
+    ]
+  },
+  "emergency": {
+    "title": "Already lost money to cyber fraud?",
+    "desc": "Contact your bank immediately to freeze transactions and report financial cyber fraud through official national channels.",
+    "helplineLabel": "National Cyber Fraud Helpline",
+    "helplineNumber": "1930",
+    "reportBtn": "Report at cybercrime.gov.in"
+  },
+  "footer": {
+    "tagline": "Financial confidence and digital safety, made simpler for everyone.",
+    "quickLinks": "Quick Links",
+    "topicsLabel": "Learning Modules",
+    "disclaimer": "Educational platform — not a bank, lender, regulator, or government service.",
+    "copyright": "FinSuraksha"
+  }
+}
