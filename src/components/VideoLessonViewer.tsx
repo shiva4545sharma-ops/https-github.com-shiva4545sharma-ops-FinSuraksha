@@ -65,7 +65,7 @@ export function VideoLessonViewer({
 
   const videoLangCode = resolveVideoLanguageCode(currentLanguage.code);
   const localized = getLocalizedLessonContent(lesson, videoLangCode);
-  const hasLocalizedContent = Boolean(lesson.localized[videoLangCode]);
+  const hasLocalizedContent = currentLanguage.code === videoLangCode && Boolean(lesson.localized[videoLangCode]);
   const contentLanguageCode = hasLocalizedContent ? currentLanguage.code : lesson.originalLanguage;
   const completed = isVideoCompleted(lesson.id);
 
