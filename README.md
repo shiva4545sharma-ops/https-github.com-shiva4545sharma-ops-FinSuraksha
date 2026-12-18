@@ -64,15 +64,15 @@ Copy `.env.example` to `.env` and configure values locally:
 | --- | --- |
 | `GEMINI_API_KEY` | Enables Google Gemini-backed assistant and AI features. |
 | `APP_URL` | Optional public application URL used by the server for app links and callbacks. |
-| `ADMIN_PASSCODE` | Optional admin passcode for the video-learning CMS. |
+| `ADMIN_PASSCODE` | Required production admin passcode for the video-learning CMS. |\n| `ADMIN_SESSION_SECRET` | Required production HMAC signing secret (at least 32 characters) for stateless admin sessions. |
 
 Never commit real API keys, passcodes or other secrets. Configure production secrets in your hosting provider's environment-variable settings.
 
 ## Deployment notes
 
-This repository currently runs an Express server alongside the Vite frontend. The server starts with `app.listen()` and includes API endpoints, in-memory session/rate-limit state and server-side content-store operations. A Vite static build alone does not deploy those Express API routes.
+This repository currently runs an Express server alongside the Vite frontend. The server starts with `app.listen()` locally and exports API routes for Vercel. Admin sessions use signed, expiring tokens so they work across serverless invocations. Rate-limit counters and content storage still require a persistent shared backend for reliable multi-instance production use. A Vite static build alone does not deploy those Express API routes.
 
-Before using this repository as a complete production deployment on Vercel, the Express server needs a Vercel-compatible function entry point and the CMS/content storage needs a persistent backend suitable for serverless execution. Configure `GEMINI_API_KEY` as a Vercel environment variable before expecting Gemini-powered features to work. Do not place secrets in source code or README files.
+Before using this repository as a complete production deployment on Vercel, the Express server needs a Vercel-compatible function entry point and the CMS/content storage needs a persistent backend suitable for serverless execution. Configure `GEMINI_API_KEY`, `ADMIN_PASSCODE`, and a random `ADMIN_SESSION_SECRET` (at least 32 characters) as Vercel environment variables before using AI and admin features. Public first-run admin setup is disabled in production; do not expose an admin setup page. Do not place secrets in source code or README files.
 
 ## Important scope and safety notes
 
