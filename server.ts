@@ -954,6 +954,11 @@ app.post(
       return;
     }
 
+    if (!getAdminSessionSecret()) {
+      res.status(503).json({ error: 'Admin authentication is not configured securely. Set ADMIN_SESSION_SECRET to a random value of at least 32 characters.' });
+      return;
+    }
+
     const session = createAdminSession();
     res.json({
       token: session.token,
