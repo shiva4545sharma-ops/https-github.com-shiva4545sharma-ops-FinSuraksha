@@ -20,6 +20,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Wallet
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
@@ -229,6 +230,15 @@ export function HomeDashboard({
               >
                 <Mic className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
                 <span>{t('nav.saathi')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('dashboard')}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-base font-bold text-white shadow-sm transition-colors duration-150 hover:bg-emerald-700"
+              >
+                <Sparkles className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{t('nav.dashboard', { defaultValue: 'My Dashboard' })}</span>
               </button>
 
               <button

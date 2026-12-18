@@ -629,11 +629,38 @@ export function LearningDashboardPage({
                       className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-[#164b78]/40 hover:bg-white hover:shadow-xs"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span
-                          className={`flex h-11 w-11 items-center justify-center rounded-2xl border ${meta.pill}`}
-                        >
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
+                        <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+                          <svg
+                            className="absolute inset-0 h-12 w-12 -rotate-90"
+                            viewBox="0 0 48 48"
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="24"
+                              cy="24"
+                              r="20"
+                              fill="none"
+                              stroke="#e2e8f0"
+                              strokeWidth="4"
+                            />
+                            <circle
+                              cx="24"
+                              cy="24"
+                              r="20"
+                              fill="none"
+                              stroke={done ? '#10b981' : '#94a3b8'}
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                              strokeDasharray={`${Math.PI * 40}`}
+                              strokeDashoffset={done ? 0 : Math.PI * 40 * 0.72}
+                            />
+                          </svg>
+                          <span
+                            className={`flex h-9 w-9 items-center justify-center rounded-full border ${meta.pill}`}
+                          >
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        </div>
                         <div className="flex items-center gap-1.5">
                           {mod.kind === 'video' && (
                             <button
