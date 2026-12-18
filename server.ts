@@ -176,7 +176,16 @@ function parseGeminiErrorStatus(err: unknown): { status: number; message: string
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '4mb' }));
+app.disable('x-powered-by');
+app.use((_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+  if (IS_PROD) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  next();
+});
+app.use(express.json({ limit: '1mb' }));
 
 // Health check (never exposes secrets)
 app.get('/api/health', (_req: Request, res: Response) => {
@@ -732,16 +741,25 @@ function timingSafeEqualsHex(hexA: string, hexB: string): boolean {
 }
 
 const ADMIN_SESSION_TTL_MS = 4 * 60 * 60 * 1000;
-const adminSessions = new Map<string, { expiresAt: number }>();
+
+function getAdminSessionSecret(): string {
+  const configured = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (configured && configured.length >= 32) return configured;
+  if (IS_PROD) return '';
+  // Local development fallback only. Configure ADMIN_SESSION_SECRET in production.
+  return process.env.ADMIN_SESSION_SECRET || 'local-development-only-change-this-secret';
+}
+
+function signAdminPayload(payload: string, secret: string): string {
+  return crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+}
 
 function createAdminSession(): { token: string; expiresAt: number } {
-  const now = Date.now();
-  for (const [k, v] of adminSessions.entries()) {
-    if (v.expiresAt <= now) adminSessions.delete(k);
-  }
-  const token = crypto.randomBytes(32).toString('hex');
-  const expiresAt = now + ADMIN_SESSION_TTL_MS;
-  adminSessions.set(token, { expiresAt });
+  const secret = getAdminSessionSecret();
+  if (!secret) throw new Error('ADMIN_SESSION_SECRET must be configured with at least 32 characters.');
+  const expiresAt = Date.now() + ADMIN_SESSION_TTL_MS;
+  const payload = Buffer.from(JSON.stringify({ exp: expiresAt, scope: 'admin' })).toString('base64url');
+  const token = `${payload}.${signAdminPayload(payload, secret)}`;
   return { token, expiresAt };
 }
 
@@ -754,13 +772,21 @@ function extractBearerToken(req: Request): string | null {
 
 function isTokenValid(token: string | null): boolean {
   if (!token) return false;
-  const session = adminSessions.get(token);
-  if (!session) return false;
-  if (session.expiresAt <= Date.now()) {
-    adminSessions.delete(token);
+  const secret = getAdminSessionSecret();
+  if (!secret) return false;
+  const parts = token.split('.');
+  if (parts.length !== 2) return false;
+  const [payload, signature] = parts;
+  const expected = signAdminPayload(payload, secret);
+  const a = Buffer.from(signature);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
+  try {
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { exp?: unknown; scope?: unknown };
+    return decoded.scope === 'admin' && typeof decoded.exp === 'number' && decoded.exp > Date.now();
+  } catch {
     return false;
   }
-  return true;
 }
 
 function requireAdminAuth(req: Request, res: Response, next: NextFunction) {
@@ -871,38 +897,24 @@ app.get('/api/admin/status', (_req: Request, res: Response) => {
   res.json({ isConfigured: false, canClaimFirstRun: true, mode: 'unclaimed' });
 });
 
-// One-Time First-Run Admin Setup (only when ADMIN_PASSCODE env is unset and no local hash exists)
+// First-run admin setup is intentionally disabled on production deployments.
+// Set ADMIN_PASSCODE and ADMIN_SESSION_SECRET in Vercel project environment variables.
 app.post(
   '/api/admin/setup',
-  createRateLimiter(10, 15 * 60_000),
-  (req: Request, res: Response) => {
+  createRateLimiter(5, 15 * 60_000),
+  (_req: Request, res: Response) => {
+    if (IS_PROD) {
+      res.status(403).json({
+        error: 'Public first-run admin setup is disabled. Configure the admin credentials securely in the hosting environment.'
+      });
+      return;
+    }
     const envPasscode = process.env.ADMIN_PASSCODE?.trim() || '';
     if (envPasscode || readAdminAuth()) {
-      res.status(409).json({
-        error: 'Admin passcode is already configured. Please sign in.'
-      });
+      res.status(409).json({ error: 'Admin passcode is already configured. Please sign in.' });
       return;
     }
-
-    const body = req.body as { passcode?: unknown };
-    const passcode = typeof body.passcode === 'string' ? body.passcode.trim() : '';
-    if (passcode.length < 8 || passcode.length > 128) {
-      res.status(400).json({
-        error: 'Passcode must be between 8 and 128 characters.'
-      });
-      return;
-    }
-
-    const salt = crypto.randomBytes(16).toString('hex');
-    const hash = hashPasscodeScrypt(passcode, salt);
-    writeAdminAuth({ salt, hash, createdAt: new Date().toISOString() });
-
-    const session = createAdminSession();
-    res.status(201).json({
-      token: session.token,
-      expiresAt: session.expiresAt,
-      mode: 'local-setup'
-    });
+    res.status(410).json({ error: 'Local first-run setup has been retired. Configure ADMIN_PASSCODE and ADMIN_SESSION_SECRET.' });
   }
 );
 
