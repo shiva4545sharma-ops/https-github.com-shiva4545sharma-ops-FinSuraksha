@@ -1,53 +1,53 @@
 {
   "common": {
     "brandName": "FinSuraksha",
-    "tagline": "Learn Money. Stay Safe.",
-    "skipToContent": "Skip to main content",
-    "selectedLanguage": "Selected language",
-    "languageLabel": "Language",
-    "textSize": "Text size",
-    "textNormal": "Normal",
-    "textLarge": "Large",
-    "textXLarge": "Extra large",
-    "learnMore": "Learn More",
-    "exploreLesson": "Explore lesson",
-    "backToHome": "Back to Home",
-    "close": "Close",
-    "gotIt": "Got it",
-    "visitOfficial": "Visit official website",
-    "educationalDisclaimer": "FinSuraksha is an educational learning platform. It is not a bank, lender, regulator, or government portal.",
-    "searchPlaceholder": "Search scam types, e.g. KYC, UPI, loan...",
-    "noResults": "No matching scam examples found. Try another keyword.",
-    "demoLabel": "DEMO"
+    "tagline": "پونٛسہٕ زٲنِو۔ محفوظ روزِو۔",
+    "skipToContent": "اہم مواد پؠٹھ گٔژھِو",
+    "selectedLanguage": "ژارمٕژ زَبان",
+    "languageLabel": "زَبان",
+    "textSize": "حرفن ہُنٛد سائز",
+    "textNormal": "عام",
+    "textLarge": "بوٚڈ",
+    "textXLarge": "واریاہ بوٚڈ",
+    "learnMore": "بییہِ زٲنِو",
+    "exploreLesson": "سبق پَرِو",
+    "backToHome": "گھرٕ واپس گٔژھِو",
+    "close": "بند کٔرِو",
+    "gotIt": "سَمَجھ آو",
+    "visitOfficial": "سرکاری ویب سائٹ کھوٗلِو",
+    "educationalDisclaimer": "FinSuraksha چھُ اَکھ تعلیمی پلیٹ فارم۔ یہِ چھُنہٕ کانٛہہ بینٛک یا سرکاری پورٹل۔",
+    "searchPlaceholder": "دھوکہ دہی ژھاڑِو، مثلاً KYC، UPI...",
+    "noResults": "کانٛہہ مِلتھ جُلتھ مثال مِلی نہٕ۔",
+    "demoLabel": "ڈیمو"
   },
   "nav": {
-    "home": "Home",
-    "topics": "Learning Topics",
-    "banking": "Banking",
-    "digitalPayments": "Digital Payments",
-    "financialLiteracy": "Financial Literacy",
-    "cyberSafety": "Cyber Safety",
-    "learnToEarn": "Learn to Earn",
-    "watchAndLearn": "Watch and Learn",
-    "aboutUs": "About Us",
-    "dashboard": "My Dashboard",
-    "saathi": "Talk to FinSuraksha Saathi",
-    "voiceHelp": "Voice Help",
+    "home": "ہوم",
+    "topics": "سٮ۪کھنہٕ کؠن موضوع",
+    "banking": "بینکنگ",
+    "digitalPayments": "ڈیجیٹل ادائیگی",
+    "financialLiteracy": "مالی زان",
+    "cyberSafety": "سائبر حفاظت",
+    "learnToEarn": "سٮ۪کھِو تہٕ کَمٲیِو",
+    "watchAndLearn": "وُچھِو تہٕ سٮ۪کھِو",
+    "aboutUs": "اسہِ مُتعلق",
+    "dashboard": "میون ڈیش بورڈ",
+    "saathi": "FinSuraksha ساتھی سٟتؠ کَتھ کٔرِو",
+    "voiceHelp": "آواز مدد",
     "voiceBadge": "Phase 3",
-    "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu",
-    "cyberAlerts": "Cyber Alerts"
+    "openMenu": "مینیو کھوٗلِو",
+    "closeMenu": "مینیو بند کٔرِو",
+    "cyberAlerts": "سائبر الرٹس"
   },
   "progress": {
-    "kicker": "Learning Progress",
-    "title": "Your FinSuraksha learning checklist",
+    "kicker": "سٮ۪کھنٕچ ترقی",
+    "title": "تُہٕنٛز FinSuraksha فہرست",
     "subtitle": "Track the lessons, simulations, and quizzes you complete. Progress is saved automatically in this browser.",
-    "completedLabel": "Completed",
-    "ofLabel": "of",
-    "lessonsLabel": "modules completed",
-    "resetBtn": "Reset progress",
-    "markComplete": "Mark as completed",
-    "completedBadge": "Completed",
+    "completedLabel": "مُکمل",
+    "ofLabel": "مَنٛزٕ",
+    "lessonsLabel": "سبق مُکمل گٔیہِ",
+    "resetBtn": "ری سیٹ کٔرِو",
+    "markComplete": "مُکمل نشان دِیِو",
+    "completedBadge": "مُکمل",
     "markIncomplete": "Completed (click to undo)"
   },
   "voiceModal": {
@@ -63,80 +63,80 @@
     "closeBtn": "Close notice"
   },
   "welcome": {
-    "kicker": "Financial Education & Cyber Safety",
-    "title": "Welcome to FinSuraksha",
-    "subtitle": "Learn banking, manage your money and stay safe from cyber fraud.",
-    "startLearning": "Start Learning",
-    "safetyGuideBtn": "Cyber Safety Guide",
+    "kicker": "مالی تعلیم تہٕ سائبر حفاظت",
+    "title": "FinSuraksha منٛز تُہُنٛد خیرمقدم",
+    "subtitle": "بینکنگ سٮ۪کھِو، پَنٕنؠ پونٛسہٕ سنبھالِو تہٕ سائبر دھوکہ دہی نِش محفوظ روزِو۔",
+    "startLearning": "سٮ۪کھُن شُروع کٔرِو",
+    "safetyGuideBtn": "سائبر حفاظت گائیڈ",
     "trustPoints": [
-      "Simple step-by-step lessons",
-      "22 Eighth Schedule languages + English",
-      "Verified official resources"
+      "آسان قدم بہ قدم سبق",
+      "ٲٹھمہِ شیڈولٕچ 22 زَبانہٕ + انگریزی",
+      "تصدیق شُدہ سرکاری ذرائع"
     ],
     "heroAlt": "Illustration of family members learning safe mobile banking and savings together"
   },
   "dashboard": {
-    "modulesKicker": "Core Learning Modules",
-    "modulesTitle": "Build practical financial confidence",
-    "modulesDesc": "Choose any topic below to read simple, practical guides designed for everyday life across rural and urban India.",
+    "modulesKicker": "اہم تعلیمی حصہٕ",
+    "modulesTitle": "پونٛسن ہٕنٛز سمَجھ مضبوط بَناوِو",
+    "modulesDesc": "بۄنہٕ کانٛہہ تہِ موضوع ژٲرِو تہٕ آسان زَبانہِ منٛز سٮ۪کھِو۔",
     "cards": {
       "banking": {
-        "title": "Banking Basics",
-        "desc": "Understand savings accounts, account opening, KYC documents, passbooks, and safe branch or ATM banking.",
-        "meta": "Accounts · KYC · Cards"
+        "title": "بینکنگ بُنیاد",
+        "desc": "بچت کھاتہٕ، KYC، پاس بُک تہٕ ATM حفاظت سٮ۪کھِو۔",
+        "meta": "کھاتہٕ · KYC · کارڈ"
       },
       "digitalPayments": {
-        "title": "Digital Payments",
-        "desc": "Practice with our interactive UPI simulator, learn QR code rules, and protect your UPI PIN.",
-        "meta": "UPI Simulator · QR · PIN"
+        "title": "ڈیجیٹل ادائیگی",
+        "desc": "UPI سمیلیٹر، QR کوڈ تہٕ PIN حفاظت سٮ۪کھِو۔",
+        "meta": "UPI · QR · PIN"
       },
       "financialLiteracy": {
-        "title": "Financial Literacy",
-        "desc": "Plan a monthly budget, use our Budget, Savings, and Loan EMI calculators, and build an emergency fund.",
-        "meta": "Budget · Savings · EMI Tools"
+        "title": "مالی زان",
+        "desc": "بجٹ، بچت تہٕ قرض EMI کیلکولیٹر استعمال کٔرِو۔",
+        "meta": "بجٹ · بچت · EMI"
       },
       "cyberSafety": {
-        "title": "Cyber Safety",
-        "desc": "Spot fake KYC links, digital arrest scams, test yourself in Banking & Cyber quizzes, and report on 1930.",
-        "meta": "Scam Signs · Quizzes · 1930"
+        "title": "سائبر حفاظت",
+        "desc": "جعلی لنک پَہچانِو، کوئز کٔرِو تہٕ 1930 پؠٹھ رپورٹ کٔرِو۔",
+        "meta": "دھوکہ · کوئز · 1930"
       },
       "learnToEarn": {
-        "title": "Learn to Earn",
-        "desc": "Explore practical digital skills, small business payment safety, and how to avoid fake job offers.",
-        "meta": "Skills · Business · Job Safety"
+        "title": "سٮ۪کھِو تہٕ کَمٲیِو",
+        "desc": "ڈیجیٹل ہُنر تہٕ جعلی نوکری نِش حفاظت۔",
+        "meta": "ہُنر · کاروبار · نوکری"
       },
       "watchAndLearn": {
-        "title": "Video Learning Centre",
-        "desc": "Watch trusted official videos, interactive animated lessons, regional voice explanations, and quick quizzes.",
-        "meta": "Videos · Animations · Quizzes"
+        "title": "ویڈیو لرننگ سینٹر",
+        "desc": "اینی میٹڈ سبق، آواز وضاحت تہٕ کوئز وُچھِو۔",
+        "meta": "ویڈیو · اینی میشن · کوئز"
       }
     },
-    "quickKicker": "Quick Access",
-    "quickTitle": "Jump directly to what you need",
+    "quickKicker": "جلد رسائی",
+    "quickTitle": "سیدھا ضرورَت موضوع پؠٹھ گٔژھِو",
     "quickItems": {
       "learnBanking": {
-        "title": "Learn Banking",
-        "desc": "Account opening & KYC"
+        "title": "بینکنگ سٮ۪کھِو",
+        "desc": "کھاتہٕ کھولُن تہٕ KYC"
       },
       "understandUpi": {
-        "title": "Understand UPI",
-        "desc": "Interactive UPI simulator"
+        "title": "UPI سمَجھِو",
+        "desc": "UPI مشق سمیلیٹر"
       },
       "identifyFraud": {
-        "title": "Identify Cyber Fraud",
-        "desc": "Quizzes & scam cases"
+        "title": "دھوکہ پَہچانِو",
+        "desc": "کوئز تہٕ مثالہٕ"
       },
       "emergencyHelp": {
-        "title": "Emergency Cyber Help",
-        "desc": "Call 1930 or report online"
+        "title": "فوری سائبر مدد",
+        "desc": "1930 پؠٹھ کال کٔرِو"
       },
       "chooseLanguage": {
-        "title": "Choose Your Language",
-        "desc": "23 languages (22 + English)"
+        "title": "زَبان ژٲرِو",
+        "desc": "23 زَبانہٕ (22 + انگریزی)"
       }
     },
-    "safetyKicker": "Cyber Safety Awareness",
-    "safetyTitle": "Five golden rules to protect your money",
+    "safetyKicker": "سائبر حفاظت ہوشیاری",
+    "safetyTitle": "پونٛسہٕ بَچاونٕکؠ پٲنٛژھ اُصول",
     "safetyDesc": "Most financial scams rely on urgency or confusion. Follow these five habits every day.",
     "safetyTips": [
       {
@@ -160,11 +160,11 @@
         "desc": "Scammers ask victims to install screen-sharing apps to steal banking details and OTPs."
       }
     ],
-    "safetyAction": "Explore Cyber Safety & Quizzes",
-    "langStripKicker": "Multilingual Learning",
-    "langStripTitle": "Read FinSuraksha in your preferred language",
-    "langStripDesc": "Choose from English and 16 Indian regional languages below. Your selection is saved automatically.",
-    "activeIndicator": "Currently selected"
+    "safetyAction": "سائبر حفاظت تہٕ کوئز وُچھِو",
+    "langStripKicker": "مختلف زَبانن منٛز تعلیم",
+    "langStripTitle": "پَنٕنہِ زَبانہِ منٛز FinSuraksha پَرِو",
+    "langStripDesc": "بۄنہٕ 22 ہندوستٲنؠ شیڈول زَبانن تہٕ انگریزی (کُل 23) منٛز ژٲرِو۔",
+    "activeIndicator": "موجودہ زَبان"
   },
   "banking": {
     "kicker": "Banking Basics",
@@ -412,10 +412,10 @@
     "exploreScams": "See Digital Payment Scam Examples"
   },
   "financialLiteracy": {
-    "kicker": "Financial Literacy",
-    "title": "Plan your budget, savings, and loans wisely",
-    "subtitle": "Use interactive Budget, Savings, and Loan EMI calculators to plan household money and borrow safely.",
-    "pillarsTitle": "Three Simple Money Principles",
+    "kicker": "مالی زانکاری",
+    "title": "بچت، بجٹ تہٕ قرض سَمجھِو",
+    "subtitle": "روزانہ زندگی خٲطرٕ بچت، گرٕ بجٹ تہٕ محفوظ قرض بُنیادی طور سٮ۪کھِو۔",
+    "pillarsTitle": "پونٛسہٕ سنبھالنس مَنٛز 3 اَہَم اصول",
     "pillars": [
       {
         "title": "Needs, Savings, and Wants",
@@ -430,7 +430,7 @@
         "desc": "Before taking any loan, compare the annual interest rate, processing fee, and monthly EMI against your steady income."
       }
     ],
-    "lessonsTitle": "Financial Literacy Lessons",
+    "lessonsTitle": "مالی زانکاری سبق",
     "lessons": [
       {
         "id": "family-budget",
@@ -500,7 +500,7 @@
       "maturityLabel": "Estimated maturity total",
       "disclaimer": "Illustrative monthly compounding estimate for educational planning. Actual bank RD/FD rates and taxes may vary."
     },
-    "calcKicker": "Loan EMI Calculator",
+    "calcKicker": "EMI کیلکولیٹر",
     "calcTitle": "Understand what a loan may really cost",
     "calcIntro": "Adjust the loan amount, annual interest rate, and months below to estimate your monthly payment and total interest.",
     "calcNote": "Always compare the annual interest rate, processing fees, and total repayment before accepting a loan.",
@@ -754,10 +754,10 @@
     ]
   },
   "watchAndLearn": {
-    "kicker": "Watch and Learn",
-    "title": "Trusted educational video guides",
-    "subtitle": "Curated official video channels and awareness playlists from India's banking, securities, and cyber safety institutions.",
-    "filterAll": "All Topics",
+    "kicker": "وُچھِو تہٕ سٮ۪کھِو",
+    "title": "ویڈیو لرننگ سینٹر",
+    "subtitle": "بینکنگ، UPI، بچت تہٕ سائبر حفاظت ہٕنٛدؠ ویڈیو وُچھِو۔",
+    "filterAll": "سٲری ویڈیو",
     "watchBtn": "Open official channel",
     "attributionNote": "Links open official institution channels directly so you always view authorised, up-to-date content.",
     "items": [
@@ -831,8 +831,8 @@
         "desc": "We link directly to RBI, SEBI, NPCI, CERT-In, Sanchar Saathi, and the National Cyber Crime Portal."
       }
     ],
-    "languagesTitle": "Regional Language Access (22 Eighth Schedule + English)",
-    "languagesDesc": "Phase 2 provides full translations across English and 16 Indian regional languages with automatic saving across page refreshes.",
+    "languagesTitle": "زَبان سہولت (22 شیڈول زَبانہٕ + انگریزی)",
+    "languagesDesc": "بُنیادی انٹرفیس کٲشرِ منٛز موجود چھُ۔ تفصیلی سبق فی الحال انگریزی منٛز وُچھنہٕ یِوان۔",
     "resourcesTitle": "Trusted Official Resources",
     "resourcesDesc": "Always verify banking, investment, and cybercrime guidance on these official Indian portals.",
     "resources": [
@@ -881,11 +881,11 @@
     ]
   },
   "emergency": {
-    "title": "Already lost money to cyber fraud?",
-    "desc": "Contact your bank immediately to freeze transactions and report financial cyber fraud through official national channels.",
-    "helplineLabel": "National Cyber Fraud Helpline",
+    "title": "سائبر دھوکہ منٛز پونٛسہٕ گٔیہِ؟",
+    "desc": "فوری پَننِس بینٛکس سٟتؠ رابطہٕ کٔرِو تہٕ 1930 یا cybercrime.gov.in پؠٹھ شکایت درج کٔرِو۔",
+    "helplineLabel": "قومی سائبر ہیلپ لائن",
     "helplineNumber": "1930",
-    "reportBtn": "Report at cybercrime.gov.in"
+    "reportBtn": "cybercrime.gov.in پؠٹھ رپورٹ کٔرِو"
   },
   "footer": {
     "tagline": "Financial confidence and digital safety, made simpler for everyone.",
@@ -895,14 +895,14 @@
     "copyright": "FinSuraksha"
   },
   "audioControls": {
-    "listenLesson": "Listen to this lesson",
+    "listenLesson": "سبق بوزِو",
     "listenStep": "Listen to this step",
-    "pause": "Pause",
-    "resume": "Resume",
-    "stop": "Stop audio",
+    "pause": "رُکناوِو",
+    "resume": "شُروع کٔرِو",
+    "stop": "بند کٔرِو",
     "speedLabel": "Voice speed",
-    "speedNormal": "Normal",
-    "speedSlow": "Slower",
+    "speedNormal": "عام",
+    "speedSlow": "آہستہٕ",
     "stepOf": "Step {{current}} of {{total}}",
     "prevStep": "Previous step",
     "repeatStep": "Repeat",
@@ -910,19 +910,19 @@
     "loadingAudio": "Preparing voice..."
   },
   "saathi": {
-    "kicker": "Voice-First Companion",
-    "title": "Talk to FinSuraksha Saathi",
-    "subtitle": "FinSuraksha Saathi – Your Personal Financial Learning Companion.",
-    "friendlyHint": "Ask anything about banking, digital payments, money or cyber safety.",
+    "kicker": "آواز ساتھی",
+    "title": "FinSuraksha ساتھی سٟتؠ کَتھ کٔرِو",
+    "subtitle": "FinSuraksha ساتھی – تُہُنٛد مالی تعلیمی ساتھی۔",
+    "friendlyHint": "بینکنگ، UPI یا سائبر حفاظت مُتعلق سوال پُچھِو۔",
     "privacyNote": "Privacy reminder: Never speak or type your bank account number, UPI PIN, ATM PIN, OTP, Aadhaar, or card details.",
-    "micIdle": "Press & Speak Question",
-    "micListening": "Listening... Tap to Stop",
+    "micIdle": "دباوِو تہٕ سوال ونِو",
+    "micListening": "بوزُن جٲری... رُکناوَن خٲطرٕ دباوِو",
     "micRequesting": "Allow Microphone...",
     "micTranscribing": "Understanding your voice...",
-    "speakerPlay": "Listen to Answer",
-    "speakerReading": "Pause Voice",
-    "repeatBtn": "Repeat Explanation",
-    "clearBtn": "Clear Conversation",
+    "speakerPlay": "جواب بوزِو",
+    "speakerReading": "رُکناوِو",
+    "repeatBtn": "بییہِ بوزِو",
+    "clearBtn": "صاف کٔرِو",
     "voiceModeBrowser": "Quick Browser Voice",
     "voiceModeCloud": "High-Accuracy Cloud Voice",
     "statusReady": "Ready in your selected language. Tap the microphone or type below.",
@@ -934,10 +934,10 @@
     "statusPaused": "Audio paused. Tap Resume to continue listening.",
     "statusUnavailable": "Voice input or playback had an issue. Check details below or type your question.",
     "recognisedLabel": "I heard this question (you can edit it before sending):",
-    "sendRecognised": "Ask Saathi",
+    "sendRecognised": "ساتھی پُچھِو",
     "tryAgainMic": "Speak Again",
-    "inputPlaceholder": "Or type your question here (e.g. How do I open a bank account?)...",
-    "sendBtn": "Ask Saathi",
+    "inputPlaceholder": "یا ییتہِ پَنُن سوال لٮ۪کھِو...",
+    "sendBtn": "ساتھی پُچھِو",
     "starterLabel": "Tap a common question to hear an instant answer:",
     "starterQuestions": [
       "How do I open a savings bank account?",
@@ -962,14 +962,14 @@
     "voiceUnmatched": "Could not match an option number. Please say 1, 2, or 3, or tap an option."
   },
   "listenMode": {
-    "launchBtn": "Listen and Learn Mode",
-    "title": "Listen and Learn Mode",
-    "subtitle": "Large buttons, zero reading required. Tap any topic to listen step by step.",
-    "exitBtn": "Exit Listen Mode",
-    "chooseTopic": "Choose a Topic to Listen",
-    "playTopic": "Listen Step by Step",
-    "askSaathiTopic": "Ask Saathi About This",
-    "helplineCall": "Call Cyber Helpline 1930",
+    "launchBtn": "بوزِو تہٕ سٮ۪کھِو موڈ",
+    "title": "بوزِو تہٕ سٮ۪کھِو موڈ",
+    "subtitle": "بٔڈؠ بٹن، پَرُن ضرورَت چھُنہٕ۔ بوزنہٕ خٲطرٕ موضوع دباوِو۔",
+    "exitBtn": "بند کٔرِو",
+    "chooseTopic": "بوزنہٕ خٲطرٕ موضوع ژٲرِو",
+    "playTopic": "قدم بہ قدم بوزِو",
+    "askSaathiTopic": "ساتھی پؠٹھ سوال پُچھِو",
+    "helplineCall": "1930 کال کٔرِو",
     "categories": [
       {
         "id": "banking",
@@ -1179,7 +1179,7 @@
     "title": "Cyber Safety Alerts",
     "subtitle": "Plain-language warnings based strictly on verified advisories from CERT-In, RBI, NPCI, and the National Cyber Crime Reporting Portal.",
     "crossLinkDesc": "Check verified cyber fraud warnings, listen to spoken safety guidance, and report scams on official portals.",
-    "viewVerifiedAlertsCta": "Open Cyber Safety Alerts",
+    "viewVerifiedAlertsCta": "سائبر حفاظت الرٹس کھوٗلِو",
     "adminPortalBtn": "Admin Verification Portal",
     "quizProgressLabel": "alert awareness quizzes completed",
     "periodicUpdateHeading": "Periodic Source Check (every {{minutes}} minutes)",

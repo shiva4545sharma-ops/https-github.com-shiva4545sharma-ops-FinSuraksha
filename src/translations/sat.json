@@ -1,53 +1,53 @@
 {
   "common": {
     "brandName": "FinSuraksha",
-    "tagline": "Learn Money. Stay Safe.",
-    "skipToContent": "Skip to main content",
-    "selectedLanguage": "Selected language",
-    "languageLabel": "Language",
-    "textSize": "Text size",
-    "textNormal": "Normal",
-    "textLarge": "Large",
-    "textXLarge": "Extra large",
-    "learnMore": "Learn More",
-    "exploreLesson": "Explore lesson",
-    "backToHome": "Back to Home",
-    "close": "Close",
-    "gotIt": "Got it",
-    "visitOfficial": "Visit official website",
-    "educationalDisclaimer": "FinSuraksha is an educational learning platform. It is not a bank, lender, regulator, or government portal.",
-    "searchPlaceholder": "Search scam types, e.g. KYC, UPI, loan...",
-    "noResults": "No matching scam examples found. Try another keyword.",
-    "demoLabel": "DEMO"
+    "tagline": "ᱴᱟᱠᱟ ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ᱾ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱛᱟᱦᱮᱸᱱ ᱢᱮ᱾",
+    "skipToContent": "ᱢᱩᱬ ᱥᱟᱛᱟᱢ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ",
+    "selectedLanguage": "ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱯᱟᱹᱨᱥᱤ",
+    "languageLabel": "ᱯᱟᱹᱨᱥᱤ",
+    "textSize": "ᱚᱞ ᱢᱟᱯ",
+    "textNormal": "ᱥᱟᱫᱷᱟᱨᱚᱱ",
+    "textLarge": "ᱢᱟᱨᱟᱝ",
+    "textXLarge": "ᱟᱹᱰᱤ ᱢᱟᱨᱟᱝ",
+    "learnMore": "ᱟᱨᱦᱚᱸ ᱵᱟᱰᱟᱭ ᱢᱮ",
+    "exploreLesson": "ᱯᱟᱲᱦᱟᱣ ᱢᱮ",
+    "backToHome": "ᱚᱲᱟᱜ ᱨᱩᱣᱟᱹᱲ ᱢᱮ",
+    "close": "ᱵᱚᱸᱫᱽ ᱢᱮ",
+    "gotIt": "ᱵᱩᱡᱷᱟᱹᱣ ᱮᱱᱟ",
+    "visitOfficial": "ᱚᱯᱷᱤᱥᱤᱭᱟᱞ ᱣᱮᱵᱽᱥᱟᱭᱤᱴ ᱡᱷᱤᱡ ᱢᱮ",
+    "educationalDisclaimer": "FinSuraksha ᱫᱚ ᱢᱤᱫ ᱥᱮᱪᱮᱫ ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱵᱮᱸᱠ ᱥᱮ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱚᱨᱴᱟᱞ ᱵᱟᱝ ᱠᱟᱱᱟ᱾",
+    "searchPlaceholder": "ଠᱚᱜ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ, ᱡᱮᱞᱮᱠᱟ KYC, UPI...",
+    "noResults": "ᱡᱟᱦᱟᱱ ᱩᱫᱟᱹᱦᱚᱨᱚᱱ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾",
+    "demoLabel": "ᱰᱮᱢᱚ"
   },
   "nav": {
-    "home": "Home",
-    "topics": "Learning Topics",
-    "banking": "Banking",
-    "digitalPayments": "Digital Payments",
-    "financialLiteracy": "Financial Literacy",
-    "cyberSafety": "Cyber Safety",
-    "learnToEarn": "Learn to Earn",
-    "watchAndLearn": "Watch and Learn",
-    "aboutUs": "About Us",
-    "dashboard": "My Dashboard",
-    "saathi": "Talk to FinSuraksha Saathi",
-    "voiceHelp": "Voice Help",
+    "home": "ᱚᱲᱟᱜ",
+    "topics": "ᱪᱮᱫᱚᱜ ᱥᱟᱛᱟᱢ",
+    "banking": "ᱵᱮᱸᱠᱤᱝ",
+    "digitalPayments": "ᱰᱤᱡᱤᱴᱟᱞ ᱯᱮᱢᱮᱱᱴ",
+    "financialLiteracy": "ᱴᱟᱠᱟ ᱥᱤᱠᱷᱱᱟᱹᱛ",
+    "cyberSafety": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ",
+    "learnToEarn": "ᱪᱮᱫ ᱠᱟᱛᱮ ᱠᱟᱢᱟᱣ",
+    "watchAndLearn": "ᱧᱮᱞ ᱠᱟᱛᱮ ᱪᱮᱫᱚᱜ",
+    "aboutUs": "ᱟᱞᱮ ᱵᱟᱵᱚᱛ",
+    "dashboard": "ᱤᱧᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ",
+    "saathi": "FinSuraksha ᱥᱟᱛᱷᱤ ᱥᱟᱶ ᱨᱚᱲ ᱢᱮ",
+    "voiceHelp": "ᱟᱲᱟᱝ ᱜᱚᱲᱚ",
     "voiceBadge": "Phase 3",
-    "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu",
-    "cyberAlerts": "Cyber Alerts"
+    "openMenu": "ᱢᱮᱱᱩ ᱡᱷᱤᱡ ᱢᱮ",
+    "closeMenu": "ᱢᱮᱱᱩ ᱵᱚᱸᱫᱽ ᱢᱮ",
+    "cyberAlerts": "ᱥᱟᱭᱵᱚᱨ ᱮᱞᱚᱨᱴ"
   },
   "progress": {
-    "kicker": "Learning Progress",
-    "title": "Your FinSuraksha learning checklist",
+    "kicker": "ᱪᱮᱫᱚᱜ ᱞᱟᱦᱟᱱᱛᱤ",
+    "title": "ᱟᱢᱟᱜ FinSuraksha ᱪᱮᱫᱚᱜ ᱛᱟᱹᱞᱠᱟᱹ",
     "subtitle": "Track the lessons, simulations, and quizzes you complete. Progress is saved automatically in this browser.",
-    "completedLabel": "Completed",
-    "ofLabel": "of",
-    "lessonsLabel": "modules completed",
-    "resetBtn": "Reset progress",
-    "markComplete": "Mark as completed",
-    "completedBadge": "Completed",
+    "completedLabel": "ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ",
+    "ofLabel": "ᱠᱷᱚᱱ",
+    "lessonsLabel": "ᱢᱚᱰᱭᱩᱞ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ",
+    "resetBtn": "ᱨᱤᱥᱮᱴ ᱢᱮ",
+    "markComplete": "ᱯᱩᱨᱟᱹᱣ ᱪᱤᱱᱦᱟᱹ ᱮᱢ ᱢᱮ",
+    "completedBadge": "ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ",
     "markIncomplete": "Completed (click to undo)"
   },
   "voiceModal": {
@@ -63,80 +63,80 @@
     "closeBtn": "Close notice"
   },
   "welcome": {
-    "kicker": "Financial Education & Cyber Safety",
-    "title": "Welcome to FinSuraksha",
-    "subtitle": "Learn banking, manage your money and stay safe from cyber fraud.",
-    "startLearning": "Start Learning",
-    "safetyGuideBtn": "Cyber Safety Guide",
+    "kicker": "ᱴᱟᱠᱟ ᱥᱮᱪᱮᱫ ᱟᱨ ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ",
+    "title": "FinSuraksha ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ",
+    "subtitle": "ᱵᱮᱸᱠᱤᱝ ᱪᱮᱫ ᱢᱮ, ᱟᱢᱟᱜ ᱴᱟᱠᱟ ᱥᱟᱸᱵᱽᱲᱟᱣ ᱢᱮ ᱟᱨ ᱥᱟᱭᱵᱚᱨ ᱴᱷᱚᱜ ᱠᱷᱚᱱ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱛᱟᱦᱮᱸᱱ ᱢᱮ᱾",
+    "startLearning": "ᱪᱮᱫᱚᱜ ᱮᱦᱚᱵ ᱢᱮ",
+    "safetyGuideBtn": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱜᱟᱭᱤᱰ",
     "trustPoints": [
-      "Simple step-by-step lessons",
-      "22 Eighth Schedule languages + English",
-      "Verified official resources"
+      "ᱟᱞᱜᱟ ᱛᱮ ᱪᱮᱫᱚᱜ ᱯᱟᱴᱷ",
+      "ᱤᱨᱟᱹᱞ ᱛᱷᱟᱨ ᱨᱮᱱᱟᱜ 22 ᱯᱟᱹᱨᱥᱤ + ᱤᱝᱞᱤᱥ",
+      "ᱥᱚᱨᱠᱟᱨᱤ ᱯᱚᱨᱚᱢᱟᱱᱤᱛ ᱯᱷᱮᱰᱟᱛ"
     ],
     "heroAlt": "Illustration of family members learning safe mobile banking and savings together"
   },
   "dashboard": {
-    "modulesKicker": "Core Learning Modules",
-    "modulesTitle": "Build practical financial confidence",
-    "modulesDesc": "Choose any topic below to read simple, practical guides designed for everyday life across rural and urban India.",
+    "modulesKicker": "ᱢᱩᱬ ᱪᱮᱫᱚᱜ ᱢᱚᱰᱭᱩᱞ",
+    "modulesTitle": "ᱴᱟᱠᱟ ᱵᱟᱵᱚᱛ ᱯᱟᱹᱛᱭᱟᱹᱣ ᱵᱮᱱᱟᱣ ᱢᱮ",
+    "modulesDesc": "ᱞᱟᱛᱟᱨ ᱨᱮ ᱡᱟᱦᱟᱸ ᱥᱟᱛᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱠᱟᱛᱮ ᱟᱞᱜᱟ ᱛᱮ ᱪᱮᱫ ᱢᱮ᱾",
     "cards": {
       "banking": {
-        "title": "Banking Basics",
-        "desc": "Understand savings accounts, account opening, KYC documents, passbooks, and safe branch or ATM banking.",
-        "meta": "Accounts · KYC · Cards"
+        "title": "ᱵᱮᱸᱠᱤᱝ ᱵᱩᱱᱤᱭᱟᱹᱫᱽ",
+        "desc": "ᱵᱚᱪᱚᱛ ᱠᱷᱟᱛᱟ, KYC, ᱯᱟᱥᱵᱩᱠ ᱟᱨ ATM ᱥᱩᱨᱚᱠᱷᱟ ᱪᱮᱫ ᱢᱮ᱾",
+        "meta": "ᱠᱷᱟᱛᱟ · KYC · ᱠᱟᱨᱰ"
       },
       "digitalPayments": {
-        "title": "Digital Payments",
-        "desc": "Practice with our interactive UPI simulator, learn QR code rules, and protect your UPI PIN.",
-        "meta": "UPI Simulator · QR · PIN"
+        "title": "ᱰᱤᱡᱤᱴᱟᱞ ᱯᱮᱢᱮᱱᱴ",
+        "desc": "UPI ᱥᱤᱢᱩᱞᱮᱴᱚᱨ, QR ᱠᱚᱰ ᱟᱨ PIN ᱥᱩᱨᱚᱠᱷᱟ ᱪᱮᱫ ᱢᱮ᱾",
+        "meta": "UPI · QR · PIN"
       },
       "financialLiteracy": {
-        "title": "Financial Literacy",
-        "desc": "Plan a monthly budget, use our Budget, Savings, and Loan EMI calculators, and build an emergency fund.",
-        "meta": "Budget · Savings · EMI Tools"
+        "title": "ᱴᱟᱠᱟ ᱥᱤᱠᱷᱱᱟᱹᱛ",
+        "desc": "ᱵᱚᱡᱮᱴ, ᱵᱚᱪᱚᱛ ᱟᱨ EMI ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾",
+        "meta": "ᱵᱚᱡᱮᱴ · ᱵᱚᱪᱚᱛ · EMI"
       },
       "cyberSafety": {
-        "title": "Cyber Safety",
-        "desc": "Spot fake KYC links, digital arrest scams, test yourself in Banking & Cyber quizzes, and report on 1930.",
-        "meta": "Scam Signs · Quizzes · 1930"
+        "title": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ",
+        "desc": "ᱱᱚᱠᱚᱞ ᱞᱤᱝᱠ ᱪᱤᱱᱦᱟᱹᱣ ᱢᱮ, ᱠᱩᱭᱤᱡᱽ ᱮᱢ ᱢᱮ ᱟᱨ 1930 ᱨᱮ ᱨᱤᱯᱚᱨᱴ ᱢᱮ᱾",
+        "meta": "ଠᱚᱜ · ᱠᱩᱭᱤᱡᱽ · 1930"
       },
       "learnToEarn": {
-        "title": "Learn to Earn",
-        "desc": "Explore practical digital skills, small business payment safety, and how to avoid fake job offers.",
-        "meta": "Skills · Business · Job Safety"
+        "title": "ᱪᱮᱫ ᱠᱟᱛᱮ ᱠᱟᱢᱟᱣ",
+        "desc": "ᱰᱤᱡᱤᱴᱟᱞ ᱜᱩᱱ ᱟᱨ ᱱᱚᱠᱚᱞ ᱪᱟᱹᱠᱨᱤ ᱠᱷᱚᱱ ᱥᱩᱨᱚᱠᱷᱟ᱾",
+        "meta": "ᱜᱩᱱ · ᱵᱮᱯᱟᱨ · ᱪᱟᱹᱠᱨᱤ"
       },
       "watchAndLearn": {
-        "title": "Video Learning Centre",
-        "desc": "Watch trusted official videos, interactive animated lessons, regional voice explanations, and quick quizzes.",
-        "meta": "Videos · Animations · Quizzes"
+        "title": "ᱵᱷᱤᱰᱤᱭᱚ ᱪᱮᱫᱚᱜ ᱛᱟᱞᱢᱟ",
+        "desc": "ᱮᱱᱤᱢᱮᱴᱮᱰ ᱯᱟᱴᱷ, ᱟᱲᱟᱝ ᱟᱨ ᱠᱩᱭᱤᱡᱽ ᱧᱮᱞ ᱢᱮ᱾",
+        "meta": "ᱵᱷᱤᱰᱤᱭᱚ · ᱮᱱᱤᱢᱮᱥᱚᱱ · ᱠᱩᱭᱤᱡᱽ"
       }
     },
-    "quickKicker": "Quick Access",
-    "quickTitle": "Jump directly to what you need",
+    "quickKicker": "ᱞᱚᱜᱚᱱ ᱥᱮᱴᱮᱨ",
+    "quickTitle": "ᱞᱟᱹᱠᱛᱤ ᱥᱟᱛᱟᱢ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ",
     "quickItems": {
       "learnBanking": {
-        "title": "Learn Banking",
-        "desc": "Account opening & KYC"
+        "title": "ᱵᱮᱸᱠᱤᱝ ᱪᱮᱫ ᱢᱮ",
+        "desc": "ᱠᱷᱟᱛᱟ ᱡᱷᱤᱡ ᱟᱨ KYC"
       },
       "understandUpi": {
-        "title": "Understand UPI",
-        "desc": "Interactive UPI simulator"
+        "title": "UPI ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ",
+        "desc": "UPI ᱥᱤᱢᱩᱞᱮᱴᱚᱨ"
       },
       "identifyFraud": {
-        "title": "Identify Cyber Fraud",
-        "desc": "Quizzes & scam cases"
+        "title": "ଠᱚᱜ ᱪᱤᱱᱦᱟᱹᱣ ᱢᱮ",
+        "desc": "ᱠᱩᱭᱤᱡᱽ ᱟᱨ ᱩᱫᱟᱹᱦᱚᱨᱚᱱ"
       },
       "emergencyHelp": {
-        "title": "Emergency Cyber Help",
-        "desc": "Call 1930 or report online"
+        "title": "ᱞᱚᱜᱚᱱ ᱥᱟᱭᱵᱚᱨ ᱜᱚᱲᱚ",
+        "desc": "1930 ᱨᱮ ᱠᱚᱞ ᱢᱮ"
       },
       "chooseLanguage": {
-        "title": "Choose Your Language",
-        "desc": "23 languages (22 + English)"
+        "title": "ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+        "desc": "23 ᱯᱟᱹᱨᱥᱤ (22 + ᱤᱝᱞᱤᱥ)"
       }
     },
-    "safetyKicker": "Cyber Safety Awareness",
-    "safetyTitle": "Five golden rules to protect your money",
+    "safetyKicker": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱪᱤᱨᱜᱟᱹᱞ",
+    "safetyTitle": "ᱴᱟᱠᱟ ᱵᱟᱧᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱢᱚᱬᱮ ᱜᱚᱴᱟᱝ ᱱᱤᱭᱚᱢ",
     "safetyDesc": "Most financial scams rely on urgency or confusion. Follow these five habits every day.",
     "safetyTips": [
       {
@@ -160,11 +160,11 @@
         "desc": "Scammers ask victims to install screen-sharing apps to steal banking details and OTPs."
       }
     ],
-    "safetyAction": "Explore Cyber Safety & Quizzes",
-    "langStripKicker": "Multilingual Learning",
-    "langStripTitle": "Read FinSuraksha in your preferred language",
-    "langStripDesc": "Choose from English and 16 Indian regional languages below. Your selection is saved automatically.",
-    "activeIndicator": "Currently selected"
+    "safetyAction": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱟᱨ ᱠᱩᱭᱤᱡᱽ ᱧᱮᱞ ᱢᱮ",
+    "langStripKicker": "ᱥᱟᱸᱜᱮ ᱯᱟᱹᱨᱥᱤ ᱥᱮᱪᱮᱫ",
+    "langStripTitle": "ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ FinSuraksha ᱯᱟᱲᱦᱟᱣ ᱢᱮ",
+    "langStripDesc": "ᱞᱟᱛᱟᱨ ᱨᱮ 22 ᱵᱷᱟᱨᱚᱛᱤᱭᱟᱹ ᱯᱟᱹᱨᱥᱤ ᱟᱨ ᱤᱝᱞᱤᱥ (23) ᱠᱷᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+    "activeIndicator": "ᱵᱟᱪᱷᱟᱣ ᱯᱟᱹᱨᱥᱤ"
   },
   "banking": {
     "kicker": "Banking Basics",
@@ -412,10 +412,10 @@
     "exploreScams": "See Digital Payment Scam Examples"
   },
   "financialLiteracy": {
-    "kicker": "Financial Literacy",
-    "title": "Plan your budget, savings, and loans wisely",
-    "subtitle": "Use interactive Budget, Savings, and Loan EMI calculators to plan household money and borrow safely.",
-    "pillarsTitle": "Three Simple Money Principles",
+    "kicker": "ᱴᱟᱠᱟ ᱵᱟᱵᱚᱛ ᱜᱮᱭᱟᱱ",
+    "title": "ᱥᱚᱧᱪᱚᱭ, ᱵᱚᱡᱮᱴ ᱟᱨ ᱨᱤᱱ ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ",
+    "subtitle": "ᱫᱤᱱᱟᱹᱢ ᱡᱤᱭᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱥᱚᱧᱪᱚᱭ, ᱚᱲᱟᱜ ᱵᱚᱡᱮᱴ ᱟᱨ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱨᱤᱱ ᱵᱟᱵᱚᱛ ᱪᱮᱫ ᱢᱮ᱾",
+    "pillarsTitle": "ᱴᱟᱠᱟ ᱥᱟᱸᱵᱽᱲᱟᱣ ᱨᱮᱱᱟᱜ 3 ᱢᱩᱞ ᱠᱷᱩᱱᱴᱤ",
     "pillars": [
       {
         "title": "Needs, Savings, and Wants",
@@ -430,7 +430,7 @@
         "desc": "Before taking any loan, compare the annual interest rate, processing fee, and monthly EMI against your steady income."
       }
     ],
-    "lessonsTitle": "Financial Literacy Lessons",
+    "lessonsTitle": "ᱴᱟᱠᱟ ᱜᱮᱭᱟᱱ ᱯᱟᱲᱦᱟᱣ",
     "lessons": [
       {
         "id": "family-budget",
@@ -500,7 +500,7 @@
       "maturityLabel": "Estimated maturity total",
       "disclaimer": "Illustrative monthly compounding estimate for educational planning. Actual bank RD/FD rates and taxes may vary."
     },
-    "calcKicker": "Loan EMI Calculator",
+    "calcKicker": "EMI ᱦᱤᱥᱟᱹᱵᱽ",
     "calcTitle": "Understand what a loan may really cost",
     "calcIntro": "Adjust the loan amount, annual interest rate, and months below to estimate your monthly payment and total interest.",
     "calcNote": "Always compare the annual interest rate, processing fees, and total repayment before accepting a loan.",
@@ -754,10 +754,10 @@
     ]
   },
   "watchAndLearn": {
-    "kicker": "Watch and Learn",
-    "title": "Trusted educational video guides",
-    "subtitle": "Curated official video channels and awareness playlists from India's banking, securities, and cyber safety institutions.",
-    "filterAll": "All Topics",
+    "kicker": "ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱪᱮᱫ ᱢᱮ",
+    "title": "ᱵᱷᱤᱰᱤᱭᱳ ᱪᱮᱫᱚᱜ ᱛᱟᱞᱢᱟ",
+    "subtitle": "ᱵᱮᱸᱠᱤᱝ, UPI, ᱥᱚᱧᱪᱚᱭ ᱟᱨ ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱵᱷᱤᱰᱤᱭᱳ ᱧᱮᱞ ᱢᱮ᱾",
+    "filterAll": "ᱡᱚᱛᱚ ᱵᱷᱤᱰᱤᱭᱳ",
     "watchBtn": "Open official channel",
     "attributionNote": "Links open official institution channels directly so you always view authorised, up-to-date content.",
     "items": [
@@ -831,8 +831,8 @@
         "desc": "We link directly to RBI, SEBI, NPCI, CERT-In, Sanchar Saathi, and the National Cyber Crime Portal."
       }
     ],
-    "languagesTitle": "Regional Language Access (22 Eighth Schedule + English)",
-    "languagesDesc": "Phase 2 provides full translations across English and 16 Indian regional languages with automatic saving across page refreshes.",
+    "languagesTitle": "ᱯᱟᱹᱨᱥᱤ ᱥᱩᱵᱤᱫᱷᱟ (22 ᱯᱟᱹᱨᱥᱤ + ᱤᱝᱞᱤᱥ)",
+    "languagesDesc": "ᱢᱩᱬ ᱤᱱᱴᱚᱨᱯᱷᱮᱥ ᱥᱟᱱᱛᱟᱲᱤ ᱛᱮ ᱧᱟᱢᱚᱜᱼᱟ᱾ ᱡᱤᱞᱤᱧ ᱯᱟᱴᱷ ᱫᱚ ᱤᱝᱞᱤᱥ ᱛᱮ ᱩᱫᱩᱜᱚᱜᱼᱟ᱾",
     "resourcesTitle": "Trusted Official Resources",
     "resourcesDesc": "Always verify banking, investment, and cybercrime guidance on these official Indian portals.",
     "resources": [
@@ -881,11 +881,11 @@
     ]
   },
   "emergency": {
-    "title": "Already lost money to cyber fraud?",
-    "desc": "Contact your bank immediately to freeze transactions and report financial cyber fraud through official national channels.",
-    "helplineLabel": "National Cyber Fraud Helpline",
+    "title": "ᱥᱟᱭᱵᱚᱨ ଠᱚᱜ ᱨᱮ ᱴᱟᱠᱟ ᱟᱫ ᱮᱱᱟ?",
+    "desc": "ᱞᱚᱜᱚᱱ ᱵᱮᱸᱠ ᱥᱟᱶ ᱡᱚᱯᱚᱲᱟᱣ ᱢᱮ ᱟᱨ 1930 ᱥᱮ cybercrime.gov.in ᱨᱮ ᱨᱤᱯᱚᱨᱴ ᱢᱮ᱾",
+    "helplineLabel": "ᱡᱟᱹᱛᱤᱭᱟᱹᱨᱤ ᱥᱟᱭᱵᱚᱨ ᱦᱮᱞᱯᱞᱟᱭᱤᱱ",
     "helplineNumber": "1930",
-    "reportBtn": "Report at cybercrime.gov.in"
+    "reportBtn": "cybercrime.gov.in ᱨᱮ ᱨᱤᱯᱚᱨᱴ ᱢᱮ"
   },
   "footer": {
     "tagline": "Financial confidence and digital safety, made simpler for everyone.",
@@ -895,14 +895,14 @@
     "copyright": "FinSuraksha"
   },
   "audioControls": {
-    "listenLesson": "Listen to this lesson",
+    "listenLesson": "ᱯᱟᱴᱷ ᱟᱸᱡᱚᱢ ᱢᱮ",
     "listenStep": "Listen to this step",
-    "pause": "Pause",
-    "resume": "Resume",
-    "stop": "Stop audio",
+    "pause": "ᱛᱤᱸᱜᱩᱭ ᱢᱮ",
+    "resume": "ᱪᱟᱹᱞᱩ ᱢᱮ",
+    "stop": "ᱵᱚᱸᱫᱽ ᱢᱮ",
     "speedLabel": "Voice speed",
-    "speedNormal": "Normal",
-    "speedSlow": "Slower",
+    "speedNormal": "ᱥᱟᱫᱷᱟᱨᱚᱱ",
+    "speedSlow": "ᱵᱟᱹᱭ ᱵᱟᱹᱭ",
     "stepOf": "Step {{current}} of {{total}}",
     "prevStep": "Previous step",
     "repeatStep": "Repeat",
@@ -910,19 +910,19 @@
     "loadingAudio": "Preparing voice..."
   },
   "saathi": {
-    "kicker": "Voice-First Companion",
-    "title": "Talk to FinSuraksha Saathi",
-    "subtitle": "FinSuraksha Saathi – Your Personal Financial Learning Companion.",
-    "friendlyHint": "Ask anything about banking, digital payments, money or cyber safety.",
+    "kicker": "ᱟᱲᱟᱝ ᱥᱟᱛᱷᱤ",
+    "title": "FinSuraksha ᱥᱟᱛᱷᱤ ᱥᱟᱶ ᱨᱚᱲ ᱢᱮ",
+    "subtitle": "FinSuraksha ᱥᱟᱛᱷᱤ – ᱟᱢᱟᱜ ᱴᱟᱠᱟ ᱥᱮᱪᱮᱫ ᱜᱟᱛᱮ᱾",
+    "friendlyHint": "ᱵᱮᱸᱠᱤᱝ, UPI ᱥᱮ ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱵᱟᱵᱚᱛ ᱠᱩᱞᱤ ᱢᱮ᱾",
     "privacyNote": "Privacy reminder: Never speak or type your bank account number, UPI PIN, ATM PIN, OTP, Aadhaar, or card details.",
-    "micIdle": "Press & Speak Question",
-    "micListening": "Listening... Tap to Stop",
+    "micIdle": "ᱚᱛᱟ ᱠᱟᱛᱮ ᱨᱚᱲ ᱢᱮ",
+    "micListening": "ᱟᱸᱡᱚᱢᱚᱜ ᱠᱟᱱᱟ... ᱛᱤᱸᱜᱩ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ",
     "micRequesting": "Allow Microphone...",
     "micTranscribing": "Understanding your voice...",
-    "speakerPlay": "Listen to Answer",
-    "speakerReading": "Pause Voice",
-    "repeatBtn": "Repeat Explanation",
-    "clearBtn": "Clear Conversation",
+    "speakerPlay": "ᱛᱮᱞᱟ ᱟᱸᱡᱚᱢ ᱢᱮ",
+    "speakerReading": "ᱛᱤᱸᱜᱩᱭ ᱢᱮ",
+    "repeatBtn": "ᱟᱨᱦᱚᱸ ᱟᱸᱡᱚᱢ ᱢᱮ",
+    "clearBtn": "ᱥᱟᱯᱷᱟ ᱢᱮ",
     "voiceModeBrowser": "Quick Browser Voice",
     "voiceModeCloud": "High-Accuracy Cloud Voice",
     "statusReady": "Ready in your selected language. Tap the microphone or type below.",
@@ -934,10 +934,10 @@
     "statusPaused": "Audio paused. Tap Resume to continue listening.",
     "statusUnavailable": "Voice input or playback had an issue. Check details below or type your question.",
     "recognisedLabel": "I heard this question (you can edit it before sending):",
-    "sendRecognised": "Ask Saathi",
+    "sendRecognised": "ᱥᱟᱛᱷᱤ ᱠᱩᱞᱤ ᱢᱮ",
     "tryAgainMic": "Speak Again",
-    "inputPlaceholder": "Or type your question here (e.g. How do I open a bank account?)...",
-    "sendBtn": "Ask Saathi",
+    "inputPlaceholder": "ᱥᱮ ᱱᱚᱸᱰᱮ ᱠᱩᱠᱞᱤ ᱚᱞ ᱢᱮ...",
+    "sendBtn": "ᱥᱟᱛᱷᱤ ᱠᱩᱞᱤ ᱢᱮ",
     "starterLabel": "Tap a common question to hear an instant answer:",
     "starterQuestions": [
       "How do I open a savings bank account?",
@@ -962,14 +962,14 @@
     "voiceUnmatched": "Could not match an option number. Please say 1, 2, or 3, or tap an option."
   },
   "listenMode": {
-    "launchBtn": "Listen and Learn Mode",
-    "title": "Listen and Learn Mode",
-    "subtitle": "Large buttons, zero reading required. Tap any topic to listen step by step.",
-    "exitBtn": "Exit Listen Mode",
-    "chooseTopic": "Choose a Topic to Listen",
-    "playTopic": "Listen Step by Step",
-    "askSaathiTopic": "Ask Saathi About This",
-    "helplineCall": "Call Cyber Helpline 1930",
+    "launchBtn": "ᱟᱸᱡᱚᱢ ᱟᱨ ᱪᱮᱫᱚᱜ ᱢᱚᱰ",
+    "title": "ᱟᱸᱡᱚᱢ ᱟᱨ ᱪᱮᱫᱚᱜ ᱢᱚᱰ",
+    "subtitle": "ᱢᱟᱨᱟᱝ ᱵᱚᱴᱚᱱ, ᱯᱟᱲᱦᱟᱣ ᱞᱟᱹᱠᱛᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱟᱸᱡᱚᱢ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾",
+    "exitBtn": "ᱚᱰᱚᱠᱚᱜ ᱢᱮ",
+    "chooseTopic": "ᱟᱸᱡᱚᱢ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱛᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+    "playTopic": "ᱟᱸᱡᱚᱢ ᱢᱮ",
+    "askSaathiTopic": "ᱥᱟᱛᱷᱤ ᱠᱩᱞᱤ ᱢᱮ",
+    "helplineCall": "1930 ᱨᱮ ᱠᱚᱞ ᱢᱮ",
     "categories": [
       {
         "id": "banking",
@@ -1179,7 +1179,7 @@
     "title": "Cyber Safety Alerts",
     "subtitle": "Plain-language warnings based strictly on verified advisories from CERT-In, RBI, NPCI, and the National Cyber Crime Reporting Portal.",
     "crossLinkDesc": "Check verified cyber fraud warnings, listen to spoken safety guidance, and report scams on official portals.",
-    "viewVerifiedAlertsCta": "Open Cyber Safety Alerts",
+    "viewVerifiedAlertsCta": "ᱥᱟᱭᱵᱚᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱮᱞᱚᱨᱴ ᱡᱷᱤᱡ ᱢᱮ",
     "adminPortalBtn": "Admin Verification Portal",
     "quizProgressLabel": "alert awareness quizzes completed",
     "periodicUpdateHeading": "Periodic Source Check (every {{minutes}} minutes)",

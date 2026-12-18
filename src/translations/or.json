@@ -35,7 +35,8 @@
     "openMenu": "ମେନୁ ଖୋଲନ୍ତୁ",
     "closeMenu": "ମେନୁ ବନ୍ଦ କରନ୍ତୁ",
     "saathi": "ଫିନସୁରକ୍ଷା ସାଥୀଙ୍କ ସହ କଥା ହୁଅନ୍ତୁ",
-    "cyberAlerts": "Cyber Alerts"
+    "cyberAlerts": "Cyber Alerts",
+    "dashboard": "ମୋର ଡ୍ୟାସବୋର୍ଡ"
   },
   "progress": {
     "kicker": "ଶିକ୍ଷା ପ୍ରଗତି",
@@ -1178,7 +1179,7 @@
     "title": "Cyber Safety Alerts",
     "subtitle": "Plain-language warnings based strictly on verified advisories from CERT-In, RBI, NPCI, and the National Cyber Crime Reporting Portal.",
     "crossLinkDesc": "Check verified cyber fraud warnings, listen to spoken safety guidance, and report scams on official portals.",
-    "viewVerifiedAlertsCta": "Open Cyber Safety Alerts",
+    "viewVerifiedAlertsCta": "ସାଇବର ସୁରକ୍ଷା ସତର୍କତା ଖୋଲନ୍ତୁ",
     "adminPortalBtn": "Admin Verification Portal",
     "quizProgressLabel": "alert awareness quizzes completed",
     "periodicUpdateHeading": "Periodic Source Check (every {{minutes}} minutes)",

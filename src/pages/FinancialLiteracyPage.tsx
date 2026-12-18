@@ -18,6 +18,7 @@ import { EmiCalculator } from '../components/EmiCalculator';
 import { LessonAudioControls } from '../components/LessonAudioControls';
 import { LessonModal } from '../components/LessonModal';
 import { SavingsCalculator } from '../components/SavingsCalculator';
+import { TopicQuizHub } from '../components/TopicQuizHub';
 
 interface FinancialLiteracyPageProps {
   onNavigate: (page: PageId) => void;
@@ -219,6 +220,9 @@ export function FinancialLiteracyPage({ onNavigate }: FinancialLiteracyPageProps
         {activeCalculator === 'savings' && <SavingsCalculator />}
         {activeCalculator === 'emi' && <EmiCalculator />}
       </div>
+
+      {/* 9-Topic Interactive Financial & Safety Quiz Hub */}
+      <TopicQuizHub />
 
       <LessonModal lesson={selectedLesson} onClose={() => setSelectedLesson(null)} />
     </div>

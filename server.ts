@@ -516,7 +516,7 @@ const VALID_CMS_CATEGORIES = new Set([
   'government-awareness'
 ]);
 
-const VALID_CMS_LANGUAGES = new Set(['en', 'hi', 'kn', 'te', 'ta', 'ml']);
+const VALID_CMS_LANGUAGES = new Set(['en', 'hi', 'kn', 'te', 'ta', 'ml', 'mr', 'or']);
 const VALID_YOUTUBE_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
 const ALLOWED_YOUTUBE_HOSTS_SERVER = new Set([
   'youtube.com',

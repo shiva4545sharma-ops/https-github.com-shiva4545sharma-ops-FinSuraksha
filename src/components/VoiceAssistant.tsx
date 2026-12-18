@@ -4,11 +4,14 @@ import {
   AlertTriangle,
   Gauge,
   Globe2,
+  MessageSquareText,
+  Mic,
   Pause,
   Play,
   RotateCcw,
   Send,
   ShieldCheck,
+  Sparkles,
   Square,
   Trash2
 } from 'lucide-react';
@@ -60,6 +63,8 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
   );
   const [isThinking, setIsThinking] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [assistantNote, setAssistantNote] = useState<string | null>(null);
+  const [assistantMode, setAssistantMode] = useState<'voice' | 'text'>('voice');
   const [canOfferCloudRetry, setCanOfferCloudRetry] = useState(false);
 
   const chatEndRef = useRef<HTMLDivElement>(null);
@@ -187,6 +192,7 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
     if (!question || isThinking) return;
 
     setErrorMsg(null);
+    setAssistantNote(null);
     setRecognisedDraft('');
     setTypedInput('');
     stopSpeaking();
@@ -227,23 +233,35 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
 
       setMessages((prev) => [...prev, assistantMsg]);
 
-      // Automatically narrate the answer after an explicit question submit
-      const spokenText = [
-        result.spokenSummary || result.reply,
-        ...result.steps,
-        result.safetyNote || ''
-      ]
-        .filter(Boolean)
-        .join('. ');
+      if (result.source === 'offline-guide') {
+        setAssistantNote(
+          'Answered using the built-in FinSuraksha Learning Guide (live Gemini AI is offline or not configured on this server).'
+        );
+      }
 
-      const speakRes = await speakText({
-        text: spokenText,
-        languageCode: result.languageCode,
-        speed: audioState.speed,
-        activeId: `msg-${assistantMsg.id}`
-      });
-      if (!speakRes.ok && speakRes.errorMessage) {
-        setErrorMsg(speakRes.errorMessage);
+      // Auto-narrate only in Voice Mode so Text Chat works completely independently
+      if (assistantMode === 'voice') {
+        const spokenText = [
+          result.spokenSummary || result.reply,
+          ...result.steps,
+          result.safetyNote || ''
+        ]
+          .filter(Boolean)
+          .join('. ');
+
+        const speakRes = await speakText({
+          text: spokenText,
+          languageCode: result.languageCode,
+          speed: audioState.speed,
+          activeId: `msg-${assistantMsg.id}`
+        });
+        if (!speakRes.ok && speakRes.errorMessage) {
+          setAssistantNote(speakRes.errorMessage);
+        } else if (speakRes.fallbackUsed && speakRes.voiceLang) {
+          setAssistantNote(
+            `Reading aloud using the closest installed device voice (${speakRes.voiceLang}).`
+          );
+        }
       }
     } catch (err) {
       setErrorMsg(
@@ -429,11 +447,79 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
             )}
         </div>
 
+        {/* Independent Mode Switcher: Voice (Saathi Speak) vs Text AI Chat */}
+        <div
+          className="mt-5 grid gap-2 sm:grid-cols-2"
+          role="tablist"
+          aria-label="Assistant mode"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={assistantMode === 'voice'}
+            onClick={() => setAssistantMode('voice')}
+            className={`flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold transition-colors sm:text-base ${
+              assistantMode === 'voice'
+                ? 'border-[#164b78] bg-[#164b78] text-white shadow-sm'
+                : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-[#164b78]'
+            }`}
+          >
+            <Mic className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Saathi Speak (Voice)</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={assistantMode === 'text'}
+            onClick={() => {
+              speechRecognitionService.stopListening(true);
+              stopSpeaking();
+              setAssistantMode('text');
+            }}
+            className={`flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold transition-colors sm:text-base ${
+              assistantMode === 'text'
+                ? 'border-emerald-700 bg-emerald-700 text-white shadow-sm'
+                : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-emerald-700'
+            }`}
+          >
+            <MessageSquareText className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>Text Chat Assistant (Type)</span>
+          </button>
+        </div>
+
         {/* Friendly Guidance + Large Primary Voice Controls */}
         <p className="mt-5 text-base font-semibold text-slate-800">
-          {t('saathi.friendlyHint')}
+          {assistantMode === 'voice'
+            ? t('saathi.friendlyHint')
+            : `Type any question in ${activeProfile.nativeName} (${activeProfile.englishName}) — works even without microphone or speakers.`}
         </p>
 
+        {assistantMode === 'text' ? (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              { label: 'UPI Safety', q: 'How do I use UPI safely?' },
+              { label: 'Savings', q: 'How do I start saving money?' },
+              { label: 'Budget', q: 'How do I make a monthly budget?' },
+              { label: 'Bank Account', q: 'How do I open a bank account?' },
+              { label: 'KYC', q: 'What documents are needed for KYC?' },
+              { label: 'Loans & EMI', q: 'How do loans and EMI work?' },
+              { label: 'OTP Scams', q: 'How do I stay safe from OTP scams?' },
+              { label: 'Govt Schemes', q: 'What are government financial schemes?' },
+              { label: 'Lost Money (1930)', q: 'I lost money to online fraud, what should I do?' }
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                disabled={isThinking}
+                onClick={() => void submitQuestion(chip.q)}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-900 transition-colors hover:border-emerald-600 hover:bg-emerald-100 disabled:opacity-50 sm:text-sm"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+                <span>{chip.label}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <MicrophoneButton
             status={micStatus}
@@ -460,6 +546,7 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
             onClick={handleSpeakLatest}
           />
         </div>
+        )}
 
         {/* Secondary Audio Playback & Clear Controls */}
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -525,6 +612,14 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
             message={uiMessage}
             languageLabel={`${activeProfile.nativeName} · ${activeProfile.bcp47}`}
           />
+          {assistantNote && (
+            <p
+              role="status"
+              className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-medium leading-relaxed text-amber-950"
+            >
+              {assistantNote}
+            </p>
+          )}
         </div>
 
         {canOfferCloudRetry && (

@@ -50,7 +50,9 @@ const LANGUAGE_LABELS: Record<VideoLanguageCode, string> = {
   kn: 'ಕನ್ನಡ (Kannada)',
   te: 'తెలుగు (Telugu)',
   ta: 'தமிழ் (Tamil)',
-  ml: 'മലയാളം (Malayalam)'
+  ml: 'മലയാളം (Malayalam)',
+  mr: 'मराठी (Marathi)',
+  or: 'ଓଡ଼ିଆ (Odia)'
 };
 
 export function AdminVideoManager({

@@ -35,7 +35,8 @@
     "openMenu": "مینو کھولیں",
     "closeMenu": "مینو بند کریں",
     "saathi": "فن سرکشا ساتھی سے بات کریں",
-    "cyberAlerts": "Cyber Alerts"
+    "cyberAlerts": "سائبر الرٹس",
+    "dashboard": "میرا ڈیش بورڈ"
   },
   "progress": {
     "kicker": "تعلیمی پیش رفت",
@@ -412,9 +413,9 @@
   },
   "financialLiteracy": {
     "kicker": "مالی خواندگی",
-    "title": "اپنے بجٹ، بچت اور قرضوں کی سمجھداری سے منصوبہ بندی کریں",
-    "subtitle": "گھریلو پیسوں کی منصوبہ بندی کرنے اور محفوظ طریقے سے قرض لینے کے لیے انٹرایکٹو بجٹ، بچت اور قرض EMI کیلکولیٹرز استعمال کریں۔",
-    "pillarsTitle": "پیسوں کے تین آسان اصول",
+    "title": "بچت، بجٹ اور قرض کو آسان الفاظ میں سمجھیں",
+    "subtitle": "روزمرہ زندگی کے لیے بچت، گھریلو بجٹ اور محفوظ قرض کے بنیادی اصول سیکھیں۔",
+    "pillarsTitle": "رقم کے انتظام کے 3 بنیادی ستون",
     "pillars": [
       {
         "title": "ضروریات، بچت اور خواہشات",
@@ -499,7 +500,7 @@
       "maturityLabel": "تخمینی میچورٹی کل رقم",
       "disclaimer": "تعلیمی منصوبہ بندی کے لیے ماہانہ مرکب تخمینہ۔ بینک کے اصل RD/FD نرخ اور ٹیکس مختلف ہو سکتے ہیں۔"
     },
-    "calcKicker": "قرض EMI کیلکولیٹر",
+    "calcKicker": "قسط (EMI) کیلکولیٹر",
     "calcTitle": "سمجھیں کہ قرض کی اصل لاگت کیا ہو سکتی ہے",
     "calcIntro": "اپنی ماہانہ ادائیگی اور کل سود کا اندازہ لگانے کے لیے نیچے قرض کی رقم، سالانہ شرح سود اور مہینے ایڈجسٹ کریں۔",
     "calcNote": "قرض قبول کرنے سے پہلے ہمیشہ سالانہ شرح سود، پروسیسنگ فیس اور کل واپسی کا موازنہ کریں۔",
@@ -754,9 +755,9 @@
   },
   "watchAndLearn": {
     "kicker": "دیکھیں اور سیکھیں",
-    "title": "قابل اعتماد تعلیمی ویڈیو گائیڈز",
-    "subtitle": "ہندوستان کے بینکنگ، سیکیورٹیز اور سائبر تحفظ کے اداروں سے منتخب سرکاری ویڈیو چینلز اور آگاہی پلے لسٹس۔",
-    "filterAll": "تمام موضوعات",
+    "title": "ویڈیو لرننگ سینٹر",
+    "subtitle": "بینکنگ، یو پی آئی، بچت اور سائبر حفاظت کی تعلیمی ویڈیوز دیکھیں۔",
+    "filterAll": "تمام ویڈیوز",
     "watchBtn": "سرکاری چینل کھولیں",
     "attributionNote": "لنکس براہ راست سرکاری اداروں کے چینلز کھولتے ہیں تاکہ آپ ہمیشہ مجاز، تازہ ترین مواد دیکھیں۔",
     "items": [
@@ -1033,10 +1034,10 @@
     ]
   },
   "videoCenter": {
-    "kicker": "Video & Animated Learning",
-    "title": "Video Learning Centre",
-    "subtitle": "Learn banking, UPI, cyber safety, and saving through verified official videos, step-by-step animations, regional voice explanations, and quick quizzes.",
-    "listenModeBtn": "Video Listen & Learn Mode",
+    "kicker": "ویڈیو اور آڈیو لرننگ سینٹر",
+    "title": "دیکھیں اور سیکھیں — آسان مالی اسباق",
+    "subtitle": "بینکنگ، یو پی آئی، بچت اور آن لائن فراڈ سے بچاؤ کے لیے محفوظ اور مستند ویڈیوز۔",
+    "listenModeBtn": "سن کر سیکھیں",
     "manageVideosBtn": "Manage Videos",
     "progressTitle": "Your Video Learning Progress",
     "lessonsCompletedLabel": "video lessons completed",
@@ -1056,8 +1057,8 @@
     "resultsCountLabel": "lessons found",
     "noMatchesTitle": "No matching video lessons",
     "noMatchesDesc": "Try clearing one of your search terms or switching filters to view all trusted videos and animations.",
-    "watchLessonBtn": "Watch & Listen",
-    "openAnimationBtn": "Start Animated Lesson",
+    "watchLessonBtn": "ویڈیو دیکھیں",
+    "openAnimationBtn": "اینیمیشن شروع کریں",
     "audioInLabel": "Original audio: {{language}}",
     "relatedLessonLabel": "Related Module",
     "honestLanguageDisclaimer": "Transparency note: Original video audio plays in the publisher’s original language (clearly shown on each card). When a video is in another language, FinSuraksha provides verified regional captions, transcript summaries, and spoken regional narration alongside it—never altering or misrepresenting the original audio track.",
@@ -1082,11 +1083,11 @@
     "subtitlesAvailable": "Official {{language}} subtitles are also noted for this video.",
     "captionsAndVoiceNote": "Read key points below or tap Listen for a spoken {{language}} explanation.",
     "listenRegionalBtn": "Listen in {{language}}",
-    "loadVideoPlayer": "Load Official Video Player",
+    "loadVideoPlayer": "ویڈیو چلائیں",
     "privacyEmbedHint": "Uses privacy-enhanced YouTube embed (no autoplay).",
     "embedBlockedFallback": "If video playback is restricted on your network, open it safely in a new tab:",
-    "watchOnYouTube": "Watch Official Video on YouTube",
-    "sourceLabel": "Official Source",
+    "watchOnYouTube": "یوٹیوب پر دیکھیں",
+    "sourceLabel": "ذریعہ",
     "quizHeading": "Quick Check Quiz",
     "quizRecordedNote": "Great job! This video lesson has been marked completed in your progress tracker.",
     "replayLessonBtn": "Replay Lesson",
@@ -1178,7 +1179,7 @@
     "title": "Cyber Safety Alerts",
     "subtitle": "Plain-language warnings based strictly on verified advisories from CERT-In, RBI, NPCI, and the National Cyber Crime Reporting Portal.",
     "crossLinkDesc": "Check verified cyber fraud warnings, listen to spoken safety guidance, and report scams on official portals.",
-    "viewVerifiedAlertsCta": "Open Cyber Safety Alerts",
+    "viewVerifiedAlertsCta": "سائبر سیفٹی الرٹس کھولیں",
     "adminPortalBtn": "Admin Verification Portal",
     "quizProgressLabel": "alert awareness quizzes completed",
     "periodicUpdateHeading": "Periodic Source Check (every {{minutes}} minutes)",

@@ -35,7 +35,8 @@
     "openMenu": "नेव्हिगेशन मेनू उगडात",
     "closeMenu": "नेव्हिगेशन मेनू बंद करात",
     "saathi": "फिनसुरक्षा साती कडेन उलोयात",
-    "cyberAlerts": "Cyber Alerts"
+    "cyberAlerts": "Cyber Alerts",
+    "dashboard": "म्हजो डॅशबोर्ड"
   },
   "progress": {
     "kicker": "शिकपाची प्रगती",
@@ -1178,7 +1179,7 @@
     "title": "Cyber Safety Alerts",
     "subtitle": "Plain-language warnings based strictly on verified advisories from CERT-In, RBI, NPCI, and the National Cyber Crime Reporting Portal.",
     "crossLinkDesc": "Check verified cyber fraud warnings, listen to spoken safety guidance, and report scams on official portals.",
-    "viewVerifiedAlertsCta": "Open Cyber Safety Alerts",
+    "viewVerifiedAlertsCta": "सायबर सुरक्षा इशारे उघडात",
     "adminPortalBtn": "Admin Verification Portal",
     "quizProgressLabel": "alert awareness quizzes completed",
     "periodicUpdateHeading": "Periodic Source Check (every {{minutes}} minutes)",

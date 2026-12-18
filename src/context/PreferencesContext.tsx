@@ -55,6 +55,16 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
   };
 
   useEffect(() => {
+    document.documentElement.lang = currentLanguage.code;
+    document.documentElement.dir =
+      currentLanguage.code === 'ur' ||
+      currentLanguage.code === 'ks' ||
+      currentLanguage.code === 'sd'
+        ? 'rtl'
+        : 'ltr';
+  }, [currentLanguage.code]);
+
+  useEffect(() => {
     const root = document.documentElement;
     if (textScale === 'xlarge') {
       root.style.fontSize = '19px';

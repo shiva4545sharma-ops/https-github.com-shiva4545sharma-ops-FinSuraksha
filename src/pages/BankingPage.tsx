@@ -24,6 +24,7 @@ import {
 import type { LessonItem, PageId } from '../types/navigation';
 import { LessonAudioControls } from '../components/LessonAudioControls';
 import { LessonModal } from '../components/LessonModal';
+import { QuickLessonQuiz } from '../components/QuickLessonQuiz';
 import { SafeImage } from '../components/SafeImage';
 import { SpeakerButton } from '../components/SpeakerButton';
 
@@ -446,6 +447,13 @@ export function BankingPage({ onNavigate }: BankingPageProps) {
           </div>
         </div>
       </section>
+
+      <QuickLessonQuiz
+        lessonId="banking-page-quiz"
+        topicId="banking"
+        heading="Banking Services & Safety Quiz"
+        maxQuestions={3}
+      />
 
       <LessonModal lesson={selectedLesson} onClose={() => setSelectedLesson(null)} />
     </div>

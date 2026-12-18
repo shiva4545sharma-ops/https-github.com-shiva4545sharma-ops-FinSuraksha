@@ -19,6 +19,7 @@ import {
 } from '../services/textToSpeechService';
 import type { PageId } from '../types/navigation';
 import { LessonAudioControls } from '../components/LessonAudioControls';
+import { QuickLessonQuiz } from '../components/QuickLessonQuiz';
 import { SafeImage } from '../components/SafeImage';
 import { SpeakerButton } from '../components/SpeakerButton';
 import { UpiSimulator } from '../components/UpiSimulator';
@@ -268,6 +269,13 @@ export function DigitalPaymentsPage({ onNavigate }: DigitalPaymentsPageProps) {
           </p>
         </div>
       </section>
+
+      <QuickLessonQuiz
+        lessonId="upi-payments-page-quiz"
+        topicId="upi-payments"
+        heading="UPI & Digital Payment Safety Quiz"
+        maxQuestions={3}
+      />
     </div>
   );
 }

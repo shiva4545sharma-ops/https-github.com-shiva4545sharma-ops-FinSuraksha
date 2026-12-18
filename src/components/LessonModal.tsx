@@ -12,7 +12,9 @@ import {
   stopSpeaking
 } from '../services/textToSpeechService';
 import type { LessonItem } from '../types/navigation';
+import { LESSON_TO_TOPIC_MAP } from '../data/topicQuizzes';
 import { LessonAudioControls } from './LessonAudioControls';
+import { QuickLessonQuiz } from './QuickLessonQuiz';
 import { SpeakerButton } from './SpeakerButton';
 
 interface LessonModalProps {
@@ -167,6 +169,16 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
             );
           })}
         </ul>
+
+        {/* Topic-Specific Quick Quiz after every lesson */}
+        <div className="mt-6">
+          <QuickLessonQuiz
+            lessonId={lesson.id}
+            topicId={LESSON_TO_TOPIC_MAP[lesson.id] ?? 'basics'}
+            heading="Quick Check Quiz for This Lesson"
+            maxQuestions={2}
+          />
+        </div>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <button

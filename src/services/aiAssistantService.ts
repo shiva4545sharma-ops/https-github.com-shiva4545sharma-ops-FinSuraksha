@@ -1,3 +1,5 @@
+import { getOfflineSaathiReply } from './offlineSaathiService';
+
 export interface AssistantHistoryTurn {
   role: 'user' | 'assistant';
   content: string;
@@ -10,13 +12,13 @@ export interface AssistantResponse {
   safetyNote?: string;
   suggestedFollowUps: string[];
   languageCode: string;
+  source?: 'gemini' | 'offline-guide';
 }
 
 /**
  * Blocks accidental submission of sensitive personal banking/card numbers before leaving the browser.
  */
 export function containsSensitiveNumberPattern(text: string): boolean {
-  // 16-digit card pattern or 12-digit Aadhaar-like grouped digits
   const cardLike = /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/;
   const aadhaarLike = /\b\d{4}[\s-]\d{4}[\s-]\d{4}\b/;
   return cardLike.test(text) || aadhaarLike.test(text);
@@ -39,49 +41,43 @@ export async function askSaathiAssistant(params: {
     );
   }
 
-  const response = await fetch('/api/assistant/ask', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      message: cleanMessage,
-      languageCode: params.languageCode,
-      history: params.history.slice(-8),
-      contextTopic: params.contextTopic
-    })
-  });
+  try {
+    const response = await fetch('/api/assistant/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: cleanMessage,
+        languageCode: params.languageCode,
+        history: params.history.slice(-8),
+        contextTopic: params.contextTopic
+      })
+    });
 
-  const contentType = response.headers.get('content-type') || '';
-  let data: Partial<AssistantResponse> & { error?: string } = {};
-  if (contentType.includes('application/json')) {
-    try {
-      data = (await response.json()) as Partial<AssistantResponse> & { error?: string };
-    } catch {
-      data = {};
+    const contentType = response.headers.get('content-type') || '';
+    if (response.ok && contentType.includes('application/json')) {
+      const data = (await response.json()) as Partial<AssistantResponse>;
+      if (data.reply) {
+        return {
+          reply: data.reply,
+          spokenSummary: data.spokenSummary || data.reply,
+          steps: Array.isArray(data.steps) ? data.steps : [],
+          safetyNote: data.safetyNote || '',
+          suggestedFollowUps: Array.isArray(data.suggestedFollowUps)
+            ? data.suggestedFollowUps
+            : [],
+          languageCode: data.languageCode || params.languageCode,
+          source: 'gemini'
+        };
+      }
     }
-  } else if (!response.ok) {
-    throw new Error(
-      `FinSuraksha Saathi backend returned HTTP ${response.status}. Please check Vercel API routing and GEMINI_API_KEY configuration.`
-    );
-  } else {
-    throw new Error(
-      'FinSuraksha Saathi API is currently unreachable (received a non-JSON response). Please verify Vercel /api routing.'
-    );
+  } catch {
+    // Fall through gracefully to built-in offline learning assistant
   }
 
-  if (!response.ok) {
-    throw new Error(
-      data.error || 'Unable to reach FinSuraksha Saathi right now. Please try again.'
-    );
-  }
-
+  // Independent built-in fallback so Text & Voice Saathi always answer reliably
+  const offline = getOfflineSaathiReply(cleanMessage, params.languageCode);
   return {
-    reply: data.reply || '',
-    spokenSummary: data.spokenSummary || data.reply || '',
-    steps: Array.isArray(data.steps) ? data.steps : [],
-    safetyNote: data.safetyNote || '',
-    suggestedFollowUps: Array.isArray(data.suggestedFollowUps)
-      ? data.suggestedFollowUps
-      : [],
-    languageCode: data.languageCode || params.languageCode
+    ...offline,
+    source: 'offline-guide'
   };
 }

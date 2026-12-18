@@ -58,6 +58,26 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
+function getRecognitionLocale(languageCode: string): string {
+  const code = languageCode.toLowerCase();
+  // Map languages that Web Speech API rarely recognizes natively to the closest same-script Indian locale
+  // while still sending the user's original languageCode to Cloud STT and the AI assistant.
+  const webSpeechFallback: Record<string, string> = {
+    doi: 'hi-IN',
+    brx: 'hi-IN',
+    mai: 'hi-IN',
+    kok: 'hi-IN',
+    sa: 'hi-IN',
+    sat: 'hi-IN',
+    ne: 'hi-IN',
+    ks: 'ur-IN',
+    sd: 'ur-IN',
+    mni: 'bn-IN',
+    as: 'bn-IN'
+  };
+  return webSpeechFallback[code] ?? getSpeechLocale(code);
+}
+
 class SpeechRecognitionService {
   private activeBrowserRec: BrowserSpeechRecognition | null = null;
   private mediaRecorder: MediaRecorder | null = null;
@@ -103,23 +123,8 @@ class SpeechRecognitionService {
 
     options.onStatusChange('requesting-mic');
 
-    // Request mic stream explicitly on user gesture, then close immediately so browser SpeechRecognition acquires cleanly
-    if (navigator.mediaDevices?.getUserMedia) {
-      try {
-        const permStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        permStream.getTracks().forEach((track) => track.stop());
-      } catch {
-        options.onStatusChange('error');
-        options.onError(
-          'Microphone permission was denied or no microphone was found. You can allow mic access or type your question below.',
-          false
-        );
-        return;
-      }
-    }
-
     const rec = new Ctor();
-    rec.lang = getSpeechLocale(languageCode);
+    rec.lang = getRecognitionLocale(languageCode);
     rec.interimResults = true;
     rec.maxAlternatives = 1;
     rec.continuous = false;
@@ -134,11 +139,19 @@ class SpeechRecognitionService {
     };
 
     rec.onresult = (event) => {
-      let combined = '';
+      const finals: string[] = [];
+      let interim = '';
       for (let i = 0; i < event.results.length; i += 1) {
-        combined += event.results[i]?.[0]?.transcript ?? '';
+        const res = event.results[i];
+        const piece = res?.[0]?.transcript?.trim() ?? '';
+        if (!piece) continue;
+        if (res.isFinal) {
+          finals.push(piece);
+        } else {
+          interim = interim ? `${interim} ${piece}` : piece;
+        }
       }
-      finalTranscript = combined.trim();
+      finalTranscript = [...finals, interim].filter(Boolean).join(' ').trim();
       if (finalTranscript) {
         options.onInterimResult?.(finalTranscript);
       }

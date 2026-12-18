@@ -10,6 +10,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import type { PageId } from '../types/navigation';
+import { QuickLessonQuiz } from '../components/QuickLessonQuiz';
 
 interface LearnToEarnPageProps {
   onNavigate: (page: PageId) => void;
@@ -152,6 +153,13 @@ export function LearnToEarnPage({ onNavigate }: LearnToEarnPageProps) {
             ))}
         </div>
       </section>
+
+      <QuickLessonQuiz
+        lessonId="learn-to-earn-page-quiz"
+        topicId="govt-schemes"
+        heading="Government Schemes & Safe Earning Quiz"
+        maxQuestions={3}
+      />
     </div>
   );
 }

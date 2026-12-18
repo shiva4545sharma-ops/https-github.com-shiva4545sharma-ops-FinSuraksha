@@ -1,6 +1,14 @@
 import type { PageId } from './navigation';
 
-export type VideoLanguageCode = 'en' | 'hi' | 'kn' | 'te' | 'ta' | 'ml';
+export type VideoLanguageCode =
+  | 'en'
+  | 'hi'
+  | 'kn'
+  | 'te'
+  | 'ta'
+  | 'ml'
+  | 'mr'
+  | 'or';
 
 export const VIDEO_LANGUAGE_CODES: readonly VideoLanguageCode[] = [
   'en',
@@ -8,7 +16,9 @@ export const VIDEO_LANGUAGE_CODES: readonly VideoLanguageCode[] = [
   'kn',
   'te',
   'ta',
-  'ml'
+  'ml',
+  'mr',
+  'or'
 ] as const;
 
 export const VIDEO_CATEGORIES = [
