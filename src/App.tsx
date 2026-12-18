@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ListenAndLearnMode } from './components/ListenAndLearnMode';
 import { HomeDashboard } from './pages/HomeDashboard';
+import { LearningDashboardPage } from './pages/LearningDashboardPage';
 import { BankingPage } from './pages/BankingPage';
 import { DigitalPaymentsPage } from './pages/DigitalPaymentsPage';
 import { FinancialLiteracyPage } from './pages/FinancialLiteracyPage';
@@ -63,6 +64,13 @@ export default function App() {
 
   const renderPage = () => {
     switch (currentPage) {
+      case 'dashboard':
+        return (
+          <LearningDashboardPage
+            onNavigate={navigate}
+            onOpenAlert={openCyberAlert}
+          />
+        );
       case 'banking':
         return <BankingPage onNavigate={navigate} />;
       case 'digital-payments':

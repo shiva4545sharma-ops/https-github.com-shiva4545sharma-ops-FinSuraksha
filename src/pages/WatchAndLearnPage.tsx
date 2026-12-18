@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
   CheckCircle2,
   Film,
   Headphones,
@@ -46,7 +47,7 @@ interface WatchAndLearnPageProps {
 export function WatchAndLearnPage({ onNavigate }: WatchAndLearnPageProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages } = usePreferences();
-  const { isVideoCompleted, videoCompletedCount } = useProgress();
+  const { isVideoCompleted, isVideoSaved, toggleSaveVideo, videoCompletedCount } = useProgress();
 
   const [cmsFeed, setCmsFeed] = useState<CmsFeedResponse>({
     customEntries: [],
@@ -96,6 +97,7 @@ export function WatchAndLearnPage({ onNavigate }: WatchAndLearnPageProps) {
 
   const relatedLabels: Record<PageId, string> = {
     home: t('nav.home'),
+    dashboard: t('nav.dashboard', { defaultValue: 'My Dashboard' }),
     banking: t('nav.banking'),
     'digital-payments': t('nav.digitalPayments'),
     'financial-literacy': t('nav.financialLiteracy'),
@@ -502,6 +504,24 @@ export function WatchAndLearnPage({ onNavigate }: WatchAndLearnPageProps) {
                           ? t('videoCenter.openAnimationBtn')
                           : t('videoCenter.watchLessonBtn')}
                       </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleSaveVideo(item.id)}
+                      title={isVideoSaved(item.id) ? 'Saved' : 'Save video'}
+                      aria-label={isVideoSaved(item.id) ? `Remove saved: ${loc.title}` : `Save video: ${loc.title}`}
+                      aria-pressed={isVideoSaved(item.id)}
+                      className={`inline-flex min-h-[44px] items-center justify-center rounded-xl border px-3.5 py-2 transition-colors ${
+                        isVideoSaved(item.id)
+                          ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
+                          : 'border-slate-300 bg-slate-50 text-slate-600 hover:border-indigo-500 hover:text-indigo-700'
+                      }`}
+                    >
+                      <Bookmark
+                        className={`h-4 w-4 ${isVideoSaved(item.id) ? 'fill-current' : ''}`}
+                        aria-hidden="true"
+                      />
                     </button>
 
                     <button

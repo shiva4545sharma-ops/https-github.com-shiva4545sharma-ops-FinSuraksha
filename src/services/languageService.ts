@@ -1,4 +1,9 @@
-import { SUPPORTED_LANGUAGES, type LanguageCode, type LanguageOption } from '../i18n';
+import {
+  RTL_LANGUAGE_CODES,
+  SUPPORTED_LANGUAGES,
+  type LanguageCode,
+  type LanguageOption
+} from '../i18n';
 
 export interface SpeechLanguageProfile extends LanguageOption {
   bcp47: string;
@@ -8,32 +13,37 @@ export interface SpeechLanguageProfile extends LanguageOption {
 
 const BCP47_MAP: Record<LanguageCode, string> = {
   en: 'en-IN',
+  as: 'as-IN',
+  bn: 'bn-IN',
+  brx: 'brx-IN',
+  doi: 'doi-IN',
+  gu: 'gu-IN',
   hi: 'hi-IN',
   kn: 'kn-IN',
-  te: 'te-IN',
-  ta: 'ta-IN',
-  ml: 'ml-IN',
-  mr: 'mr-IN',
-  gu: 'gu-IN',
-  bn: 'bn-IN',
-  pa: 'pa-IN',
-  or: 'or-IN',
-  as: 'as-IN',
-  ur: 'ur-IN',
-  ne: 'ne-IN',
-  sa: 'sa-IN',
+  ks: 'ks-IN',
+  kok: 'kok-IN',
   mai: 'mai-IN',
-  kok: 'kok-IN'
+  ml: 'ml-IN',
+  mni: 'mni-IN',
+  mr: 'mr-IN',
+  ne: 'ne-IN',
+  or: 'or-IN',
+  pa: 'pa-IN',
+  sa: 'sa-IN',
+  sat: 'sat-IN',
+  sd: 'sd-IN',
+  ta: 'ta-IN',
+  te: 'te-IN',
+  ur: 'ur-IN'
 };
-
-const PRIMARY_VOICE_CODES = new Set<LanguageCode>(['en', 'hi', 'kn', 'te', 'ta', 'ml']);
 
 export const SPEECH_LANGUAGE_PROFILES: SpeechLanguageProfile[] = SUPPORTED_LANGUAGES.map(
   (lang) => ({
     ...lang,
     bcp47: BCP47_MAP[lang.code] ?? 'en-IN',
-    isRtl: lang.code === 'ur',
-    isPrimaryVoice: PRIMARY_VOICE_CODES.has(lang.code)
+    isRtl: RTL_LANGUAGE_CODES.has(lang.code),
+    // All 22 Eighth Schedule languages + English are surfaced in voice & listen pickers
+    isPrimaryVoice: true
   })
 );
 
@@ -49,5 +59,5 @@ export function getSpeechLocale(code: LanguageCode | string): string {
 }
 
 export function getPriorityAudioLanguages(): SpeechLanguageProfile[] {
-  return SPEECH_LANGUAGE_PROFILES.filter((item) => item.isPrimaryVoice);
+  return SPEECH_LANGUAGE_PROFILES;
 }

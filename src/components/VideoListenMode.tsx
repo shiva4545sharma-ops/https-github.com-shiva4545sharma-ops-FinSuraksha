@@ -166,16 +166,16 @@ export function VideoListenMode({
               <Globe2 className="h-4 w-4 text-[#164b78]" aria-hidden="true" />
               <select
                 aria-label={t('common.languageLabel')}
-                value={videoLangCode}
+                value={currentLanguage.code}
                 onChange={(e) => {
                   stopSpeaking();
                   changeLanguage(e.target.value as typeof currentLanguage.code);
                 }}
                 className="cursor-pointer bg-transparent font-bold text-slate-900 focus:outline-none"
               >
-                {VIDEO_LANGUAGE_CODES.map((code) => (
-                  <option key={code} value={code}>
-                    {languageNames[code]}
+                {languages.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.nativeName} ({lang.englishName})
                   </option>
                 ))}
               </select>
@@ -227,35 +227,38 @@ export function VideoListenMode({
           </div>
         </header>
 
-        {/* Lesson Counter & Language Shortcuts */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-5 py-3 sm:px-7">
-          <div className="flex flex-wrap gap-1.5">
-            {VIDEO_LANGUAGE_CODES.map((code) => {
-              const active = code === videoLangCode;
+        {/* Lesson Counter & All 23 Language Shortcuts */}
+        <div className="space-y-2 border-b border-slate-200 bg-white px-5 py-3 sm:px-7">
+          <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+            <span>22 Eighth Schedule Languages + English ({languages.length})</span>
+            <span className="tabular-nums font-bold text-slate-700 sm:text-sm">
+              {lessonIdx + 1} / {lessons.length}
+            </span>
+          </div>
+          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto pr-1 sm:max-h-none">
+            {languages.map((lang) => {
+              const active = lang.code === currentLanguage.code;
               return (
                 <button
-                  key={code}
+                  key={lang.code}
                   type="button"
+                  title={`${lang.englishName} (${lang.nativeName})`}
                   onClick={() => {
                     stopSpeaking();
-                    changeLanguage(code);
+                    changeLanguage(lang.code);
                   }}
                   aria-pressed={active}
-                  className={`min-h-[38px] rounded-lg border px-3 py-1 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
                     active
                       ? 'border-[#164b78] bg-[#164b78] text-white'
                       : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-[#164b78]'
                   }`}
                 >
-                  {languageNames[code]}
+                  {lang.nativeName}
                 </button>
               );
             })}
           </div>
-
-          <span className="tabular-nums text-xs font-bold text-slate-600 sm:text-sm">
-            {lessonIdx + 1} / {lessons.length}
-          </span>
         </div>
 
         {/* Main Visual Stage & Giant Audio Controls */}

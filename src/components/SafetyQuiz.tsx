@@ -24,7 +24,7 @@ type QuizTrack = 'cyber' | 'banking';
 
 export function SafetyQuiz() {
   const { t } = useTranslation();
-  const { isCompleted, markLessonComplete } = useProgress();
+  const { isCompleted, markLessonComplete, recordQuizScore } = useProgress();
 
   const cyberQuestions = t('cyberSafety.questions', {
     returnObjects: true
@@ -100,6 +100,10 @@ export function SafetyQuiz() {
 
     const allChecked = questions.every((_, idx) => Boolean(updatedChecked[idx]));
     if (allChecked) {
+      const nextCorrect = questions.filter(
+        (q, idx) => Boolean(updatedChecked[idx]) && answersByTrack[track][idx] === q.correct
+      ).length;
+      recordQuizScore(trackLessonId, nextCorrect, questions.length);
       markLessonComplete(trackLessonId);
     }
   };

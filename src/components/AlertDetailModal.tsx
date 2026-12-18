@@ -185,6 +185,7 @@ export function AlertDetailModal({
 
   const relatedLabels: Record<PageId, string> = {
     home: t('nav.home'),
+    dashboard: t('nav.dashboard', { defaultValue: 'My Dashboard' }),
     banking: t('nav.banking'),
     'digital-payments': t('nav.digitalPayments'),
     'financial-literacy': t('nav.financialLiteracy'),

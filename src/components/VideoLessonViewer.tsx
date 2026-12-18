@@ -137,6 +137,7 @@ export function VideoLessonViewer({
 
   const relatedLabels: Record<PageId, string> = {
     home: t('nav.home'),
+    dashboard: t('nav.dashboard', { defaultValue: 'My Dashboard' }),
     banking: t('nav.banking'),
     'digital-payments': t('nav.digitalPayments'),
     'financial-literacy': t('nav.financialLiteracy'),
@@ -217,16 +218,16 @@ export function VideoLessonViewer({
                 <Globe2 className="h-4 w-4 text-[#164b78]" aria-hidden="true" />
                 <select
                   aria-label={t('common.languageLabel')}
-                  value={videoLangCode}
+                  value={currentLanguage.code}
                   onChange={(e) => {
                     stopSpeaking();
                     changeLanguage(e.target.value as typeof currentLanguage.code);
                   }}
                   className="cursor-pointer bg-transparent font-bold text-slate-900 focus:outline-none"
                 >
-                  {VIDEO_LANGUAGE_CODES.map((code) => (
-                    <option key={code} value={code}>
-                      {languageNames[code]}
+                  {languages.map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.nativeName} ({lang.englishName})
                     </option>
                   ))}
                 </select>

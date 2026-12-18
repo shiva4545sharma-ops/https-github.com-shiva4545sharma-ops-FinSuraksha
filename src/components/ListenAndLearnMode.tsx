@@ -277,30 +277,36 @@ export function ListenAndLearnMode({
           </div>
         </header>
 
-        {/* Quick 6 Regional Language Buttons */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 bg-white px-5 py-3 sm:px-8">
-          {priorityLanguages.map((lang) => {
-            const active = lang.code === currentLanguage.code;
-            return (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => {
-                  seqCancelledRef.current = true;
-                  stopSpeaking();
-                  changeLanguage(lang.code);
-                }}
-                aria-pressed={active}
-                className={`min-h-[40px] rounded-xl border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
-                  active
-                    ? 'border-[#164b78] bg-[#164b78] text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-[#164b78]'
-                }`}
-              >
-                {lang.nativeName}
-              </button>
-            );
-          })}
+        {/* Quick 23-Language Selector (22 Eighth Schedule Languages + English) */}
+        <div className="border-b border-slate-200 bg-white px-5 py-3 sm:px-8">
+          <div className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+            <span>22 Eighth Schedule Languages + English ({priorityLanguages.length})</span>
+          </div>
+          <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto pr-1 sm:max-h-none">
+            {priorityLanguages.map((lang) => {
+              const active = lang.code === currentLanguage.code;
+              return (
+                <button
+                  key={lang.code}
+                  type="button"
+                  title={`${lang.englishName} (${lang.nativeName})`}
+                  onClick={() => {
+                    seqCancelledRef.current = true;
+                    stopSpeaking();
+                    changeLanguage(lang.code);
+                  }}
+                  aria-pressed={active}
+                  className={`min-h-[36px] rounded-xl border px-3 py-1 text-xs font-semibold transition-colors sm:text-sm ${
+                    active
+                      ? 'border-[#164b78] bg-[#164b78] text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-[#164b78]'
+                  }`}
+                >
+                  {lang.nativeName}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="p-5 sm:p-8">

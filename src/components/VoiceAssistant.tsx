@@ -363,10 +363,13 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
           </div>
         </div>
 
-        {/* Priority 6 Voice Language Quick Selector */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        {/* All 22 Eighth Schedule Languages + English Quick Selector */}
+        <div className="mt-5 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+            <span>22 Eighth Schedule Languages + English ({priorityLanguages.length})</span>
+          </div>
           <div
-            className="flex flex-wrap gap-2"
+            className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto pr-1 sm:max-h-none"
             role="group"
             aria-label={t('common.languageLabel')}
           >
@@ -376,9 +379,10 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
                 <button
                   key={lang.code}
                   type="button"
+                  title={`${lang.englishName} (${lang.nativeName})`}
                   onClick={() => changeLanguage(lang.code)}
                   aria-pressed={selected}
-                  className={`min-h-[42px] rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  className={`min-h-[36px] rounded-xl border px-3 py-1 text-xs font-semibold transition-colors sm:text-sm ${
                     selected
                       ? 'border-[#164b78] bg-[#164b78] text-white'
                       : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-[#164b78]'

@@ -7,6 +7,7 @@ import {
   XCircle
 } from 'lucide-react';
 import type { LessonQuizQuestion } from '../types/videoLearning';
+import { useProgress } from '../context/ProgressContext';
 import { VoiceQuizControls } from './VoiceQuizControls';
 
 interface VideoQuizPanelProps {
@@ -25,6 +26,7 @@ export function VideoQuizPanel({
   onReplayLesson
 }: VideoQuizPanelProps) {
   const { t } = useTranslation();
+  const { recordQuizScore } = useProgress();
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -46,11 +48,13 @@ export function VideoQuizPanel({
 
   const handleCheck = () => {
     if (selectedOption === null || checked) return;
+    const nextScore = selectedOption === activeQ.correct ? score + 1 : score;
     setChecked(true);
     if (selectedOption === activeQ.correct) {
-      setScore((prev) => prev + 1);
+      setScore(nextScore);
     }
     if (questionIndex >= questions.length - 1) {
+      recordQuizScore(lessonId, nextScore, questions.length);
       onMarkCompleted();
     }
   };

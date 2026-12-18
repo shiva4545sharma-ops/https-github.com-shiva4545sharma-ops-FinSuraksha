@@ -61,7 +61,7 @@ export function extractYouTubeId(input: string): string | null {
 export function buildSafeYouTubeEmbedUrl(videoId: string, hl = 'en'): string | null {
   const cleanId = extractYouTubeId(videoId);
   if (!cleanId) return null;
-  const safeHl = /^[a-z]{2}$/i.test(hl) ? hl.toLowerCase() : 'en';
+  const safeHl = /^[a-z]{2,3}$/i.test(hl) ? hl.toLowerCase() : 'en';
   const params = new URLSearchParams({
     rel: '0',
     modestbranding: '1',

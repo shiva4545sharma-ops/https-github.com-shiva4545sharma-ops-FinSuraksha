@@ -73,6 +73,7 @@ export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
 
   const allMobilePages: { id: PageId; label: string }[] = [
     { id: 'home', label: t('nav.home') },
+    { id: 'dashboard', label: t('nav.dashboard', { defaultValue: 'My Dashboard' }) },
     { id: 'voice-assistant', label: t('nav.saathi') },
     { id: 'banking', label: t('nav.banking') },
     { id: 'digital-payments', label: t('nav.digitalPayments') },
@@ -229,6 +230,19 @@ export function Navbar({ currentPage, onNavigate, onOpenSaathi }: NavbarProps) {
                 </div>
               )}
             </div>
+
+            <button
+              type="button"
+              onClick={() => handleSelectPage('dashboard')}
+              aria-current={currentPage === 'dashboard' ? 'page' : undefined}
+              className={`whitespace-nowrap shrink-0 border-b-2 py-2 text-sm font-semibold transition-colors ${
+                currentPage === 'dashboard'
+                  ? 'border-[#164b78] text-[#164b78]'
+                  : 'border-transparent text-slate-700 hover:border-slate-300 hover:text-[#164b78]'
+              }`}
+            >
+              {t('nav.dashboard', { defaultValue: 'My Dashboard' })}
+            </button>
 
             <button
               type="button"

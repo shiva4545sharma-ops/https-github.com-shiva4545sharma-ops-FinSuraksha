@@ -30,6 +30,7 @@
     "learnToEarn": "Learn to Earn",
     "watchAndLearn": "Watch and Learn",
     "aboutUs": "About Us",
+    "dashboard": "My Dashboard",
     "saathi": "Talk to FinSuraksha Saathi",
     "voiceHelp": "Voice Help",
     "voiceBadge": "Phase 3",
@@ -58,7 +59,7 @@
       "Hands-free voice help for older adults and first-time smartphone users.",
       "Clear audio explanations of banking terms and cyber safety steps."
     ],
-    "note": "In Phase 2, all lessons, calculators, the UPI practice simulator, and quizzes are available in 17 languages with adjustable font sizes.",
+    "note": "All lessons, calculators, the UPI practice simulator, and quizzes are available in 23 languages (all 22 Eighth Schedule languages plus English) with adjustable font sizes.",
     "closeBtn": "Close notice"
   },
   "welcome": {
@@ -69,7 +70,7 @@
     "safetyGuideBtn": "Cyber Safety Guide",
     "trustPoints": [
       "Simple step-by-step lessons",
-      "17 supported languages",
+      "22 Eighth Schedule languages + English",
       "Verified official resources"
     ],
     "heroAlt": "Illustration of family members learning safe mobile banking and savings together"
@@ -131,7 +132,7 @@
       },
       "chooseLanguage": {
         "title": "Choose Your Language",
-        "desc": "17 languages available"
+        "desc": "23 languages (22 + English)"
       }
     },
     "safetyKicker": "Cyber Safety Awareness",
@@ -830,7 +831,7 @@
         "desc": "We link directly to RBI, SEBI, NPCI, CERT-In, Sanchar Saathi, and the National Cyber Crime Portal."
       }
     ],
-    "languagesTitle": "Regional Language Access (17 Languages)",
+    "languagesTitle": "Regional Language Access (22 Eighth Schedule + English)",
     "languagesDesc": "Phase 2 provides full translations across English and 16 Indian regional languages with automatic saving across page refreshes.",
     "resourcesTitle": "Trusted Official Resources",
     "resourcesDesc": "Always verify banking, investment, and cybercrime guidance on these official Indian portals.",

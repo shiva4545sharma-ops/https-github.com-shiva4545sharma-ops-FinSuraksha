@@ -50,9 +50,23 @@ export async function askSaathiAssistant(params: {
     })
   });
 
-  const data = (await response.json()) as Partial<AssistantResponse> & {
-    error?: string;
-  };
+  const contentType = response.headers.get('content-type') || '';
+  let data: Partial<AssistantResponse> & { error?: string } = {};
+  if (contentType.includes('application/json')) {
+    try {
+      data = (await response.json()) as Partial<AssistantResponse> & { error?: string };
+    } catch {
+      data = {};
+    }
+  } else if (!response.ok) {
+    throw new Error(
+      `FinSuraksha Saathi backend returned HTTP ${response.status}. Please check Vercel API routing and GEMINI_API_KEY configuration.`
+    );
+  } else {
+    throw new Error(
+      'FinSuraksha Saathi API is currently unreachable (received a non-JSON response). Please verify Vercel /api routing.'
+    );
+  }
 
   if (!response.ok) {
     throw new Error(

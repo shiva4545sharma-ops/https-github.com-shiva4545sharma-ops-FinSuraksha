@@ -274,11 +274,14 @@ class SpeechRecognitionService {
             })
           });
 
-          const data = (await response.json()) as { transcript?: string; error?: string };
+          const ct = response.headers.get('content-type') || '';
+          const data = ct.includes('application/json')
+            ? ((await response.json().catch(() => ({}))) as { transcript?: string; error?: string })
+            : {};
           if (!response.ok) {
             options.onStatusChange('error');
             options.onError(
-              data.error || 'Could not transcribe audio right now. Please type your question.',
+              data.error || `Could not transcribe audio right now (HTTP ${response.status}). Please type your question.`,
               true
             );
             return;

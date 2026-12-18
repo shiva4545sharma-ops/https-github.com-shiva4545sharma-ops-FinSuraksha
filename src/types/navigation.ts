@@ -1,5 +1,6 @@
 export type PageId =
   | 'home'
+  | 'dashboard'
   | 'banking'
   | 'digital-payments'
   | 'financial-literacy'
@@ -12,6 +13,7 @@ export type PageId =
 
 export const PAGE_PATHS: Record<PageId, string> = {
   home: '/',
+  dashboard: '/dashboard',
   banking: '/banking',
   'digital-payments': '/digital-payments',
   'financial-literacy': '/financial-literacy',

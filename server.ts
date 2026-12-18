@@ -12,25 +12,31 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-// Language map for accurate AI & speech routing across all 17 supported languages
+// Language map for accurate AI & speech routing across all 22 Eighth Schedule languages + English (23 total)
 const LANGUAGE_PROFILES: Record<string, { name: string; nativeName: string; bcp47: string }> = {
   en: { name: 'English (India)', nativeName: 'English', bcp47: 'en-IN' },
+  as: { name: 'Assamese', nativeName: 'অসমীয়া', bcp47: 'as-IN' },
+  bn: { name: 'Bengali', nativeName: 'বাংলা', bcp47: 'bn-IN' },
+  brx: { name: 'Bodo', nativeName: 'बड़ो', bcp47: 'brx-IN' },
+  doi: { name: 'Dogri', nativeName: 'डोगरी', bcp47: 'doi-IN' },
+  gu: { name: 'Gujarati', nativeName: 'ગુજરાતી', bcp47: 'gu-IN' },
   hi: { name: 'Hindi', nativeName: 'हिन्दी', bcp47: 'hi-IN' },
   kn: { name: 'Kannada', nativeName: 'ಕನ್ನಡ', bcp47: 'kn-IN' },
-  te: { name: 'Telugu', nativeName: 'తెలుగు', bcp47: 'te-IN' },
-  ta: { name: 'Tamil', nativeName: 'தமிழ்', bcp47: 'ta-IN' },
-  ml: { name: 'Malayalam', nativeName: 'മലയാളം', bcp47: 'ml-IN' },
-  mr: { name: 'Marathi', nativeName: 'मराठी', bcp47: 'mr-IN' },
-  gu: { name: 'Gujarati', nativeName: 'ગુજરાતી', bcp47: 'gu-IN' },
-  bn: { name: 'Bengali', nativeName: 'বাংলা', bcp47: 'bn-IN' },
-  pa: { name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', bcp47: 'pa-IN' },
-  or: { name: 'Odia', nativeName: 'ଓଡ଼ିଆ', bcp47: 'or-IN' },
-  as: { name: 'Assamese', nativeName: 'অসমীয়া', bcp47: 'as-IN' },
-  ur: { name: 'Urdu', nativeName: 'اردو', bcp47: 'ur-IN' },
-  ne: { name: 'Nepali', nativeName: 'नेपाली', bcp47: 'ne-IN' },
-  sa: { name: 'Sanskrit', nativeName: 'संस्कृतम्', bcp47: 'sa-IN' },
+  ks: { name: 'Kashmiri', nativeName: 'کٲشُر', bcp47: 'ks-IN' },
+  kok: { name: 'Konkani', nativeName: 'कोंकणी', bcp47: 'kok-IN' },
   mai: { name: 'Maithili', nativeName: 'मैथिली', bcp47: 'mai-IN' },
-  kok: { name: 'Konkani', nativeName: 'कोंकणी', bcp47: 'kok-IN' }
+  ml: { name: 'Malayalam', nativeName: 'മലയാളം', bcp47: 'ml-IN' },
+  mni: { name: 'Manipuri (Meitei)', nativeName: 'ꯃꯩꯇꯩꯂꯣꯟ', bcp47: 'mni-IN' },
+  mr: { name: 'Marathi', nativeName: 'मराठी', bcp47: 'mr-IN' },
+  ne: { name: 'Nepali', nativeName: 'नेपाली', bcp47: 'ne-IN' },
+  or: { name: 'Odia', nativeName: 'ଓଡ଼ିଆ', bcp47: 'or-IN' },
+  pa: { name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', bcp47: 'pa-IN' },
+  sa: { name: 'Sanskrit', nativeName: 'संस्कृतम्', bcp47: 'sa-IN' },
+  sat: { name: 'Santali', nativeName: 'ᱥᱟᱱᱛᱟᱲᱤ', bcp47: 'sat-IN' },
+  sd: { name: 'Sindhi', nativeName: 'سنڌي', bcp47: 'sd-IN' },
+  ta: { name: 'Tamil', nativeName: 'தமிழ்', bcp47: 'ta-IN' },
+  te: { name: 'Telugu', nativeName: 'తెలుగు', bcp47: 'te-IN' },
+  ur: { name: 'Urdu', nativeName: 'اردو', bcp47: 'ur-IN' }
 };
 
 function getGeminiClient(): GoogleGenAI | null {
