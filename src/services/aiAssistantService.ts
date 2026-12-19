@@ -81,7 +81,7 @@ export async function askSaathiAssistant(params: {
   // Translate every response field before rendering whenever a regional language
   // is selected, so the fallback never silently displays an English answer.
   const offline = getOfflineSaathiReply(cleanMessage, params.languageCode);
-  if (params.languageCode !== 'en' && offline.languageCode !== params.languageCode) {
+  if (params.languageCode !== 'en' && params.languageCode !== 'hi' && params.languageCode !== 'ur') {
     const sourceTexts = [
       offline.reply,
       offline.spokenSummary,
