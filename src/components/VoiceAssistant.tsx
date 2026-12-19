@@ -16,6 +16,7 @@ import {
   Trash2
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
+import { useProgress } from '../context/ProgressContext';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { askSaathiAssistant } from '../services/aiAssistantService';
 import {
@@ -52,6 +53,7 @@ interface VoiceAssistantProps {
 export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
+  const { learningLevel } = useProgress();
   const audioState = useAudioPlayer();
 
   const [messages, setMessages] = useState<SaathiChatMessage[]>([]);
@@ -217,7 +219,8 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
         message: question,
         languageCode: currentLanguage.code,
         history: nextHistory.slice(0, -1),
-        contextTopic: initialTopic
+        contextTopic: initialTopic,
+        learningLevel
       });
 
       const assistantMsg: SaathiChatMessage = {

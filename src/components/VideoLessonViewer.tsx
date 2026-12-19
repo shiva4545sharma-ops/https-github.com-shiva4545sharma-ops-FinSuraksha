@@ -55,7 +55,7 @@ export function VideoLessonViewer({
 }: VideoLessonViewerProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
-  const { isVideoCompleted, markVideoComplete, toggleVideoComplete } = useProgress();
+  const { isVideoCompleted, markVideoComplete, toggleVideoComplete, recordVideoViewed } = useProgress();
   const audioState = useAudioPlayer();
 
   const [showTranscript, setShowTranscript] = useState(false);
@@ -77,6 +77,7 @@ export function VideoLessonViewer({
   ) as Record<VideoLanguageCode, string>;
 
   useEffect(() => {
+    recordVideoViewed(lesson.id);
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         stopSpeaking();

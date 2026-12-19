@@ -29,6 +29,7 @@ export async function askSaathiAssistant(params: {
   languageCode: string;
   history: AssistantHistoryTurn[];
   contextTopic?: string;
+  learningLevel?: 'beginner' | 'intermediate' | 'advanced';
 }): Promise<AssistantResponse> {
   const cleanMessage = params.message.trim();
   if (!cleanMessage) {
@@ -49,7 +50,8 @@ export async function askSaathiAssistant(params: {
         message: cleanMessage,
         languageCode: params.languageCode,
         history: params.history.slice(-8),
-        contextTopic: params.contextTopic
+        contextTopic: params.contextTopic,
+        learningLevel: params.learningLevel
       })
     });
 

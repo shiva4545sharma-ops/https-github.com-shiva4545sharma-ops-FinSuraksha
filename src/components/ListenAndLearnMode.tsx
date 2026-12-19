@@ -21,7 +21,9 @@ import {
   X
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
+import { useProgress } from '../context/ProgressContext';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
+import { askSaathiAssistant } from '../services/aiAssistantService';
 import {
   audioPlayerService,
   type AudioSpeed
@@ -88,6 +90,7 @@ export function ListenAndLearnMode({
 }: ListenAndLearnModeProps) {
   const { t } = useTranslation();
   const { currentLanguage, languages, changeLanguage } = usePreferences();
+  const { learningLevel } = useProgress();
   const audioState = useAudioPlayer();
 
   const [selectedTopicId, setSelectedTopicId] = useState<
@@ -95,6 +98,9 @@ export function ListenAndLearnMode({
   >(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [quickQuestion, setQuickQuestion] = useState('');
+  const [quickAnswer, setQuickAnswer] = useState<{ text: string; spoken: string } | null>(null);
+  const [askingQuick, setAskingQuick] = useState(false);
   const seqCancelledRef = useRef(false);
 
   const priorityLanguages = getPriorityAudioLanguages();
@@ -514,7 +520,79 @@ export function ListenAndLearnMode({
                       </p>
                     )}
 
-                    <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5">
+                    <div className="mt-6 space-y-4 border-t border-slate-200 pt-5">
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const q = quickQuestion.trim();
+                          if (!q || askingQuick) return;
+                          setAskingQuick(true);
+                          setErrorMsg(null);
+                          void askSaathiAssistant({
+                            message: q,
+                            languageCode: currentLanguage.code,
+                            history: [],
+                            contextTopic: activeTopic.title,
+                            learningLevel
+                          })
+                            .then((res) => {
+                              setQuickAnswer({
+                                text: res.reply,
+                                spoken: res.spokenSummary || res.reply
+                              });
+                              setQuickQuestion('');
+                              void speakText({
+                                text: res.spokenSummary || res.reply,
+                                languageCode: res.languageCode,
+                                speed: audioPlayerService.getSnapshot().speed,
+                                activeId: `listen-quick-${Date.now()}`
+                              });
+                            })
+                            .catch((err) => {
+                              setErrorMsg(err instanceof Error ? err.message : 'Unable to reach Saathi.');
+                            })
+                            .finally(() => setAskingQuick(false));
+                        }}
+                        className="flex flex-col gap-2 sm:flex-row"
+                      >
+                        <input
+                          type="text"
+                          value={quickQuestion}
+                          onChange={(e) => setQuickQuestion(e.target.value)}
+                          placeholder={`Ask a question about ${activeTopic.title} in ${currentLanguage.nativeName}...`}
+                          className="min-h-[46px] flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 focus:border-[#164b78] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          disabled={askingQuick || !quickQuestion.trim()}
+                          className="min-h-[46px] shrink-0 rounded-xl bg-[#164b78] px-5 py-2 text-sm font-bold text-white hover:bg-[#113a5e] disabled:opacity-50"
+                        >
+                          {askingQuick ? 'Thinking...' : 'Ask & Listen'}
+                        </button>
+                      </form>
+
+                      {quickAnswer && (
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-900">
+                          <p className="leading-relaxed">{quickAnswer.text}</p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void speakText({
+                                text: quickAnswer.spoken,
+                                languageCode: currentLanguage.code,
+                                speed: audioPlayerService.getSnapshot().speed,
+                                activeId: `listen-quick-replay-${activeTopic.id}`
+                              })
+                            }
+                            className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Replay Answer</span>
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => onAskSaathi(activeTopic.title)}
@@ -533,6 +611,7 @@ export function ListenAndLearnMode({
                           <span>{t('listenMode.helplineCall')}</span>
                         </a>
                       )}
+                      </div>
                     </div>
                   </div>
                 );

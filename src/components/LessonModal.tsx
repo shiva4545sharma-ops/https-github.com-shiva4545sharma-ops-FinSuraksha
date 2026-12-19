@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Circle, X } from 'lucide-react';
+import { Bookmark, CheckCircle2, Circle, X } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
 import { useProgress } from '../context/ProgressContext';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
@@ -25,7 +25,7 @@ interface LessonModalProps {
 export function LessonModal({ lesson, onClose }: LessonModalProps) {
   const { t } = useTranslation();
   const { currentLanguage } = usePreferences();
-  const { isCompleted, toggleLessonComplete } = useProgress();
+  const { isCompleted, toggleLessonComplete, markLessonStarted, isLessonSaved, toggleSaveLesson } = useProgress();
   const audioState = useAudioPlayer();
   const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
 
@@ -34,6 +34,7 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
       setActiveStepIndex(null);
       return;
     }
+    markLessonStarted(lesson.id);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         stopSpeaking();
@@ -180,7 +181,21 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
           />
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => toggleSaveLesson(lesson.id)}
+            aria-pressed={isLessonSaved(lesson.id)}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
+              isLessonSaved(lesson.id)
+                ? 'border-indigo-400 bg-indigo-50 text-indigo-900'
+                : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-400'
+            }`}
+          >
+            <Bookmark className={`h-4 w-4 shrink-0 ${isLessonSaved(lesson.id) ? 'fill-current' : ''}`} aria-hidden="true" />
+            <span>{isLessonSaved(lesson.id) ? 'Saved' : 'Save Lesson'}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => toggleLessonComplete(lesson.id)}

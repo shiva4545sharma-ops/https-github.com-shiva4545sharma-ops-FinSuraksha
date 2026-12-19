@@ -1,4 +1,7 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import type { LearningLevel } from '../data/learningPaths';
+import { syncUserProgress } from '../services/authService';
+import { useAuth } from './AuthContext';
 
 const PROGRESS_STORAGE_KEY = 'finsuraksha_progress_v2';
 
@@ -23,6 +26,18 @@ export interface QuizScoreRecord {
   updatedAt: string;
 }
 
+export interface QuizHistoryEntry {
+  quizId: string;
+  score: number;
+  total: number;
+  timestamp: string;
+}
+
+export interface RecentlyViewedVideoEntry {
+  id: string;
+  viewedAt: string;
+}
+
 export interface LearnerProfile {
   displayName: string;
   email: string;
@@ -41,32 +56,45 @@ export interface SkillProgressItem {
 }
 
 interface ProgressState {
+  startedLessons: string[];
   completedLessons: string[];
   kycCheckedDocs: string[];
   completedVideoLessons: string[];
+  recentlyViewedVideos: RecentlyViewedVideoEntry[];
   completedAlertQuizzes: string[];
   dismissedAlertIds: string[];
   savedVideoIds: string[];
+  savedLessonIds: string[];
   quizScores: Record<string, QuizScoreRecord>;
+  quizHistory: QuizHistoryEntry[];
   activityDates: string[];
+  learningLevel: LearningLevel;
+  interestTopics: string[];
   profile: LearnerProfile | null;
 }
 
 interface ProgressContextValue {
+  startedLessons: string[];
   completedLessons: string[];
   kycCheckedDocs: string[];
   completedVideoLessons: string[];
+  recentlyViewedVideos: RecentlyViewedVideoEntry[];
   completedAlertQuizzes: string[];
   dismissedAlertIds: string[];
   savedVideoIds: string[];
+  savedLessonIds: string[];
   quizScores: Record<string, QuizScoreRecord>;
+  quizHistory: QuizHistoryEntry[];
   activityDates: string[];
+  learningLevel: LearningLevel;
+  interestTopics: string[];
   profile: LearnerProfile | null;
   totalTrackable: number;
   completedCount: number;
   videoCompletedCount: number;
   alertQuizCompletedCount: number;
   savedVideoCount: number;
+  savedLessonCount: number;
   progressPercent: number;
   averageQuizPercent: number | null;
   streakDays: number;
@@ -81,42 +109,53 @@ interface ProgressContextValue {
   isCompleted: (id: string) => boolean;
   isVideoCompleted: (id: string) => boolean;
   isVideoSaved: (id: string) => boolean;
+  isLessonSaved: (id: string) => boolean;
   isAlertQuizCompleted: (id: string) => boolean;
   isAlertDismissed: (id: string) => boolean;
+  markLessonStarted: (id: string) => void;
   toggleLessonComplete: (id: string) => void;
   markLessonComplete: (id: string) => void;
   toggleVideoComplete: (id: string) => void;
   markVideoComplete: (id: string) => void;
+  recordVideoViewed: (id: string) => void;
   toggleSaveVideo: (id: string) => void;
+  toggleSaveLesson: (id: string) => void;
   recordQuizScore: (quizId: string, score: number, total: number) => void;
   markAlertQuizComplete: (id: string) => void;
   dismissAlertBanner: (id: string) => void;
   toggleKycDoc: (docId: string) => void;
+  setLearningLevel: (level: LearningLevel) => void;
+  toggleInterestTopic: (topic: string) => void;
   saveLearnerProfile: (input: Omit<LearnerProfile, 'createdAt'>) => void;
   signOutLearnerProfile: () => void;
+  exportProgressSnapshot: () => Record<string, unknown>;
+  hydrateProgressSnapshot: (snapshot: Record<string, unknown>) => void;
   resetProgress: () => void;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 const EMPTY_STATE: ProgressState = {
+  startedLessons: [],
   completedLessons: [],
   kycCheckedDocs: [],
   completedVideoLessons: [],
+  recentlyViewedVideos: [],
   completedAlertQuizzes: [],
   dismissedAlertIds: [],
   savedVideoIds: [],
+  savedLessonIds: [],
   quizScores: {},
+  quizHistory: [],
   activityDates: [],
+  learningLevel: 'beginner',
+  interestTopics: ['banking', 'digital-payments', 'cyber-safety'],
   profile: null
 };
 
 function todayIsoDate(): string {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
 function addTodayActivity(dates: string[]): string[] {
@@ -131,12 +170,8 @@ function computeStreakDays(dates: string[]): number {
   const cursor = new Date();
   cursor.setHours(0, 0, 0, 0);
 
-  const fmt = (dt: Date) => {
-    const y = dt.getFullYear();
-    const m = String(dt.getMonth() + 1).padStart(2, '0');
-    const d = String(dt.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  };
+  const fmt = (dt: Date) =>
+    `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 
   if (!set.has(fmt(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
@@ -155,7 +190,6 @@ function computeWeekActivity(dates: string[]): boolean[] {
   const set = new Set(dates);
   const now = new Date();
   now.setHours(0, 0, 0, 0);
-  // Monday = 0 ... Sunday = 6
   const dayOffset = (now.getDay() + 6) % 7;
   const monday = new Date(now);
   monday.setDate(now.getDate() - dayOffset);
@@ -164,10 +198,17 @@ function computeWeekActivity(dates: string[]): boolean[] {
   for (let i = 0; i < 7; i += 1) {
     const dt = new Date(monday);
     dt.setDate(monday.getDate() + i);
-    const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-    out.push(set.has(key));
+    out.push(
+      set.has(
+        `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`
+      )
+    );
   }
   return out;
+}
+
+function normalizeStringArray(raw: unknown): string[] {
+  return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : [];
 }
 
 function loadStoredProgress(): ProgressState {
@@ -178,13 +219,7 @@ function loadStoredProgress(): ProgressState {
       const safeScores: Record<string, QuizScoreRecord> = {};
       if (parsed.quizScores && typeof parsed.quizScores === 'object') {
         for (const [k, v] of Object.entries(parsed.quizScores)) {
-          if (
-            v &&
-            typeof v === 'object' &&
-            typeof v.score === 'number' &&
-            typeof v.total === 'number' &&
-            v.total > 0
-          ) {
+          if (v && typeof v === 'object' && typeof v.score === 'number' && typeof v.total === 'number' && v.total > 0) {
             safeScores[k] = {
               score: Math.max(0, Math.min(v.score, v.total)),
               total: v.total,
@@ -194,48 +229,59 @@ function loadStoredProgress(): ProgressState {
         }
       }
 
+      const safeHistory: QuizHistoryEntry[] = Array.isArray(parsed.quizHistory)
+        ? parsed.quizHistory.filter(
+            (x): x is QuizHistoryEntry =>
+              Boolean(x) &&
+              typeof x === 'object' &&
+              typeof x.quizId === 'string' &&
+              typeof x.score === 'number' &&
+              typeof x.total === 'number' &&
+              x.total > 0
+          )
+        : [];
+
+      const safeRecent: RecentlyViewedVideoEntry[] = Array.isArray(parsed.recentlyViewedVideos)
+        ? parsed.recentlyViewedVideos.filter(
+            (x): x is RecentlyViewedVideoEntry =>
+              Boolean(x) && typeof x === 'object' && typeof x.id === 'string' && typeof x.viewedAt === 'string'
+          )
+        : [];
+
       let safeProfile: LearnerProfile | null = null;
-      if (
-        parsed.profile &&
-        typeof parsed.profile === 'object' &&
-        typeof parsed.profile.displayName === 'string' &&
-        parsed.profile.displayName.trim()
-      ) {
+      if (parsed.profile && typeof parsed.profile === 'object' && typeof parsed.profile.displayName === 'string' && parsed.profile.displayName.trim()) {
         safeProfile = {
           displayName: parsed.profile.displayName.trim().slice(0, 60),
           email: typeof parsed.profile.email === 'string' ? parsed.profile.email.trim().slice(0, 120) : '',
           alertNotifications: Boolean(parsed.profile.alertNotifications),
           learningReminders: Boolean(parsed.profile.learningReminders),
-          createdAt:
-            typeof parsed.profile.createdAt === 'string'
-              ? parsed.profile.createdAt
-              : new Date().toISOString()
+          createdAt: typeof parsed.profile.createdAt === 'string' ? parsed.profile.createdAt : new Date().toISOString()
         };
       }
 
+      const level: LearningLevel =
+        parsed.learningLevel === 'intermediate' || parsed.learningLevel === 'advanced'
+          ? parsed.learningLevel
+          : 'beginner';
+
       return {
-        completedLessons: Array.isArray(parsed.completedLessons)
-          ? parsed.completedLessons.filter((x): x is string => typeof x === 'string')
-          : [],
-        kycCheckedDocs: Array.isArray(parsed.kycCheckedDocs)
-          ? parsed.kycCheckedDocs.filter((x): x is string => typeof x === 'string')
-          : [],
-        completedVideoLessons: Array.isArray(parsed.completedVideoLessons)
-          ? parsed.completedVideoLessons.filter((x): x is string => typeof x === 'string')
-          : [],
-        completedAlertQuizzes: Array.isArray(parsed.completedAlertQuizzes)
-          ? parsed.completedAlertQuizzes.filter((x): x is string => typeof x === 'string')
-          : [],
-        dismissedAlertIds: Array.isArray(parsed.dismissedAlertIds)
-          ? parsed.dismissedAlertIds.filter((x): x is string => typeof x === 'string')
-          : [],
-        savedVideoIds: Array.isArray(parsed.savedVideoIds)
-          ? parsed.savedVideoIds.filter((x): x is string => typeof x === 'string')
-          : [],
+        startedLessons: normalizeStringArray(parsed.startedLessons),
+        completedLessons: normalizeStringArray(parsed.completedLessons),
+        kycCheckedDocs: normalizeStringArray(parsed.kycCheckedDocs),
+        completedVideoLessons: normalizeStringArray(parsed.completedVideoLessons),
+        recentlyViewedVideos: safeRecent.slice(0, 20),
+        completedAlertQuizzes: normalizeStringArray(parsed.completedAlertQuizzes),
+        dismissedAlertIds: normalizeStringArray(parsed.dismissedAlertIds),
+        savedVideoIds: normalizeStringArray(parsed.savedVideoIds),
+        savedLessonIds: normalizeStringArray(parsed.savedLessonIds),
         quizScores: safeScores,
-        activityDates: Array.isArray(parsed.activityDates)
-          ? parsed.activityDates.filter((x): x is string => typeof x === 'string')
-          : [],
+        quizHistory: safeHistory.slice(-60),
+        activityDates: normalizeStringArray(parsed.activityDates),
+        learningLevel: level,
+        interestTopics:
+          Array.isArray(parsed.interestTopics) && parsed.interestTopics.length > 0
+            ? normalizeStringArray(parsed.interestTopics)
+            : EMPTY_STATE.interestTopics,
         profile: safeProfile
       };
     }
@@ -246,9 +292,12 @@ function loadStoredProgress(): ProgressState {
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
+  const { user, isAuthenticated } = useAuth();
   const [state, setState] = useState<ProgressState>(() =>
     typeof window !== 'undefined' ? loadStoredProgress() : EMPTY_STATE
   );
+  const syncTimerRef = useRef<number | null>(null);
+  const hasHydratedForUserRef = useRef<string | null>(null);
 
   useEffect(() => {
     try {
@@ -258,11 +307,116 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state]);
 
+  // Keep learning level & interests aligned with authenticated user profile
+  useEffect(() => {
+    if (user && hasHydratedForUserRef.current !== user.id) {
+      hasHydratedForUserRef.current = user.id;
+      setState((prev) => ({
+        ...prev,
+        learningLevel: user.learningLevel || prev.learningLevel,
+        interestTopics:
+          Array.isArray(user.interestTopics) && user.interestTopics.length > 0
+            ? user.interestTopics
+            : prev.interestTopics
+      }));
+    }
+    if (!user) {
+      hasHydratedForUserRef.current = null;
+    }
+  }, [user]);
+
+  const exportProgressSnapshot = useCallback((): Record<string, unknown> => ({
+    startedLessons: state.startedLessons,
+    completedLessons: state.completedLessons,
+    kycCheckedDocs: state.kycCheckedDocs,
+    completedVideoLessons: state.completedVideoLessons,
+    recentlyViewedVideos: state.recentlyViewedVideos,
+    completedAlertQuizzes: state.completedAlertQuizzes,
+    dismissedAlertIds: state.dismissedAlertIds,
+    savedVideoIds: state.savedVideoIds,
+    savedLessonIds: state.savedLessonIds,
+    quizScores: state.quizScores,
+    quizHistory: state.quizHistory,
+    activityDates: state.activityDates
+  }), [state]);
+
+  // Auto-sync progress snapshot to backend when signed in (debounced)
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+    syncTimerRef.current = window.setTimeout(() => {
+      void syncUserProgress(exportProgressSnapshot());
+    }, 1200);
+    return () => {
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+    };
+  }, [isAuthenticated, exportProgressSnapshot]);
+
+  const hydrateProgressSnapshot = useCallback((snapshot: Record<string, unknown>) => {
+    if (!snapshot || typeof snapshot !== 'object') return;
+    setState((prev) => {
+      const mergeUnique = (a: string[], b: unknown) =>
+        Array.from(new Set([...a, ...normalizeStringArray(b)]));
+
+      const mergedScores = { ...prev.quizScores };
+      if (snapshot.quizScores && typeof snapshot.quizScores === 'object') {
+        for (const [k, v] of Object.entries(snapshot.quizScores as Record<string, unknown>)) {
+          if (v && typeof v === 'object') {
+            const rec = v as QuizScoreRecord;
+            if (typeof rec.score === 'number' && typeof rec.total === 'number' && rec.total > 0) {
+              const existing = mergedScores[k];
+              if (!existing || rec.score / rec.total >= existing.score / existing.total) {
+                mergedScores[k] = rec;
+              }
+            }
+          }
+        }
+      }
+
+      const incomingRecent = Array.isArray(snapshot.recentlyViewedVideos)
+        ? (snapshot.recentlyViewedVideos as RecentlyViewedVideoEntry[]).filter((x) => x && typeof x.id === 'string')
+        : [];
+      const recentMap = new Map<string, RecentlyViewedVideoEntry>();
+      for (const item of [...incomingRecent, ...prev.recentlyViewedVideos]) {
+        if (!recentMap.has(item.id)) recentMap.set(item.id, item);
+      }
+
+      const incomingHistory = Array.isArray(snapshot.quizHistory)
+        ? (snapshot.quizHistory as QuizHistoryEntry[]).filter((x) => x && typeof x.quizId === 'string')
+        : [];
+
+      return {
+        ...prev,
+        startedLessons: mergeUnique(prev.startedLessons, snapshot.startedLessons),
+        completedLessons: mergeUnique(prev.completedLessons, snapshot.completedLessons),
+        kycCheckedDocs: mergeUnique(prev.kycCheckedDocs, snapshot.kycCheckedDocs),
+        completedVideoLessons: mergeUnique(prev.completedVideoLessons, snapshot.completedVideoLessons),
+        recentlyViewedVideos: Array.from(recentMap.values()).slice(0, 20),
+        completedAlertQuizzes: mergeUnique(prev.completedAlertQuizzes, snapshot.completedAlertQuizzes),
+        dismissedAlertIds: mergeUnique(prev.dismissedAlertIds, snapshot.dismissedAlertIds),
+        savedVideoIds: mergeUnique(prev.savedVideoIds, snapshot.savedVideoIds),
+        savedLessonIds: mergeUnique(prev.savedLessonIds, snapshot.savedLessonIds),
+        quizScores: mergedScores,
+        quizHistory: [...prev.quizHistory, ...incomingHistory].slice(-60),
+        activityDates: mergeUnique(prev.activityDates, snapshot.activityDates).slice(-60)
+      };
+    });
+  }, []);
+
   const isCompleted = (id: string) => state.completedLessons.includes(id);
   const isVideoCompleted = (id: string) => state.completedVideoLessons.includes(id);
   const isVideoSaved = (id: string) => state.savedVideoIds.includes(id);
+  const isLessonSaved = (id: string) => state.savedLessonIds.includes(id);
   const isAlertQuizCompleted = (id: string) => state.completedAlertQuizzes.includes(id);
   const isAlertDismissed = (id: string) => state.dismissedAlertIds.includes(id);
+
+  const markLessonStarted = (id: string) => {
+    setState((prev) =>
+      prev.startedLessons.includes(id)
+        ? prev
+        : { ...prev, startedLessons: [...prev.startedLessons, id] }
+    );
+  };
 
   const markLessonComplete = (id: string) => {
     setState((prev) =>
@@ -270,6 +424,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         ? prev
         : {
             ...prev,
+            startedLessons: prev.startedLessons.includes(id)
+              ? prev.startedLessons
+              : [...prev.startedLessons, id],
             completedLessons: [...prev.completedLessons, id],
             activityDates: addTodayActivity(prev.activityDates)
           }
@@ -281,6 +438,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       const exists = prev.completedLessons.includes(id);
       return {
         ...prev,
+        startedLessons: prev.startedLessons.includes(id)
+          ? prev.startedLessons
+          : [...prev.startedLessons, id],
         completedLessons: exists
           ? prev.completedLessons.filter((item) => item !== id)
           : [...prev.completedLessons, id],
@@ -314,6 +474,16 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const recordVideoViewed = (id: string) => {
+    setState((prev) => {
+      const filtered = prev.recentlyViewedVideos.filter((v) => v.id !== id);
+      return {
+        ...prev,
+        recentlyViewedVideos: [{ id, viewedAt: new Date().toISOString() }, ...filtered].slice(0, 15)
+      };
+    });
+  };
+
   const toggleSaveVideo = (id: string) => {
     setState((prev) => ({
       ...prev,
@@ -323,18 +493,33 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  const toggleSaveLesson = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      savedLessonIds: prev.savedLessonIds.includes(id)
+        ? prev.savedLessonIds.filter((item) => item !== id)
+        : [...prev.savedLessonIds, id]
+    }));
+  };
+
   const recordQuizScore = (quizId: string, score: number, total: number) => {
     if (total <= 0) return;
+    const boundedScore = Math.max(0, Math.min(score, total));
+    const now = new Date().toISOString();
     setState((prev) => ({
       ...prev,
       quizScores: {
         ...prev.quizScores,
         [quizId]: {
-          score: Math.max(0, Math.min(score, total)),
+          score: boundedScore,
           total,
-          updatedAt: new Date().toISOString()
+          updatedAt: now
         }
       },
+      quizHistory: [
+        ...prev.quizHistory,
+        { quizId, score: boundedScore, total, timestamp: now }
+      ].slice(-60),
       activityDates: addTodayActivity(prev.activityDates)
     }));
   };
@@ -368,6 +553,19 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  const setLearningLevel = (learningLevel: LearningLevel) => {
+    setState((prev) => ({ ...prev, learningLevel }));
+  };
+
+  const toggleInterestTopic = (topic: string) => {
+    setState((prev) => ({
+      ...prev,
+      interestTopics: prev.interestTopics.includes(topic)
+        ? prev.interestTopics.filter((item) => item !== topic)
+        : [...prev.interestTopics, topic]
+    }));
+  };
+
   const saveLearnerProfile = (input: Omit<LearnerProfile, 'createdAt'>) => {
     const cleanName = input.displayName.trim().slice(0, 60);
     if (!cleanName) return;
@@ -384,15 +582,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signOutLearnerProfile = () => {
-    setState((prev) => ({
-      ...prev,
-      profile: null
-    }));
+    setState((prev) => ({ ...prev, profile: null }));
   };
 
   const resetProgress = () => {
     setState((prev) => ({
       ...EMPTY_STATE,
+      learningLevel: prev.learningLevel,
+      interestTopics: prev.interestTopics,
       profile: prev.profile
     }));
   };
@@ -404,6 +601,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const videoCompletedCount = state.completedVideoLessons.length;
   const alertQuizCompletedCount = state.completedAlertQuizzes.length;
   const savedVideoCount = state.savedVideoIds.length;
+  const savedLessonCount = state.savedLessonIds.length;
   const progressPercent = Math.round((completedCount / totalTrackable) * 100);
 
   const scoreEntries = Object.values(state.quizScores);
@@ -485,20 +683,27 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<ProgressContextValue>(
     () => ({
+      startedLessons: state.startedLessons,
       completedLessons: state.completedLessons,
       kycCheckedDocs: state.kycCheckedDocs,
       completedVideoLessons: state.completedVideoLessons,
+      recentlyViewedVideos: state.recentlyViewedVideos,
       completedAlertQuizzes: state.completedAlertQuizzes,
       dismissedAlertIds: state.dismissedAlertIds,
       savedVideoIds: state.savedVideoIds,
+      savedLessonIds: state.savedLessonIds,
       quizScores: state.quizScores,
+      quizHistory: state.quizHistory,
       activityDates: state.activityDates,
+      learningLevel: state.learningLevel,
+      interestTopics: state.interestTopics,
       profile: state.profile,
       totalTrackable,
       completedCount,
       videoCompletedCount,
       alertQuizCompletedCount,
       savedVideoCount,
+      savedLessonCount,
       progressPercent,
       averageQuizPercent,
       streakDays,
@@ -513,27 +718,33 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       isCompleted,
       isVideoCompleted,
       isVideoSaved,
+      isLessonSaved,
       isAlertQuizCompleted,
       isAlertDismissed,
+      markLessonStarted,
       toggleLessonComplete,
       markLessonComplete,
       toggleVideoComplete,
       markVideoComplete,
+      recordVideoViewed,
       toggleSaveVideo,
+      toggleSaveLesson,
       recordQuizScore,
       markAlertQuizComplete,
       dismissAlertBanner,
       toggleKycDoc,
+      setLearningLevel,
+      toggleInterestTopic,
       saveLearnerProfile,
       signOutLearnerProfile,
+      exportProgressSnapshot,
+      hydrateProgressSnapshot,
       resetProgress
     }),
-    [state]
+    [state, exportProgressSnapshot, hydrateProgressSnapshot]
   );
 
-  return (
-    <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
-  );
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 
 export function useProgress() {

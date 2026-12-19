@@ -64,7 +64,9 @@ Copy `.env.example` to `.env` and configure values locally:
 | --- | --- |
 | `GEMINI_API_KEY` | Enables Google Gemini-backed assistant and AI features. |
 | `APP_URL` | Optional public application URL used by the server for app links and callbacks. |
-| `ADMIN_PASSCODE` | Required production admin passcode for the video-learning CMS. |\n| `ADMIN_SESSION_SECRET` | Required production HMAC signing secret (at least 32 characters) for stateless admin sessions. |
+| `ADMIN_PASSCODE` | Required production admin passcode for the video-learning CMS. |
+| `ADMIN_SESSION_SECRET` | Required production HMAC signing secret (at least 32 characters) for stateless admin sessions. |
+| `USER_SESSION_SECRET` | Required production HMAC signing secret (at least 32 characters) for Phase 6 user accounts & progress sync. |
 
 Never commit real API keys, passcodes or other secrets. Configure production secrets in your hosting provider's environment-variable settings.
 

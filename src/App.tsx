@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AuthProvider } from './context/AuthContext';
 import { PreferencesProvider } from './context/PreferencesContext';
 import { ProgressProvider } from './context/ProgressContext';
 import { Navbar } from './components/Navbar';
@@ -113,35 +114,37 @@ export default function App() {
   };
 
   return (
-    <PreferencesProvider>
-      <ProgressProvider>
-        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-          <Navbar
-            currentPage={currentPage}
-            onNavigate={navigate}
-            onOpenSaathi={() => navigate('voice-assistant')}
-          />
-
-          <main id="main-content" className="flex-1">
-            {renderPage()}
-          </main>
-
-          <Footer onNavigate={navigate} />
-
-          {listenModeOpen && (
-            <ListenAndLearnMode
-              onClose={() => {
-                stopSpeaking();
-                setListenModeOpen(false);
-              }}
-              onAskSaathi={(topic) => {
-                setListenModeOpen(false);
-                navigate('voice-assistant', topic);
-              }}
+    <AuthProvider>
+      <PreferencesProvider>
+        <ProgressProvider>
+          <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+            <Navbar
+              currentPage={currentPage}
+              onNavigate={navigate}
+              onOpenSaathi={() => navigate('voice-assistant')}
             />
-          )}
-        </div>
-      </ProgressProvider>
-    </PreferencesProvider>
+
+            <main id="main-content" className="flex-1">
+              {renderPage()}
+            </main>
+
+            <Footer onNavigate={navigate} />
+
+            {listenModeOpen && (
+              <ListenAndLearnMode
+                onClose={() => {
+                  stopSpeaking();
+                  setListenModeOpen(false);
+                }}
+                onAskSaathi={(topic) => {
+                  setListenModeOpen(false);
+                  navigate('voice-assistant', topic);
+                }}
+              />
+            )}
+          </div>
+        </ProgressProvider>
+      </PreferencesProvider>
+    </AuthProvider>
   );
 }

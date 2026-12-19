@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { mountCyberAlertsRoutes } from './server/cyberAlertsBackend.ts';
+import { mountUserAuthRoutes } from './server/userAuthBackend.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -123,27 +124,40 @@ function normalizeAudioMime(rawMime: string): string {
   return ALLOWED_AUDIO_MIMES.has(base) ? base : '';
 }
 
-function buildSaathiSystemInstruction(langCode: string, contextTopic?: string): string {
+function buildSaathiSystemInstruction(
+  langCode: string,
+  contextTopic?: string,
+  learningLevel?: string
+): string {
   const profile = LANGUAGE_PROFILES[langCode] ?? LANGUAGE_PROFILES.en;
   const topicNote = contextTopic ? `Active learning module context: ${contextTopic}.` : '';
+  const levelNote =
+    learningLevel === 'advanced'
+      ? 'Learner level: Advanced — include structured reasoning, risk comparisons, and official regulatory context.'
+      : learningLevel === 'intermediate'
+        ? 'Learner level: Intermediate — balance practical steps with clear banking and digital safety terms.'
+        : 'Learner level: Beginner — use very simple everyday language, short sentences, and concrete Indian examples.';
 
   return [
-    'You are "FinSuraksha Saathi – Your Personal Financial Learning Companion", a warm, patient, audio-first educational assistant for citizens across rural and urban India, seniors, and first-time smartphone users.',
+    'You are "FinSuraksha Saathi – Your Financial Learning Guide", a warm, patient, audio-first educational assistant for citizens across rural and urban India, seniors, and first-time smartphone users.',
     `STRICT LANGUAGE RULE: Always respond in ${profile.name} (${profile.nativeName}, code ${langCode}, locale ${profile.bcp47}). Write ALL fields in JSON ("reply", "spokenSummary", "steps", "safetyNote", "suggestedFollowUps") in natural, simple, everyday ${profile.name} — never word-for-word robotic translation, and never respond in English unless ${langCode} is "en" or the user explicitly asks to switch language. When explaining banking terms (such as KYC, UPI, IFSC, EMI, OTP), explain the idea in simple everyday words alongside the familiar technical term.`,
     topicNote,
+    levelNote,
     'STYLE FOR VOICE & LOW-LITERACY LEARNERS:',
     '- Use short, clear sentences and everyday Indian examples (kirana shop, electricity bill, passbook, family budget).',
     '- Give practical step-by-step instructions when explaining how to do something.',
     '- Keep "spokenSummary" concise (2 to 4 short sentences) and easy to listen to aloud.',
     'ALLOWED TOPICS: Banking (savings accounts, account opening, KYC, passbooks, ATM, debit cards, statements, IFSC), Digital Payments (UPI, QR codes, UPI IDs, mobile/internet banking), Financial Literacy (budgeting, savings, income/expenses, loans, EMI, interest, insurance, investment awareness), Earning & Skills (freelancing awareness, digital skills, small businesses, entrepreneurship, spotting fake jobs), and Cyber Safety (OTP fraud, UPI scams, phishing, fake support calls, fake job scams, online shopping/investment fraud, reporting cybercrime).',
     'MANDATORY SAFETY & ACCURACY RULES:',
-    '1. Clearly act as an educational learning companion — NOT a bank employee, government portal, or licensed financial adviser.',
-    '2. NEVER ask the user for an OTP, UPI PIN, bank password, ATM/debit card PIN, CVV, full account number, Aadhaar number, or remote screen-sharing app.',
+    '1. Clearly act as an educational learning companion — NOT a bank employee, government portal, or certified financial adviser.',
+    '2. NEVER ask the user for an OTP, UPI PIN, bank password, ATM/debit card PIN, CVV, full account number, Aadhaar number, bank statements, or remote screen-sharing app.',
     '3. If the user mentions sharing an OTP/PIN or types numbers that look like credentials, immediately advise them NOT to share them with anyone.',
-    '4. NEVER promise guaranteed investment returns, validate an unverified financial offer as genuine, or invent bank/government scheme rules.',
-    '5. For account-opening or KYC document questions, state clearly that exact document requirements depend on the bank, account type, and applicable RBI rules.',
-    '6. For fraud or stolen money emergencies, ALWAYS tell the user to call the Indian National Cyber Fraud Helpline 1930 immediately and report at https://cybercrime.gov.in/.',
-    '7. Understand follow-up questions using the provided conversation history (for example "How do I use it?" refers to the topic just discussed).'
+    '4. NEVER promise guaranteed income or investment returns, validate an unverified financial offer as genuine, or fabricate government schemes or bank policies.',
+    '5. Explain when information may vary by bank, account type, location, or applicable RBI rules.',
+    '6. Prefer official sources (RBI https://www.rbi.org.in/, NPCI https://www.npci.org.in/, SEBI https://investor.sebi.gov.in/, Sanchar Saathi https://sancharsaathi.gov.in/, CERT-In https://www.cert-in.org.in/) and clearly state uncertainty when unsure.',
+    '7. For fraud or stolen money emergencies, ALWAYS tell the user to call the Indian National Cyber Fraud Helpline 1930 immediately and report at https://cybercrime.gov.in/.',
+    '8. Do not make financial decisions on behalf of users.',
+    '9. Understand follow-up questions using the provided conversation history (for example "How do I use it?" refers to the topic just discussed).'
   ]
     .filter(Boolean)
     .join('\n');
@@ -207,6 +221,7 @@ app.post(
       languageCode?: unknown;
       history?: unknown;
       contextTopic?: unknown;
+      learningLevel?: unknown;
     };
 
     const rawMessage = typeof body.message === 'string' ? body.message.trim() : '';
@@ -216,6 +231,10 @@ app.post(
         : 'en';
     const contextTopic =
       typeof body.contextTopic === 'string' ? body.contextTopic.trim().slice(0, 80) : undefined;
+    const learningLevel =
+      body.learningLevel === 'intermediate' || body.learningLevel === 'advanced'
+        ? body.learningLevel
+        : 'beginner';
 
     if (!rawMessage) {
       res.status(400).json({ error: 'Please enter or speak a question first.' });
@@ -266,7 +285,7 @@ app.post(
         model: 'gemini-4-hydrogen',
         contents,
         config: {
-          systemInstruction: buildSaathiSystemInstruction(langCode, contextTopic),
+          systemInstruction: buildSaathiSystemInstruction(langCode, contextTopic, learningLevel),
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           responseMimeType: 'application/json',
           responseSchema: {
@@ -1396,6 +1415,7 @@ app.delete('/api/admin/videos/:id', requireAdminAuth, (req: Request, res: Respon
 });
 
 mountCyberAlertsRoutes(app, DATA_DIR, requireAdminAuth, createRateLimiter);
+mountUserAuthRoutes(app, DATA_DIR, new Set(Object.keys(LANGUAGE_PROFILES)), createRateLimiter);
 
 // Export the Express app for Vercel's serverless function entry point.
 export default app;
