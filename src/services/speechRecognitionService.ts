@@ -101,7 +101,9 @@ class SpeechRecognitionService {
     this.stopListening(true);
 
     const { languageCode, preferCloud = false } = options;
-    const useCloud = preferCloud || !this.isBrowserSpeechSupported();
+     // Browser speech recognition frequently ignores Indian regional-language locales.
+    // Prefer server-side multilingual transcription for every non-English selection.
+    const useCloud = preferCloud || languageCode.toLowerCase() !== 'en' || !this.isBrowserSpeechSupported();
 
     if (useCloud) {
       await this.startCloudRecording(options);

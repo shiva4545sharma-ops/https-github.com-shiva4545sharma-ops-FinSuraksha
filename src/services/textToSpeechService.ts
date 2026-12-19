@@ -22,28 +22,12 @@ export interface SpeakResult {
  * system voice for an Eighth Schedule language (for example Dogri/Bodo -> Hindi).
  */
 const RELATED_VOICE_FALLBACKS: Record<string, string[]> = {
-  doi: ['hi-IN', 'hi'],
-  brx: ['hi-IN', 'hi'],
-  mai: ['hi-IN', 'hi'],
-  kok: ['hi-IN', 'mr-IN', 'hi'],
-  sa: ['hi-IN', 'hi'],
-  ne: ['hi-IN', 'ne-NP', 'hi'],
-  ks: ['ur-IN', 'ur-PK', 'ur', 'hi-IN'],
-  sd: ['ur-IN', 'ur-PK', 'ur', 'hi-IN'],
-  as: ['bn-IN', 'bn-BD', 'bn', 'hi-IN'],
-  mni: ['bn-IN', 'en-IN', 'hi-IN'],
-  sat: ['hi-IN', 'bn-IN', 'en-IN'],
-  or: ['or-IN', 'hi-IN', 'bn-IN'],
-  pa: ['pa-IN', 'hi-IN'],
-  gu: ['gu-IN', 'hi-IN'],
-  mr: ['mr-IN', 'hi-IN'],
-  bn: ['bn-IN', 'bn-BD', 'hi-IN'],
-  ta: ['ta-IN', 'ta-LK', 'en-IN'],
-  te: ['te-IN', 'en-IN'],
-  kn: ['kn-IN', 'en-IN'],
-  ml: ['ml-IN', 'en-IN'],
-  hi: ['hi-IN', 'en-IN'],
-  ur: ['ur-IN', 'ur-PK', 'hi-IN'],
+  // Only use alternate locales for the same language. Never read regional text
+  // with an unrelated Hindi or English voice: that produces misleading output.
+  doi: [], brx: [], mai: [], kok: [], sa: [], ne: ['ne-NP'],
+  ks: ['ks-PK'], sd: ['sd-PK'], as: [], mni: [], sat: [],
+  or: [], pa: [], gu: [], mr: [], bn: ['bn-BD'],
+  ta: ['ta-LK'], te: [], kn: [], ml: [], hi: [], ur: ['ur-PK'],
   en: ['en-IN', 'en-GB', 'en-US']
 };
 

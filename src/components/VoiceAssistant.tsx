@@ -61,7 +61,9 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
   const [recognisedDraft, setRecognisedDraft] = useState('');
   const [micStatus, setMicStatus] = useState<SpeechRecognitionStatus>('idle');
   const [recognitionMode, setRecognitionMode] = useState<RecognitionEngine>(() =>
-    speechRecognitionService.isBrowserSpeechSupported() ? 'browser' : 'cloud'
+    currentLanguage.code !== 'en' || !speechRecognitionService.isBrowserSpeechSupported()
+      ? 'cloud'
+      : 'browser'
   );
   const [isThinking, setIsThinking] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -337,9 +339,11 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
               <select
                 aria-label={t('common.languageLabel')}
                 value={currentLanguage.code}
-                onChange={(e) =>
-                  changeLanguage(e.target.value as typeof currentLanguage.code)
-                }
+                onChange={(e) => {
+                  const nextLanguage = e.target.value as typeof currentLanguage.code;
+                  changeLanguage(nextLanguage);
+                  if (nextLanguage !== 'en') setRecognitionMode('cloud');
+                }}
                 className="cursor-pointer bg-transparent pr-1 font-bold text-slate-900 focus:outline-none"
               >
                 {languages.map((lang) => (
@@ -401,7 +405,10 @@ export function VoiceAssistant({ initialTopic }: VoiceAssistantProps) {
                   key={lang.code}
                   type="button"
                   title={`${lang.englishName} (${lang.nativeName})`}
-                  onClick={() => changeLanguage(lang.code)}
+                  onClick={() => {
+                    changeLanguage(lang.code);
+                    if (lang.code !== 'en') setRecognitionMode('cloud');
+                  }}
                   aria-pressed={selected}
                   className={`min-h-[36px] rounded-xl border px-3 py-1 text-xs font-semibold transition-colors sm:text-sm ${
                     selected
