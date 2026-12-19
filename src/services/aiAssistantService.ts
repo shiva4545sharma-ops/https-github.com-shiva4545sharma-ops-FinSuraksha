@@ -1,4 +1,5 @@
 import { getOfflineSaathiReply } from './offlineSaathiService';
+import { translateLearningContent } from './contentTranslationService';
 
 export interface AssistantHistoryTurn {
   role: 'user' | 'assistant';
@@ -76,8 +77,45 @@ export async function askSaathiAssistant(params: {
     // Fall through gracefully to built-in offline learning assistant
   }
 
-  // Independent built-in fallback so Text & Voice Saathi always answer reliably
+  // Built-in offline guide content is authored in English (and Hindi/Urdu).
+  // Translate every response field before rendering whenever a regional language
+  // is selected, so the fallback never silently displays an English answer.
   const offline = getOfflineSaathiReply(cleanMessage, params.languageCode);
+  if (params.languageCode !== 'en' && offline.languageCode !== params.languageCode) {
+    const sourceTexts = [
+      offline.reply,
+      offline.spokenSummary,
+      ...offline.steps,
+      offline.safetyNote,
+      ...offline.suggestedFollowUps
+    ];
+    try {
+      const { translations } = await translateLearningContent(
+        sourceTexts,
+        params.languageCode
+      );
+      let cursor = 2;
+      const translatedSteps = translations.slice(cursor, cursor + offline.steps.length);
+      cursor += offline.steps.length;
+      const translatedSafetyNote = translations[cursor++] || '';
+      const translatedFollowUps = translations.slice(cursor);
+      return {
+        reply: translations[0],
+        spokenSummary: translations[1],
+        steps: translatedSteps,
+        safetyNote: translatedSafetyNote,
+        suggestedFollowUps: translatedFollowUps,
+        languageCode: params.languageCode,
+        source: 'offline-guide'
+      };
+    } catch (translationError) {
+      // Do not show English fallback content as if it were the selected language.
+      throw new Error(
+        `Saathi could not translate this answer into the selected language. Please check the AI connection and try again. ${translationError instanceof Error ? translationError.message : ''}`.trim()
+      );
+    }
+  }
+
   return {
     ...offline,
     source: 'offline-guide'
