@@ -16,6 +16,7 @@ import { LESSON_TO_TOPIC_MAP } from '../data/topicQuizzes';
 import { LessonAudioControls } from './LessonAudioControls';
 import { QuickLessonQuiz } from './QuickLessonQuiz';
 import { SpeakerButton } from './SpeakerButton';
+import { translateLearningContent } from '../services/contentTranslationService';
 
 interface LessonModalProps {
   lesson: LessonItem | null;
@@ -28,6 +29,49 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
   const { isCompleted, toggleLessonComplete, markLessonStarted, isLessonSaved, toggleSaveLesson } = useProgress();
   const audioState = useAudioPlayer();
   const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
+  const [localizedContent, setLocalizedContent] = useState<{ title: string; category: string; desc: string; points: string[] } | null>(null);
+  const [translationLoading, setTranslationLoading] = useState(false);
+  const [translationError, setTranslationError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!lesson || currentLanguage.code === 'en') {
+      setLocalizedContent(null);
+      setTranslationLoading(false);
+      setTranslationError(null);
+      return;
+    }
+
+    setLocalizedContent(null);
+    setTranslationError(null);
+    setTranslationLoading(true);
+    void translateLearningContent(
+      [lesson.title, lesson.category, lesson.desc, ...lesson.points],
+      currentLanguage.code
+    )
+      .then(({ translations }) => {
+        if (cancelled) return;
+        setLocalizedContent({
+          title: translations[0],
+          category: translations[1],
+          desc: translations[2],
+          points: translations.slice(3)
+        });
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setTranslationError(
+          error instanceof Error ? error.message : 'Could not load this lesson in the selected language.'
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setTranslationLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [lesson?.id, currentLanguage.code]);
 
   useEffect(() => {
     if (!lesson) {
@@ -50,6 +94,10 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
   if (!lesson) return null;
 
   const completed = isCompleted(lesson.id);
+  const displayTitle = localizedContent?.title ?? lesson.title;
+  const displayCategory = localizedContent?.category ?? lesson.category;
+  const displayDesc = localizedContent?.desc ?? lesson.desc;
+  const displayPoints = localizedContent?.points ?? lesson.points;
 
   const handleCloseModal = () => {
     stopSpeaking();
@@ -97,7 +145,7 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
         </button>
 
         <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-emerald-700">
-          <span>{lesson.category}</span>
+          <span>{displayCategory}</span>
           <span aria-hidden="true">·</span>
           <span>{lesson.time}</span>
           {completed && (
@@ -122,12 +170,23 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
           {lesson.desc}
         </p>
 
+        {translationLoading && (
+          <p className="mt-2 text-sm text-[#164b78]" role="status">
+            Loading this lesson in {currentLanguage.nativeName}…
+          </p>
+        )}
+        {translationError && (
+          <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+            {translationError} The original lesson is shown below; please try again when the connection is available.
+          </p>
+        )}
+
         <div className="mt-5">
           <LessonAudioControls
             lessonId={`modal-${lesson.id}`}
-            title={lesson.title}
-            summary={lesson.desc}
-            steps={lesson.points}
+            title={displayTitle}
+            summary={displayDesc}
+            steps={displayPoints}
             compact
             onActiveStepChange={setActiveStepIndex}
           />
@@ -138,7 +197,7 @@ export function LessonModal({ lesson, onClose }: LessonModalProps) {
         </h3>
 
         <ul className="mt-3 space-y-3">
-          {lesson.points.map((point, idx) => {
+          {displayPoints.map((point, idx) => {
             const pointClipId = `lesson-modal-point-${lesson.id}-${idx}`;
             const isHighlighted = activeStepIndex === idx;
             return (
