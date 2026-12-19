@@ -99,6 +99,45 @@ function createRateLimiter(maxRequests: number, windowMs: number) {
 
 // Lightweight in-memory LRU cache for TTS WAV responses to speed up repeats
 const ttsCache = new Map<string, string>();
+
+function normalizeGeminiTtsAudio(
+  base64Audio: string,
+  sourceMimeType: string
+): { audioBase64: string; mimeType: string } {
+  if (/wav/i.test(sourceMimeType)) {
+    return { audioBase64: base64Audio, mimeType: 'audio/wav' };
+  }
+
+  // Gemini speech generation commonly returns raw 16-bit PCM, not a WAV
+  // container. Wrap PCM bytes with a valid RIFF/WAVE header before playback.
+  if (/pcm|l16/i.test(sourceMimeType) || !sourceMimeType) {
+    const sampleRate = Number(sourceMimeType.match(/rate=(\\d+)/i)?.[1]) || 24000;
+    const channels = 1;
+    const bitsPerSample = 16;
+    const pcm = Buffer.from(base64Audio, 'base64');
+    const header = Buffer.alloc(44);
+    header.write('RIFF', 0);
+    header.writeUInt32LE(36 + pcm.length, 4);
+    header.write('WAVE', 8);
+    header.write('fmt ', 12);
+    header.writeUInt32LE(16, 16);
+    header.writeUInt16LE(1, 20);
+    header.writeUInt16LE(channels, 22);
+    header.writeUInt32LE(sampleRate, 24);
+    header.writeUInt32LE(sampleRate * channels * bitsPerSample / 8, 28);
+    header.writeUInt16LE(channels * bitsPerSample / 8, 32);
+    header.writeUInt16LE(bitsPerSample, 34);
+    header.write('data', 36);
+    header.writeUInt32LE(pcm.length, 40);
+    return {
+      audioBase64: Buffer.concat([header, pcm]).toString('base64'),
+      mimeType: 'audio/wav'
+    };
+  }
+
+  throw new Error(`Unsupported Gemini audio format: ${sourceMimeType}`);
+}
+
 const MAX_TTS_CACHE = 40;
 
 function setTtsCache(key: string, base64Audio: string) {
@@ -515,8 +554,8 @@ app.post(
         }
       });
 
-      const base64Audio =
-        response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+      const audioData = response.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      const base64Audio = audioData?.data;
 
       if (!base64Audio) {
         res.status(502).json({
@@ -525,10 +564,13 @@ app.post(
         return;
       }
 
-      setTtsCache(cacheKey, base64Audio);
+      const normalizedAudio = normalizeGeminiTtsAudio(
+        base64Audio,
+        audioData?.mimeType || ''
+      );
+      setTtsCache(cacheKey, normalizedAudio.audioBase64);
       res.json({
-        audioBase64: base64Audio,
-        mimeType: 'audio/wav',
+        ...normalizedAudio,
         languageCode: langCode,
         provider: 'cloud-gemini-tts'
       });
