@@ -52,6 +52,7 @@ import type { AlertFeedResponse, CyberAlertRecord } from '../types/cyberAlerts';
 import type { PageId } from '../types/navigation';
 import { AccountSettingsModal } from '../components/AccountSettingsModal';
 import { AuthModal } from '../components/AuthModal';
+import { translateLearningContent } from '../services/contentTranslationService';
 
 interface LearningDashboardPageProps {
   onNavigate: (page: PageId) => void;
@@ -223,6 +224,63 @@ export function LearningDashboardPage({
     []
   );
 
+  const [translatedLearningText, setTranslatedLearningText] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    if (currentLanguage.code === 'en') {
+      setTranslatedLearningText({});
+      return;
+    }
+
+    const sourceTexts = [
+      ...LEARNING_PATHS.flatMap((path) => [
+        path.title,
+        path.subtitle,
+        ...path.steps.map((step) => step.title)
+      ]),
+      ...allModules.map((module) => module.title)
+    ];
+
+    void translateLearningContent(sourceTexts, currentLanguage.code)
+      .then(({ translations }) => {
+        if (cancelled) return;
+        const next: Record<string, string> = {};
+        sourceTexts.forEach((source, index) => {
+          next[source] = translations[index];
+        });
+        setTranslatedLearningText(next);
+      })
+      .catch(() => {
+        if (!cancelled) setTranslatedLearningText({});
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLanguage.code, allModules]);
+
+  const displayModules = useMemo(
+    () => allModules.map((module) => ({
+      ...module,
+      title: translatedLearningText[module.title] || module.title
+    })),
+    [allModules, translatedLearningText]
+  );
+
+  const displayPaths = useMemo(
+    () => LEARNING_PATHS.map((path) => ({
+      ...path,
+      title: translatedLearningText[path.title] || path.title,
+      subtitle: translatedLearningText[path.subtitle] || path.subtitle,
+      steps: path.steps.map((step) => ({
+        ...step,
+        title: translatedLearningText[step.title] || step.title
+      }))
+    })),
+    [translatedLearningText]
+  );
+
   const isModuleDone = (mod: DashboardModuleCard) =>
     mod.kind === 'video' ? isVideoCompleted(mod.id) : isCompleted(mod.id);
 
@@ -231,7 +289,7 @@ export function LearningDashboardPage({
     completedVideoLessons.includes(trackId) ||
     Boolean(quizScores[trackId]);
 
-  const nextModule = allModules.find((m) => !isModuleDone(m)) ?? allModules[0];
+  const nextModule = displayModules.find((m) => !isModuleDone(m)) ?? displayModules[0];
   const totalItems = totalTrackable + BUILT_IN_VIDEO_CATALOG.length;
   const totalDone = completedCount + Math.min(videoCompletedCount, BUILT_IN_VIDEO_CATALOG.length);
   const remainingItems = Math.max(0, totalItems - totalDone);
@@ -266,7 +324,7 @@ export function LearningDashboardPage({
 
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return allModules.filter((mod) => {
+    return displayModules.filter((mod) => {
       if (exploreTab === 'saved') {
         if (!savedVideoIds.includes(mod.id) && !savedLessonIds.includes(mod.id)) return false;
       } else if (exploreTab !== 'all' && mod.category !== exploreTab) {
@@ -277,7 +335,7 @@ export function LearningDashboardPage({
       }
       return true;
     });
-  }, [allModules, exploreTab, savedVideoIds, savedLessonIds, searchQuery]);
+  }, [displayModules, exploreTab, savedVideoIds, savedLessonIds, searchQuery]);
 
   const recentVideosList = recentlyViewedVideos
     .map((entry) => BUILT_IN_VIDEO_CATALOG.find((v) => v.id === entry.id))
@@ -285,7 +343,7 @@ export function LearningDashboardPage({
     .slice(0, 4);
 
   const savedVideos = BUILT_IN_VIDEO_CATALOG.filter((v) => savedVideoIds.includes(v.id));
-  const savedLessonCards = allModules.filter(
+  const savedLessonCards = displayModules.filter(
     (m) => m.kind !== 'video' && savedLessonIds.includes(m.id)
   );
 
@@ -301,7 +359,7 @@ export function LearningDashboardPage({
   });
 
   const activePath =
-    LEARNING_PATHS.find((p) => p.id === activePathId) ?? LEARNING_PATHS[0];
+    displayPaths.find((p) => p.id === activePathId) ?? displayPaths[0];
   const levelPct = Math.min(100, Math.round((xpIntoLevel / xpForNextLevel) * 100));
 
   const dailyQuests = [
@@ -636,7 +694,7 @@ export function LearningDashboardPage({
                 <h2 className="text-lg font-extrabold text-slate-900">Structured Learning Paths (5)</h2>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                {LEARNING_PATHS.map((p) => {
+                {displayPaths.map((p) => {
                   const doneSteps = p.steps.filter((s) => isTrackIdDone(s.trackId)).length;
                   const active = p.id === activePath.id;
                   return (
