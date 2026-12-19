@@ -349,6 +349,92 @@ app.post(
   }
 );
 
+// On-demand AI translation for lesson content (titles, explanations and quiz text).
+app.post(
+  '/api/learning/translate',
+  createRateLimiter(60, 60_000),
+  async (req: Request, res: Response) => {
+    const body = req.body as { texts?: unknown; languageCode?: unknown };
+    const langCode =
+      typeof body.languageCode === 'string' && body.languageCode in LANGUAGE_PROFILES
+        ? body.languageCode
+        : 'en';
+    const texts = Array.isArray(body.texts)
+      ? body.texts.filter((item): item is string => typeof item === 'string').slice(0, 40)
+      : [];
+
+    if (texts.length === 0 || texts.length > 40 || texts.some((item) => item.length > 2500)) {
+      res.status(400).json({ error: 'Please provide up to 40 lesson text items, each under 2,500 characters.' });
+      return;
+    }
+    if (langCode === 'en') {
+      res.json({ translations: texts, languageCode: langCode });
+      return;
+    }
+
+    const client = aiClient ?? getGeminiClient();
+    if (!client) {
+      res.status(503).json({ error: 'Regional lesson translation is unavailable because the server AI key is not configured.' });
+      return;
+    }
+
+    const profile = LANGUAGE_PROFILES[langCode];
+    try {
+      const response = await client.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: [
+          {
+            role: 'user',
+            parts: [{
+              text: JSON.stringify({
+                targetLanguage: profile.name,
+                nativeName: profile.nativeName,
+                texts
+              })
+            }]
+          }
+        ],
+        config: {
+          systemInstruction: [
+            'You translate financial-literacy learning material for FinSuraksha.',
+            `Translate every item into natural, simple, learner-friendly ${profile.name} (${profile.nativeName}).`,
+            'Preserve the original meaning, safety warnings, numbers, official names, and order.',
+            'Do not translate standard abbreviations such as UPI, OTP, PIN, KYC, EMI when keeping them is clearer; explain them naturally in the target language.',
+            'Do not leave full sentences in English. Return exactly one translated string for every input string.',
+            'Return only JSON matching the requested schema.'
+          ].join(' '),
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              translations: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
+              }
+            },
+            required: ['translations']
+          }
+        }
+      });
+
+      const parsed = JSON.parse((response.text ?? '{}').trim()) as { translations?: unknown };
+      if (
+        !Array.isArray(parsed.translations) ||
+        parsed.translations.length !== texts.length ||
+        !parsed.translations.every((item) => typeof item === 'string' && item.trim())
+      ) {
+        res.status(502).json({ error: 'AI returned an incomplete translation. Please try again.' });
+        return;
+      }
+      res.json({ translations: parsed.translations, languageCode: langCode });
+    } catch (err) {
+      const mapped = parseGeminiErrorStatus(err);
+      console.error('[FinSuraksha /api/learning/translate]', err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  }
+);
+
 // Cloud Multilingual Text-to-Speech Endpoint (Gemini 3.8 Flash Lite TTS)
 app.post(
   '/api/speech/tts',
